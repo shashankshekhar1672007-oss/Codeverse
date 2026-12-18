@@ -1,4 +1,4 @@
-import { ArrowUp, Award, Check, LockKeyhole, Sparkles } from "lucide-react";
+import { ArrowUp, Award, Check, Lock, Sparkles } from "lucide-react";
 import CoinDisplay from "../CoinDisplay.jsx";
 import { ArchiveEmblem } from "./ArchiveEmblem.jsx";
 import { recordedDate, statusLabel, statusOf } from "./archivePresentation.js";
@@ -44,7 +44,7 @@ export function ArchiveRecord({ item, chapter, recordRef, onReturn }) {
   const { Icon } = chapter;
   const date = recordedDate(item.unlockedAt);
   const state = statusOf(item);
-  const StateIcon = item.unlocked ? Check : state === "in-progress" ? Icon : LockKeyhole;
+  const StateIcon = item.unlocked ? Check : state === "in-progress" ? Icon : Lock;
 
   return (
     <aside
@@ -52,7 +52,7 @@ export function ArchiveRecord({ item, chapter, recordRef, onReturn }) {
       ref={recordRef}
       tabIndex={-1}
       aria-label="Commendation inspection"
-      className="hud-panel hud-reticles p-5 sm:p-6 space-y-5 lg:sticky lg:top-[calc(var(--navigation-height,72px)+1.5rem)]"
+      className="hud-panel p-5 sm:p-6 space-y-5 lg:sticky lg:top-[calc(var(--navigation-height,72px)+1.5rem)]"
     >
       <button
         type="button"
@@ -98,7 +98,7 @@ export function ArchiveRecord({ item, chapter, recordRef, onReturn }) {
 
         {item.unavailable && (
           <p className="flex items-start gap-2 font-mono text-xs text-crimson">
-            <LockKeyhole size={14} className="shrink-0 mt-0.5" aria-hidden="true" />
+            <Lock size={14} className="shrink-0 mt-0.5" aria-hidden="true" />
             <span>{item.unavailable}</span>
           </p>
         )}

@@ -5,7 +5,6 @@ import { equipAvatarItem, getShopItems } from "../services/gameService.js";
 export const EQUIPMENT_SLOTS = [
   { id: "frame", label: "Visor Frames" },
   { id: "background", label: "Orbital Backdrops" },
-  { id: "pin", label: "Mission Badges" },
   { id: "companion", label: "Space Drones" },
 ];
 

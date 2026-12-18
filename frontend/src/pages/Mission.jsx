@@ -124,8 +124,8 @@ export default function Mission() {
       <div className="max-w-xl mx-auto px-4 py-12">
         <section className="hud-panel p-6 space-y-4">
           <h1 className="display-title text-3xl text-starlight">Orbital Mission Terminal</h1>
-          <p role={error ? "alert" : "status"} className={error ? "text-crimson text-sm" : "font-mono text-xs text-mist"}>
-            {error || "Downloading mission parameters from sector telemetry..."}
+          <p role={error ? "alert" : "status"} className={error ? "text-crimson text-sm" : "text-sm text-mist"}>
+            {error || "Loading mission briefing and test cases..."}
           </p>
           <Link to="/map" className="btn-airlock text-xs">
             Return to 3D Star Atlas
@@ -170,7 +170,7 @@ export default function Mission() {
       </div>
 
       {/* Mission Banner */}
-      <header className="hud-panel hud-reticles p-4 sm:p-5 flex flex-wrap items-center justify-between gap-4">
+      <header className="hud-panel p-4 sm:p-5 flex flex-wrap items-center justify-between gap-4">
         <div className="space-y-1 max-w-3xl">
           <p className="telemetry-kicker text-ion">{planet.name} // {planet.topic}</p>
           <h1 className="display-title text-2xl sm:text-4xl font-bold text-starlight">{mission.title}</h1>
@@ -275,7 +275,7 @@ export default function Mission() {
                     </details>
                   ))
                 ) : (
-                  <p className="font-mono text-xs text-mist">No hints archived for this sector.</p>
+                  <p className="text-sm text-mist">No hints available for this level.</p>
                 )}
               </div>
             )}
@@ -387,7 +387,7 @@ export default function Mission() {
           {/* Integrated Output & Test Results */}
           <section className="hud-panel p-4 space-y-3" aria-label="Execution results" aria-live="polite">
             <div className="flex items-center justify-between">
-              <h2 className="font-heading font-semibold text-sm uppercase tracking-wider text-starlight">
+              <h2 className="font-heading font-semibold text-base text-starlight">
                 Output & Test Results
               </h2>
               {result && (

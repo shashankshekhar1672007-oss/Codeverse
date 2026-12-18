@@ -57,6 +57,41 @@ const ACHIEVEMENT_OVERRIDES = {
   },
 };
 
+const KEYS_BY_INDEX = [
+  "first-expedition",
+  "island-voyager",
+  "world-explorer",
+  "master-explorer",
+  "getting-started",
+  "logic-master",
+  "flawless-solver",
+  "knowledge-keeper",
+  "treasure-hunter",
+  "secret-seeker",
+  "persistent-explorer",
+  "legend-of-codeverse",
+  "first-mystery-solved",
+];
+
+const KEY_BY_ID = Object.fromEntries(
+  KEYS_BY_INDEX.map((key, idx) => [`636f646573616368696576${(idx + 1).toString(16).padStart(2, "0")}`, key])
+);
+
+export function getLatestEarnedBadge(user) {
+  const earned = user?.achievements ?? [];
+  if (!earned.length) return null;
+  const sorted = [...earned].sort((a, b) => (Date.parse(b.unlockedAt) || 0) - (Date.parse(a.unlockedAt) || 0));
+  const raw = sorted[0]?.achievement;
+  if (!raw) return null;
+  const key = KEY_BY_ID[String(raw)] ?? String(raw);
+  const override = Object.hasOwn(ACHIEVEMENT_OVERRIDES, key) ? ACHIEVEMENT_OVERRIDES[key] : null;
+  return {
+    key,
+    name: override?.name ?? key,
+    unlockedAt: sorted[0]?.unlockedAt ?? null,
+  };
+}
+
 export function presentAchievement(item) {
   if (!item) return item;
   const override = Object.hasOwn(ACHIEVEMENT_OVERRIDES, item.key) ? ACHIEVEMENT_OVERRIDES[item.key] : null;

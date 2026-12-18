@@ -56,7 +56,7 @@ export function ProfileActivity({ activity }) {
           })}
         </ol>
       ) : (
-        <p className="font-mono text-xs text-mist">
+        <p className="text-sm text-mist">
           Your activity feed will update automatically as you solve missions, complete puzzles, and unlock gear.
         </p>
       )}

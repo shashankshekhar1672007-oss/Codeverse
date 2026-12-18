@@ -1,4 +1,4 @@
-# API Contract (mixed implementation; unrelated game endpoints remain stubs)
+# API Contract
 
 Base: `/api`. Auth: `Authorization: Bearer <jwt>` unless marked public.
 Success `{ "data": ... }` · Error `{ "error": { "message": "", "code": "" } }`
@@ -13,19 +13,17 @@ Success `{ "data": ... }` · Error `{ "error": { "message": "", "code": "" } }`
 | GET | /users/me?view=journal | yes | Personal expedition journal with puzzle totals, public achievement records and summary, full owned inventory, equipped cosmetics, and up to 8 dated activity entries |
 | PATCH | /users/me/avatar | yes | `{ base: "explorer-01" }` (unlocked explorer) or `{ slot, itemId }` → updated profile |
 | POST | /users/me/avatar/unlock | yes | `{ base: "explorer-03" }` → unlocks & equips explorer by debiting Star Credits atomically |
-| POST | /users/me/streak/claim | yes | Claim daily streak reward (server decides amount) |
 | GET | /islands | yes | All islands + per-user completion status and `lastCompletedAt` per island |
 | GET | /islands/:id | yes | Island + levels with `locked/unlocked/completed` |
 | GET | /missions/:id | yes | Mission with island case count and sample tests. 403 if locked |
 | GET | /missions/:id/editorial | yes | Editorial for an unlocked case, requested separately |
 | POST | /submissions | yes | `{ missionId, language: "c"|"cpp"|"python"|"java", code }` → `{ verdict, passed, results[], rewards?, clue?, hiddenObject? }` |
 | POST | /submissions/run | yes | Same request, optional `input` (custom stdin). Samples/custom input only; never rewards or unlocks. |
-| POST | /missions/:id/find-object | yes | `{ position:{x,y} }` → `{ found, bonus? }` (server-verified) |
 | GET | /shop/items | yes | Catalogue entries with `id`, `slot`, `price`, `asset`, `visual`, `description`, and `owned` |
 | POST | /shop/purchase | yes | `{ itemId }` (ShopItem ObjectId) → updated player profile including `coins` and `inventory` |
 | GET | /achievements | yes | `{ items, summary, balance }` with personal progress, earned rewards and sealed hidden entries |
 
-Shop slots are `frame`, `background`, `pin`, and `companion`. The server initializes the starter catalogue on startup when MongoDB is configured. Purchases use the stored price and update the account balance and inventory together. A duplicate or unaffordable purchase returns 409 with `ITEM_ALREADY_OWNED` or `INSUFFICIENT_COINS`. Buying adds ownership without changing avatar equipment.
+Shop slots are `frame`, `background`, and `companion`. Mission badges are earned only through achievements/problems and cannot be purchased. The server initializes the starter catalogue on startup when MongoDB is configured. Uses the stored price and updates the account balance and inventory together. A duplicate or unaffordable purchase returns 409 with `ITEM_ALREADY_OWNED` or `INSUFFICIENT_COINS`. Buying adds ownership without changing avatar equipment.
 
 The journal uses the authenticated account ID exclusively. It derives mission, exploration and badge totals from existing records. New purchases record `User.inventoryPurchases` with the actual timestamp in the same atomic update as ownership and balance. Previously purchased items stay owned and have no dated activity entry.
 

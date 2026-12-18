@@ -42,7 +42,7 @@ export default function IslandDetails() {
       <div className="hud-panel text-center py-12 px-6 max-w-lg mx-auto space-y-4">
         <AlertCircle size={40} className="mx-auto text-crimson" />
         <h2 className="display-title text-3xl text-starlight">Uncharted Coordinates</h2>
-        <p className="font-mono text-xs text-mist">
+        <p className="text-sm text-mist">
           No planetary sector matching "{islandId}" appears on the Star Atlas.
         </p>
         <Link to="/map" className="btn-solar">
@@ -85,7 +85,7 @@ export default function IslandDetails() {
               {loadError}
             </p>
           ) : !published ? (
-            <p role="status" className="hud-panel p-5 font-mono text-xs text-mist">
+            <p role="status" className="hud-panel p-5 text-sm text-mist">
               Loading missions...
             </p>
           ) : (

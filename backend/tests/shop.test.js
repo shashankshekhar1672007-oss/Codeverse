@@ -4,7 +4,7 @@ const ShopItem = require("../models/ShopItem");
 const catalogue = require("../data/shopCatalogue");
 const { createShopService } = require("../services/shopService");
 
-const item = catalogue.find(entry => entry.name === "Compass Pin");
+const item = catalogue.find(entry => entry.name === "Solar Flare Frame");
 const items = { findOne: () => ({ lean: async () => item }) };
 
 test("starter catalogue validates, with stable unique inventory IDs", () => {
@@ -12,7 +12,6 @@ test("starter catalogue validates, with stable unique inventory IDs", () => {
   assert.equal(new Set(catalogue.map(entry => entry._id)).size, 20);
   assert.equal(catalogue.filter(entry => entry.slot === "frame").length, 7);
   assert.equal(catalogue.filter(entry => entry.slot === "background").length, 7);
-  assert.equal(catalogue.filter(entry => entry.slot === "pin").length, 3);
   assert.equal(catalogue.filter(entry => entry.slot === "companion").length, 3);
   for (const entry of catalogue) assert.equal(new ShopItem(entry).validateSync(), undefined);
 });

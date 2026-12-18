@@ -1,17 +1,15 @@
 import { useState } from "react";
-import { Gem, Orbit, Sparkles } from "lucide-react";
+import { Lock } from "lucide-react";
 import { equipmentArtwork, presentCosmetic } from "../data/equipmentArtwork.js";
 import { PortraitFrame } from "./PortraitFrame.jsx";
 
-const pinIcons = { compass: Orbit, treasure: Gem, map: Sparkles };
-
-export function ShopArtwork({ item: rawItem, portrait }) {
+export function ShopArtwork({ item: rawItem, portrait, locked = false }) {
   const item = presentCosmetic(rawItem);
   const [failedAssets, setFailedAssets] = useState({});
   const canShow = (path) => path && !failedAssets[path];
   const markFailed = (path) => setFailedAssets((prev) => ({ ...prev, [path]: true }));
   const asset = equipmentArtwork(item);
-  const PinIcon = pinIcons[item.visual] ?? Orbit;
+  const showDroneGreyLock = locked && item.slot === "companion";
 
   return (
     <span
@@ -31,10 +29,6 @@ export function ShopArtwork({ item: rawItem, portrait }) {
             <span className="block h-full w-full rounded-lg bg-hull" />
           )}
         </PortraitFrame>
-      ) : item.slot === "pin" ? (
-        <span className="w-20 h-20 rounded-full bg-hull border-2 border-solar/70 flex items-center justify-center text-solar-light shadow-solar">
-          <PinIcon size={34} />
-        </span>
       ) : (
         <>
           {canShow(asset) && (
@@ -42,11 +36,11 @@ export function ShopArtwork({ item: rawItem, portrait }) {
               src={asset}
               alt=""
               onError={() => markFailed(asset)}
-              className={
+              className={`${
                 item.slot === "background"
                   ? "absolute inset-0 h-full w-full object-cover"
                   : "h-full w-full object-cover rounded-lg"
-              }
+              } ${showDroneGreyLock ? "grayscale brightness-75 contrast-90" : ""}`}
             />
           )}
           {item.slot === "background" && canShow(portrait) && (
@@ -58,6 +52,15 @@ export function ShopArtwork({ item: rawItem, portrait }) {
             />
           )}
         </>
+      )}
+
+      {/* Light-grey frosted overlay & unified lock badge on locked Space Drones */}
+      {showDroneGreyLock && (
+        <span className="absolute inset-0 bg-slate-300/20 backdrop-blur-[1px] flex items-center justify-center">
+          <span className="w-10 h-10 rounded-full bg-void/85 border border-starlight/30 text-starlight flex items-center justify-center shadow-lg">
+            <Lock size={17} aria-hidden="true" />
+          </span>
+        </span>
       )}
     </span>
   );

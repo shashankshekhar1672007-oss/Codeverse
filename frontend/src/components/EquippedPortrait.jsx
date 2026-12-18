@@ -1,28 +1,23 @@
 import { useState } from "react";
-import { Cpu, Gem, Orbit, Sparkles } from "lucide-react";
+import { Award, Cpu } from "lucide-react";
+import { getLatestEarnedBadge } from "../data/cosmicAchievements.js";
 import { equipmentArtwork, presentCosmetic } from "../data/equipmentArtwork.js";
+import { useAuth } from "../hooks/useAuth.js";
 import { AvatarArtwork } from "./AvatarArtwork.jsx";
 import { PortraitFrame } from "./PortraitFrame.jsx";
 
-const pinIcons = {
-  compass: Orbit,
-  treasure: Gem,
-  map: Sparkles,
-};
-
 export function EquippedPortrait({ avatar, equipment = {}, showcase = false }) {
+  const { user } = useAuth();
   const frame = presentCosmetic(equipment.frame);
   const background = presentCosmetic(equipment.background);
-  const pin = presentCosmetic(equipment.pin);
   const companion = presentCosmetic(equipment.companion);
+  const earnedBadge = getLatestEarnedBadge(user);
 
   const [failedAssets, setFailedAssets] = useState({});
   const backgroundArt = background && equipmentArtwork(background);
   const companionArt = companion && equipmentArtwork(companion);
   const usable = (asset) => asset && !failedAssets[asset];
   const fail = (asset) => setFailedAssets((prev) => ({ ...prev, [asset]: true }));
-
-  const PinIcon = pin ? pinIcons[pin.visual] ?? Orbit : null;
 
   return (
     <div
@@ -51,19 +46,19 @@ export function EquippedPortrait({ avatar, equipment = {}, showcase = false }) {
         />
       )}
 
-      {/* Mission Badge mounted cleanly in upper-left HUD corner without overlapping portrait */}
-      {pin && PinIcon && (
+      {/* Earned Problem Badge mounted cleanly in upper-left HUD corner */}
+      {earnedBadge && (
         <div
           role="img"
-          aria-label={pin.name}
-          title={`Mission Badge: ${pin.name}`}
+          aria-label={earnedBadge.name}
+          title={`Earned Badge: ${earnedBadge.name}`}
           className="absolute top-3 left-3 z-30 inline-flex items-center gap-1.5 pl-1.5 pr-2.5 py-1 rounded-full bg-void/85 backdrop-blur-sm border border-solar/60 text-solar-light shadow-solar"
         >
           <span className="w-6 h-6 rounded-full bg-solar/15 flex items-center justify-center">
-            <PinIcon size={13} aria-hidden="true" />
+            <Award size={13} aria-hidden="true" />
           </span>
-          <span className="font-mono text-[10px] tracking-wide text-starlight max-w-[115px] truncate">
-            {pin.name}
+          <span className="font-mono text-[10px] tracking-wide text-starlight max-w-[125px] truncate">
+            {earnedBadge.name}
           </span>
         </div>
       )}

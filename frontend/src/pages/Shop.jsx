@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Check, Cpu, Frame, Orbit, ShoppingBag, Sparkles } from "lucide-react";
+import { Check, Cpu, Frame, Lock, Orbit, ShoppingBag } from "lucide-react";
 import { Link, useSearchParams } from "react-router-dom";
 import CoinDisplay from "../components/CoinDisplay.jsx";
 import { EquippedBackdropLayer } from "../components/EquippedBackdropLayer.jsx";
@@ -13,7 +13,6 @@ import { equipAvatarItem, getProfile, getShopItems, purchaseItem } from "../serv
 const categories = [
   { id: "frame", label: "Visor Frames", Icon: Frame },
   { id: "background", label: "Orbital Backdrops", Icon: Orbit },
-  { id: "pin", label: "Mission Badges", Icon: Sparkles },
   { id: "companion", label: "Space Drones", Icon: Cpu },
 ];
 
@@ -129,7 +128,7 @@ export default function Shop() {
             Orbital Outfitter
           </h1>
           <p className="text-sm text-mist mt-1">
-            Acquire visor frames, orbital backdrops, mission badges, and space drones using Star Credits.
+            Acquire visor frames, orbital backdrops, and space drones using Star Credits. Mission badges are earned by solving problems.
           </p>
         </div>
         <div className="relative z-10 px-4 py-2.5 rounded-lg bg-void/80 border border-solar/35">
@@ -149,11 +148,11 @@ export default function Shop() {
         </div>
       )}
 
-      {!catalogue && !loadError && (
-        <p className="hud-panel p-5 font-mono text-xs text-mist" role="status">
-          Loading Orbital Outfitter manifest...
-        </p>
-      )}
+        ) : (
+          <p className="hud-panel p-5 text-sm text-mist" role="status">
+            Loading Gear Shop catalogue...
+          </p>
+        )}
 
       {catalogue && (
         <>
@@ -199,8 +198,8 @@ export default function Shop() {
                   ))}
                 </div>
               ) : (
-                <p className="hud-panel p-5 font-mono text-xs text-mist">
-                  No modules listed in this bay yet.
+                <p className="hud-panel p-5 text-sm text-mist">
+                  No items listed in this category yet.
                 </p>
               )}
             </section>
@@ -209,7 +208,7 @@ export default function Shop() {
               <aside
                 ref={preview}
                 aria-label="Item preview"
-                className="hud-panel hud-reticles p-5 space-y-4 lg:sticky lg:top-[calc(var(--navigation-height,72px)+1.5rem)]"
+                className="hud-panel p-5 space-y-4 lg:sticky lg:top-[calc(var(--navigation-height,72px)+1.5rem)]"
               >
                 <div>
                   <p className="telemetry-kicker text-ion">{category.label} // Inspection</p>
@@ -218,10 +217,10 @@ export default function Shop() {
                   </h2>
                 </div>
 
-                <ShopArtwork key={selected.id} item={selected} portrait={portrait} />
+                <ShopArtwork key={selected.id} item={selected} portrait={portrait} locked={!owned} />
                 <p className="text-sm text-mist leading-relaxed">{selected.description}</p>
-                <p className="font-mono text-[11px] text-mist">
-                  Purchases transfer to your Hangar. Equip items anytime in Space Explorer Bay.
+                <p className="text-xs text-mist">
+                  Equip owned gear directly here and view your full explorer setup in Profile or Explorer Bay.
                 </p>
 
                 <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-starlight/10">
@@ -255,23 +254,24 @@ export default function Shop() {
                       disabled={buying || shortfall > 0}
                       onClick={buy}
                     >
-                      {buying ? "Processing..." : "Acquire Item"}
+                      {!buying && <Lock size={14} aria-hidden="true" />}
+                      <span>{buying ? "Processing..." : "Acquire Item"}</span>
                     </button>
                   )}
                 </div>
 
                 {!owned && shortfall > 0 && (
-                  <p className="font-mono text-xs text-crimson">
+                  <p className="text-xs text-crimson">
                     Need {shortfall} more Star {shortfall === 1 ? "Credit" : "Credits"}.
                   </p>
                 )}
                 {notice && (
-                  <p role="status" className="p-2.5 rounded bg-emerald/10 border border-emerald/35 font-mono text-xs text-emerald">
+                  <p role="status" className="p-2.5 rounded bg-emerald/10 border border-emerald/35 text-xs text-emerald">
                     {notice}
                   </p>
                 )}
                 {purchaseError && (
-                  <p role="alert" className="p-2.5 rounded bg-crimson/10 border border-crimson/35 font-mono text-xs text-crimson">
+                  <p role="alert" className="p-2.5 rounded bg-crimson/10 border border-crimson/35 text-xs text-crimson">
                     {purchaseError}
                   </p>
                 )}

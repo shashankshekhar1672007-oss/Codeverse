@@ -3,7 +3,7 @@ const ShopItem = require("../models/ShopItem");
 const User = require("../models/User");
 const catalogue = require("../data/shopCatalogue");
 
-const slots = ["frame", "background", "pin", "companion"];
+const slots = ["frame", "background", "companion"];
 const shopError = (status, code, message) => Object.assign(new Error(message), { status, code });
 
 async function seedShop() {

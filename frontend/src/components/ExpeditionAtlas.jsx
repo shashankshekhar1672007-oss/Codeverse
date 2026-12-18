@@ -52,7 +52,7 @@ export function ExpeditionAtlas() {
         })}
       </ul>
 
-      <div className="hud-panel hud-reticles p-6 sm:p-8 flex flex-col justify-between h-full relative overflow-hidden">
+      <div className="hud-panel p-6 sm:p-8 flex flex-col justify-between h-full relative overflow-hidden">
         <div
           className="pointer-events-none absolute -top-24 -right-24 w-80 h-80 rounded-full blur-3xl opacity-25 transition-colors duration-500"
           style={{ background: activePlanet.visual.atmosphere }}

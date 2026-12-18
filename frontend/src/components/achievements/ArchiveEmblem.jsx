@@ -1,4 +1,4 @@
-import { Award, Cpu, Gem, LockKeyhole, Orbit } from "lucide-react";
+import { Award, Cpu, Gem, Lock, Orbit } from "lucide-react";
 import { isSealed } from "./archivePresentation.js";
 
 const categoryIcons = {
@@ -10,7 +10,7 @@ const categoryIcons = {
 
 export function ArchiveEmblem({ item, size = 64, className = "" }) {
   const sealed = isSealed(item);
-  const Icon = sealed ? LockKeyhole : categoryIcons[item.category] ?? Award;
+  const Icon = sealed ? Lock : categoryIcons[item.category] ?? Award;
 
   return (
     <div

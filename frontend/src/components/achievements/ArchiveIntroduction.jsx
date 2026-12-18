@@ -10,7 +10,7 @@ export function ArchiveIntroduction({ summary, latest, onOpen }) {
   const recent = age >= 0 && age < 5 * 60 * 1000;
 
   return (
-    <header className="hud-panel hud-reticles overflow-hidden">
+    <header className="hud-panel overflow-hidden">
       <div className="relative min-h-[210px] sm:min-h-[250px] flex items-center p-6 sm:p-10">
         <EquippedBackdropLayer
           fallbackSrc="/assets/scenes/observatory-hero.jpg"

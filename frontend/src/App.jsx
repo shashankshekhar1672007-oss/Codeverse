@@ -8,7 +8,6 @@ import Register from "./pages/Register.jsx";
 import WorldMap from "./pages/WorldMap.jsx";
 import IslandDetails from "./pages/IslandDetails.jsx";
 import Mission from "./pages/Mission.jsx";
-import TreasureHunt from "./pages/TreasureHunt.jsx";
 import AvatarCustomizer from "./pages/AvatarCustomizer.jsx";
 import Shop from "./pages/Shop.jsx";
 import Profile from "./pages/Profile.jsx";
@@ -32,7 +31,6 @@ export default function App() {
           <Route path="map" element={<WorldMap />} />
           <Route path="islands/:islandId" element={<IslandDetails />} />
           <Route path="missions/:missionId" element={<Mission />} />
-          <Route path="missions/:missionId/hunt" element={<TreasureHunt />} />
           <Route path="avatar" element={<AvatarCustomizer />} />
           <Route path="shop" element={<Shop />} />
           <Route path="profile" element={<Profile />} />

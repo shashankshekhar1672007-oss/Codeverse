@@ -93,7 +93,7 @@ export function ProfileInventory({ inventory, equipment }) {
             })}
           </ul>
         ) : (
-          <p className="font-mono text-xs text-mist">
+          <p className="text-sm text-mist">
             {inventory.count ? "No items match this filter." : "No gear unlocked yet. Visit the Gear Shop to buy items with earned coins."}
           </p>
         )}

@@ -3,8 +3,8 @@ import MissionCard from "./MissionCard.jsx";
 export default function LevelProgressionList({ levels = [] }) {
   if (!levels.length) {
     return (
-      <p className="hud-panel p-6 font-mono text-sm text-mist">
-        No orbital cases have been published for this sector yet.
+      <p className="hud-panel p-6 text-sm text-mist">
+        No missions have been published for this planet yet.
       </p>
     );
   }

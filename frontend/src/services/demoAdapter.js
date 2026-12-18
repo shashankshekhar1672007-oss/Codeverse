@@ -138,8 +138,8 @@ function defaultState() {
       coins: 450,
       avatar: { base: "explorer-01", equipped: {} },
       unlockedAvatars: ["explorer-01", "explorer-02"],
-      inventory: ["636f646573737973686f7007"],
-      inventoryPurchases: [{ item: "636f646573737973686f7007", purchasedAt: now }],
+      inventory: [],
+      inventoryPurchases: [],
       achievements: [{ achievement: "first-expedition", unlockedAt: now, reward: { coins: 30 } }],
     },
     completedMissions: {
@@ -600,11 +600,11 @@ export async function handleDemoRequest(config) {
 
   if (method === "get" && path === "/shop/items") {
     const owned = new Set(state.user.inventory);
-    return ok(SHOP_CATALOGUE.map((item) => ({ ...item, owned: owned.has(item.id) })));
+    return ok(SHOP_CATALOGUE.filter((item) => item.slot !== "pin").map((item) => ({ ...item, owned: owned.has(item.id) })));
   }
 
   if (method === "post" && path === "/shop/purchase") {
-    const item = SHOP_CATALOGUE.find((i) => i.id === body.itemId);
+    const item = SHOP_CATALOGUE.find((i) => i.id === body.itemId && i.slot !== "pin");
     if (!item) return fail(404, "ITEM_NOT_FOUND", "Item not found.");
     if (state.user.inventory.includes(item.id)) return fail(409, "ITEM_ALREADY_OWNED", "Already in hangar.");
     if (state.user.coins < item.price) return fail(409, "INSUFFICIENT_COINS", "Insufficient Star Credits.");

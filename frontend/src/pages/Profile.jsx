@@ -99,7 +99,7 @@ export default function Profile() {
             </button>
           </div>
         ) : (
-          <p role="status" className="font-mono text-xs text-mist">
+          <p role="status" className="text-sm text-mist">
             Loading your profile...
           </p>
         )}

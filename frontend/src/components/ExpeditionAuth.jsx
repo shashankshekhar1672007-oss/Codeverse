@@ -11,7 +11,6 @@ export function ExpeditionAuth({ variant, title, introduction, error, children, 
           src="/assets/scenes/orbital-airlock.jpg"
           alt="Orbital observation bay overlooking a ringed planet"
           className="absolute inset-0 w-full h-full object-cover"
-          fetchPriority="high"
         />
         <div
           className="absolute inset-0"
@@ -35,7 +34,7 @@ export function ExpeditionAuth({ variant, title, introduction, error, children, 
       </figure>
 
       <section className="flex items-center justify-center p-6 sm:p-10">
-        <div className="hud-panel hud-reticles w-full max-w-md p-6 sm:p-8 space-y-6">
+        <div className="hud-panel w-full max-w-md p-6 sm:p-8 space-y-6">
           <Link
             to="/"
             className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-wider text-mist hover:text-starlight no-underline"
@@ -63,7 +62,7 @@ export function ExpeditionAuth({ variant, title, introduction, error, children, 
 
           {children}
 
-          <p className="text-center font-mono text-xs text-mist pt-2 border-t border-starlight/10">
+          <p className="text-center text-xs text-mist pt-2 border-t border-starlight/10">
             {alternate}
           </p>
         </div>

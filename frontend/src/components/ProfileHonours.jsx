@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowUpRight, Award, LockKeyhole } from "lucide-react";
+import { ArrowUpRight, Award, Lock } from "lucide-react";
 import { ArchiveEmblem } from "./achievements/ArchiveEmblem.jsx";
 import { statusLabel } from "./achievements/archivePresentation.js";
 import { presentAchievement } from "../data/cosmicAchievements.js";
@@ -104,7 +104,7 @@ export function ProfileHonours({ achievements }) {
                     {item.progress ? ` · ${item.progress.current} / ${item.progress.target}` : ""}
                   </p>
                 </div>
-                <LockKeyhole size={14} className="text-mist shrink-0" aria-hidden="true" />
+                <Lock size={14} className="text-mist shrink-0" aria-hidden="true" />
               </li>
             ))}
           </ul>
@@ -130,7 +130,7 @@ export function ProfileHonours({ achievements }) {
           </ul>
         )
       ) : (
-        <p className="font-mono text-xs text-mist">
+        <p className="text-sm text-mist">
           {showLocked ? "All badges earned!" : "Complete your first mission to earn a badge."}
         </p>
       )}

@@ -201,7 +201,7 @@ function PuzzleLobby() {
           </button>
         </div>
       ) : !data ? (
-        <p className="hud-panel p-5 font-mono text-xs text-mist" role="status">
+        <p className="hud-panel p-5 text-sm text-mist" role="status">
           Loading puzzles...
         </p>
       ) : (
@@ -298,7 +298,7 @@ function PuzzleLobby() {
                         ))}
                       </ul>
                     ) : (
-                      <p className="p-3 font-mono text-[11px] text-mist">No puzzles match your filter.</p>
+                      <p className="p-3 text-xs text-mist">No puzzles match your filter.</p>
                     )}
                   </details>
                 );
@@ -308,7 +308,7 @@ function PuzzleLobby() {
 
           {/* Right: Selected Puzzle Preview + Solved Archive */}
           <div className="space-y-6 min-w-0">
-            <section ref={preview} className="hud-panel hud-reticles p-6 space-y-5" aria-label="Selected puzzle">
+            <section ref={preview} className="hud-panel p-6 space-y-5" aria-label="Selected puzzle">
               <div className="flex flex-wrap items-center justify-between gap-3 border-b border-starlight/10 pb-3">
                 <p className="telemetry-kicker text-solar-light">
                   <Archive size={14} aria-hidden="true" />

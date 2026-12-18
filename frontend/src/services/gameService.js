@@ -6,7 +6,6 @@ export const getMission = (id) => api.get(`/missions/${id}`);
 export const getEditorial = (id) => api.get(`/missions/${id}/editorial`);
 export const runCode = ({ missionId, language, code, input }) => api.post("/submissions/run", { missionId, language, code, ...(input !== undefined ? { input } : {}) });
 export const submitCode = ({ missionId, language, code }) => api.post("/submissions", { missionId, language, code });
-export const findObject = (missionId, position) => api.post(`/missions/${missionId}/find-object`, { position });
 export const getShopItems = () => api.get("/shop/items");
 export const purchaseItem = (itemId) => api.post("/shop/purchase", { itemId });
 export const getAchievements = () => api.get("/achievements");

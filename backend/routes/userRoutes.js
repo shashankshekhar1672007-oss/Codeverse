@@ -6,5 +6,4 @@ router.use(auth);
 router.get("/me", c.getProfile);
 router.patch("/me/avatar", c.updateAvatar);
 router.post("/me/avatar/unlock", c.unlockExplorer);
-router.post("/me/streak/claim", c.claimStreak);
 module.exports = router;

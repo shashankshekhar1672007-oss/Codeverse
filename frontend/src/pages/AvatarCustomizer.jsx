@@ -7,6 +7,7 @@ import { EquippedBackdropLayer } from "../components/EquippedBackdropLayer.jsx";
 import { EquippedPortrait } from "../components/EquippedPortrait.jsx";
 import { AVATARS, isAvatarUnlocked, resolveAvatar } from "../data/avatars.js";
 import { COSMETIC_SLOT_LABELS, presentCosmetic } from "../data/equipmentArtwork.js";
+import { getLatestEarnedBadge } from "../data/cosmicAchievements.js";
 import { EQUIPMENT_SLOTS, useAvatarItems } from "../hooks/useAvatarItems.js";
 import { useAuth } from "../hooks/useAuth.js";
 import { equipAvatar, unlockExplorer } from "../services/gameService.js";
@@ -27,6 +28,7 @@ export default function AvatarCustomizer() {
   const coins = user?.coins ?? 0;
   const shortfall = previewPrice - coins;
   const unlockedCount = AVATARS.filter((avatar) => isAvatarUnlocked(avatar, user)).length;
+  const earnedBadge = getLatestEarnedBadge(user);
 
   async function assign() {
     if (!user || !preview || saving || isEquipped || !isPreviewUnlocked) return;
@@ -91,7 +93,7 @@ export default function AvatarCustomizer() {
       </header>
 
       {!user && (
-        <p className="hud-panel p-5 font-mono text-xs text-mist" role={profileError ? "alert" : "status"}>
+        <p className="hud-panel p-5 text-sm text-mist" role={profileError ? "alert" : "status"}>
           {profileError
             ? "Could not synchronize explorer profile. Refresh to retry."
             : "Loading explorer telemetry..."}
@@ -128,7 +130,7 @@ export default function AvatarCustomizer() {
 
             <p className="text-sm text-mist">{preview.description}</p>
 
-            {/* Equipped gear readout linking cleanly to Gear Shop */}
+            {/* Equipped gear + Earned Problem Badge readout */}
             <dl className="grid grid-cols-2 gap-2 pt-2 border-t border-starlight/10 font-mono text-[11px]">
               {EQUIPMENT_SLOTS.map(({ id }) => {
                 const slotItem = presentCosmetic(items.equipped[id]);
@@ -143,6 +145,14 @@ export default function AvatarCustomizer() {
                   </div>
                 );
               })}
+              <div className="p-2 rounded bg-void/65 border border-starlight/10 min-w-0">
+                <dt className="text-[10px] uppercase tracking-wider text-mist truncate">
+                  Mission Badge
+                </dt>
+                <dd className={`truncate mt-0.5 ${earnedBadge ? "text-solar-light" : "text-mist/60"}`}>
+                  {earnedBadge ? earnedBadge.name : "Solve missions to earn"}
+                </dd>
+              </div>
             </dl>
 
             <div className="flex flex-wrap gap-2.5 pt-1">
@@ -173,17 +183,17 @@ export default function AvatarCustomizer() {
             </div>
 
             {!isPreviewUnlocked && shortfall > 0 && (
-              <p className="font-mono text-xs text-crimson">
+              <p className="text-xs text-crimson">
                 Need {shortfall} more Star {shortfall === 1 ? "Credit" : "Credits"} to unlock {preview.name}.
               </p>
             )}
             {notice && (
-              <p role="status" className="font-mono text-xs text-emerald">
+              <p role="status" className="text-xs text-emerald">
                 {notice}
               </p>
             )}
             {error && (
-              <p role="alert" className="font-mono text-xs text-crimson">
+              <p role="alert" className="text-xs text-crimson">
                 {error}
               </p>
             )}
@@ -222,10 +232,20 @@ export default function AvatarCustomizer() {
                           : "border-starlight/10 opacity-85 hover:opacity-100 hover:border-starlight/30"
                       }`}
                     >
-                      <span className="relative block">
-                        <span className={!unlocked ? "block grayscale-[35%]" : "block"}>
+                      <span className="relative block overflow-hidden rounded-lg">
+                        <span className={!unlocked ? "block grayscale brightness-75 contrast-90" : "block"}>
                           <AvatarArtwork avatar={avatar} />
                         </span>
+                        {!unlocked && (
+                          <span
+                            aria-hidden="true"
+                            className="absolute inset-0 bg-slate-300/20 backdrop-blur-[1px] flex items-center justify-center"
+                          >
+                            <span className="w-10 h-10 rounded-full bg-void/85 border border-starlight/30 text-starlight flex items-center justify-center shadow-lg">
+                              <Lock size={17} aria-hidden="true" />
+                            </span>
+                          </span>
+                        )}
                         <span
                           className="absolute top-2 left-2 font-mono text-[10px] px-1.5 py-0.5 rounded bg-void/85 border"
                           style={{ color: avatar.tierColor, borderColor: `${avatar.tierColor}55` }}

@@ -1,4 +1,4 @@
-import { BookOpen, Check, LockKeyhole } from "lucide-react";
+import { BookOpen, Check, Lock } from "lucide-react";
 import { ArchiveEmblem } from "./ArchiveEmblem.jsx";
 import { chapters, isSealed, statusLabel, statusOf, statuses } from "./archivePresentation.js";
 
@@ -120,9 +120,9 @@ export function ArchiveCollection({
                         >
                           {item.unlocked ? (
                             <Check size={11} aria-hidden="true" />
-                          ) : isSealed(item) ? (
-                            <LockKeyhole size={11} aria-hidden="true" />
-                          ) : null}
+                          ) : (
+                            <Lock size={11} aria-hidden="true" />
+                          )}
                           {statusLabel(item)}
                         </span>
                       </button>

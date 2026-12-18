@@ -56,8 +56,8 @@ export default function Achievements() {
       <ArchiveIntroduction summary={result?.summary} latest={latest} onOpen={openLatest} />
 
       {!result && !error && (
-        <p className="hud-panel p-5 font-mono text-xs text-mist" role="status">
-          Decrypting Fleet Command honours...
+        <p className="hud-panel p-5 text-sm text-mist" role="status">
+          Loading badges and honours...
         </p>
       )}
       {error && (
