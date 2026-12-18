@@ -8,6 +8,7 @@ const userSchema = new Schema({
   xp: { type: Number, default: 0, min: 0 },
   level: { type: Number, default: 1, min: 1 },
   coins: { type: Number, default: 0, min: 0 },
+  completedIslands: [{ type: Schema.Types.ObjectId, ref: "Island" }],
   avatar: {
     base: { type: String, default: "default" },
     equipped: { type: Map, of: Schema.Types.ObjectId, default: {} }, // slot -> ShopItem

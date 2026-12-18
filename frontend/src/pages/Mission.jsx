@@ -370,7 +370,7 @@ export default function Mission() {
                 onClick={() => execute("Run")}
               >
                 <Play size={15} aria-hidden="true" />
-                <span>{busy === "Run" ? "Running..." : "Run Diagnostics"}</span>
+                <span>{busy === "Run" ? "Running..." : "Run Code"}</span>
               </button>
               <button
                 type="button"
@@ -379,16 +379,16 @@ export default function Mission() {
                 onClick={() => execute("Submit")}
               >
                 <Send size={15} aria-hidden="true" />
-                <span>{busy === "Submit" ? "Verifying..." : "Transmit Solution"}</span>
+                <span>{busy === "Submit" ? "Submitting..." : "Submit Solution"}</span>
               </button>
             </div>
           </div>
 
-          {/* Integrated Execution Telemetry Log */}
+          {/* Integrated Output & Test Results */}
           <section className="hud-panel p-4 space-y-3" aria-label="Execution results" aria-live="polite">
             <div className="flex items-center justify-between">
               <h2 className="font-heading font-semibold text-sm uppercase tracking-wider text-starlight">
-                Execution Telemetry
+                Output & Test Results
               </h2>
               {result && (
                 <span
@@ -422,14 +422,14 @@ export default function Mission() {
                 <div>
                   <h3 className="font-heading font-semibold text-sm text-starlight flex items-center gap-1.5">
                     <Radio size={15} className="text-ion" aria-hidden="true" />
-                    Subspace Signal Detected
+                    New Puzzle Unlocked!
                   </h3>
                   <p className="text-xs text-mist">
-                    Two cleared coding missions have unlocked a new artifact puzzle.
+                    You unlocked a bonus logic puzzle for solving 2 coding missions.
                   </p>
                 </div>
                 <Link to="/puzzles" className="btn-airlock py-1.5 px-3 text-xs">
-                  Open Signal Lab
+                  Open Puzzles
                 </Link>
               </div>
             )}
@@ -438,18 +438,34 @@ export default function Mission() {
               <div className="p-4 rounded-md bg-emerald/10 border border-emerald/40 space-y-3">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <span className="inline-flex items-center gap-2 font-heading font-semibold text-emerald">
-                    <CheckCircle2 size={17} aria-hidden="true" /> Sector Transmission Accepted
+                    <CheckCircle2 size={17} aria-hidden="true" /> Mission Passed!
                   </span>
                   <span className="font-mono text-xs text-starlight">
                     {result.rewards.firstCompletion
-                      ? `+${result.rewards.xp} XP · +${result.rewards.coins} Credits`
-                      : "Previously cleared (no duplicate credits)"}
+                      ? `+${result.rewards.xp} XP · +${result.rewards.coins} Coins`
+                      : "Already completed (no duplicate reward)"}
                   </span>
                 </div>
+                {result.rewards.sectorBonus && (
+                  <div className="p-3 rounded-md bg-solar/15 border border-solar/45 flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                      <p className="font-mono text-[10px] uppercase tracking-widest text-solar-light">
+                        Sector Bonus Unlocked!
+                      </p>
+                      <p className="text-xs text-starlight mt-0.5">
+                        Cleared all levels on {planet.name}
+                        {result.rewards.sectorBonus.artifact ? ` · Unlocked ${result.rewards.sectorBonus.artifact}` : ""}
+                      </p>
+                    </div>
+                    <span className="font-mono text-xs font-semibold text-solar-light">
+                      +{result.rewards.sectorBonus.xp} XP · +{result.rewards.sectorBonus.coins} Coins
+                    </span>
+                  </div>
+                )}
                 <CluePanel clue={result.clue} />
                 {mission.nextMissionId && (
                   <Link className="btn-solar text-xs py-2 px-4" to={`/missions/${mission.nextMissionId}`}>
-                    <span>Proceed to Sector {mission.level + 1}</span>
+                    <span>Next Level ({mission.level + 1})</span>
                     <ArrowRight size={14} aria-hidden="true" />
                   </Link>
                 )}

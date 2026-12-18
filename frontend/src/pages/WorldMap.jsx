@@ -149,12 +149,12 @@ export default function WorldMap() {
         </div>
       </div>
 
-      {/* Bottom 6-Column Telemetry Strip */}
+      {/* Bottom 4-Column Planet Details Strip */}
       <div className="relative z-20 border-t border-starlight/10 bg-void/80 backdrop-blur-xl">
         <div className="max-w-[92rem] mx-auto px-4 sm:px-8 py-4 space-y-4">
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4 sm:gap-6">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
             <div>
-              <p className="font-mono text-[10px] uppercase tracking-widest text-mist">Discipline</p>
+              <p className="font-mono text-[10px] uppercase tracking-widest text-mist">Topic</p>
               <p className="font-heading font-semibold text-lg sm:text-xl text-starlight mt-0.5 truncate">
                 {planet.topic}
               </p>
@@ -165,43 +165,14 @@ export default function WorldMap() {
             </div>
 
             <div>
-              <p className="font-mono text-[10px] uppercase tracking-widest text-mist">Missions Cleared</p>
+              <p className="font-mono text-[10px] uppercase tracking-widest text-mist">Missions</p>
               <p className="font-mono font-semibold text-lg sm:text-xl text-starlight mt-0.5">
                 {progress.completedCount} / {progress.totalLevels}
               </p>
               <div className="mt-2 h-1 rounded-full bg-starlight/10 overflow-hidden">
                 <div className="h-full bg-emerald" style={{ width: `${pct}%` }} />
               </div>
-              <p className="font-mono text-[10px] text-mist mt-1">{pct}% sector decoded</p>
-            </div>
-
-            <div>
-              <p className="font-mono text-[10px] uppercase tracking-widest text-mist">Gravity & Temp</p>
-              <p className="font-mono font-semibold text-lg sm:text-xl text-starlight mt-0.5">
-                {planet.telemetry.gravity}
-              </p>
-              <div className="mt-2 h-1 rounded-full bg-starlight/10 overflow-hidden">
-                <div className="h-full w-3/5 bg-ion" />
-              </div>
-              <p className="font-mono text-[10px] text-mist mt-1">{planet.telemetry.temperature}</p>
-            </div>
-
-            <div>
-              <p className="font-mono text-[10px] uppercase tracking-widest text-mist">Orbiting Moons</p>
-              <p className="font-mono font-semibold text-lg sm:text-xl text-starlight mt-0.5">
-                {planet.telemetry.moons}
-              </p>
-              <div className="mt-2 flex items-center gap-1.5 h-1">
-                {Array.from({ length: 4 }).map((_, i) => (
-                  <span
-                    key={i}
-                    className={`w-1.5 h-1.5 rounded-full ${
-                      i < planet.telemetry.moons ? "bg-solar-light" : "bg-starlight/20"
-                    }`}
-                  />
-                ))}
-              </div>
-              <p className="font-mono text-[10px] text-mist mt-1">Radius {planet.telemetry.radiusKm} km</p>
+              <p className="font-mono text-[10px] text-mist mt-1">{pct}% completed</p>
             </div>
 
             <div>
@@ -210,29 +181,35 @@ export default function WorldMap() {
                 +{planet.completionReward.xp} XP
               </p>
               <div className="mt-2 h-1 rounded-full bg-starlight/10 overflow-hidden">
-                <div className="h-full w-4/5 bg-solar-light" />
+                <div
+                  className={`h-full ${progress.isCompleted ? "bg-emerald w-full" : "bg-solar-light w-4/5"}`}
+                />
               </div>
-              <div className="mt-1 flex items-center gap-1 text-[10px] font-mono text-mist">
+              <div className="mt-1 flex items-center gap-1.5 text-[10px] font-mono text-mist">
                 <CoinDisplay coins={planet.completionReward.coins} size={12} />
-                <span>on clear</span>
+                <span className={progress.isCompleted ? "text-emerald" : ""}>
+                  {progress.isCompleted ? "Claimed" : "on sector clear"}
+                </span>
               </div>
             </div>
 
             <div>
-              <p className="font-mono text-[10px] uppercase tracking-widest text-mist">Orbital Status</p>
+              <p className="font-mono text-[10px] uppercase tracking-widest text-mist">Status</p>
               <p
                 className={`font-heading font-semibold text-lg sm:text-xl mt-0.5 ${
                   progress.isCompleted ? "text-emerald" : "text-ion"
                 }`}
               >
-                {progress.isCompleted ? "Charted" : "Active"}
+                {progress.isCompleted ? "Cleared" : "Active"}
               </p>
               <div className="mt-2 h-1 rounded-full bg-starlight/10 overflow-hidden">
                 <div
                   className={`h-full ${progress.isCompleted ? "bg-emerald w-full" : "bg-ion w-1/2"}`}
                 />
               </div>
-              <p className="font-mono text-[10px] text-mist mt-1">{planet.telemetry.orbitDays}d orbit</p>
+              <p className="font-mono text-[10px] text-mist mt-1">
+                {progress.isCompleted ? "Sector bonus earned" : "Level 1 unlocked"}
+              </p>
             </div>
           </div>
 
@@ -288,7 +265,7 @@ export default function WorldMap() {
           <div className="space-y-2.5 flex-1">
             {!sectorData ? (
               <p className="font-mono text-xs text-mist" role="status">
-                Scanning orbital mission logs...
+                Loading planet missions...
               </p>
             ) : (
               sectorData.levels?.map((lvl) => {
@@ -315,10 +292,10 @@ export default function WorldMap() {
                       )}
                       <div className="min-w-0">
                         <p className="font-heading text-sm font-medium text-starlight truncate">
-                          Orbit {lvl.level}: {lvl.title}
+                          Level {lvl.level}: {lvl.title}
                         </p>
                         <p className="font-mono text-[11px] text-mist">
-                          +{lvl.xp} XP · {lvl.coins} Credits
+                          +{lvl.xp} XP · {lvl.coins} Coins
                         </p>
                       </div>
                     </div>
@@ -327,7 +304,7 @@ export default function WorldMap() {
                         to={`/missions/${lvl.id}`}
                         className="btn-solar py-1 px-3 text-xs shrink-0"
                       >
-                        {done ? "Review" : "Launch"}
+                        {done ? "Review" : "Solve"}
                       </Link>
                     )}
                   </div>
@@ -337,7 +314,7 @@ export default function WorldMap() {
           </div>
 
           <Link to={`/islands/${planet.id}`} className="btn-solar w-full py-2.5">
-            <span>Open Planet Sector</span>
+            <span>Open Planet Page</span>
             <ArrowRight size={15} aria-hidden="true" />
           </Link>
         </aside>

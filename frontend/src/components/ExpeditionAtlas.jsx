@@ -73,7 +73,7 @@ export function ExpeditionAtlas() {
             <span className="pointer-events-none select-none absolute display-title text-[4.5rem] sm:text-[6.25rem] font-extrabold text-starlight/[0.06] whitespace-nowrap">
               {activePlanet.name}
             </span>
-            <Planet3D key={activePlanet.id} planet={activePlanet} fill showMoons />
+            <Planet3D key={activePlanet.id} planet={activePlanet} fill />
           </div>
           <p className="font-mono text-[10px] text-mist/75 tracking-[0.22em] uppercase mt-1">
             Drag to rotate planet in 3D
@@ -98,22 +98,22 @@ export function ExpeditionAtlas() {
 
           <dl className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-3 border-t border-starlight/10 font-mono text-xs">
             <div className="rounded-md bg-void/45 border border-starlight/10 px-3 py-2">
-              <dt className="text-mist/65 uppercase text-[10px]">Atmosphere</dt>
-              <dd className="text-starlight mt-0.5 truncate">{activePlanet.telemetry.atmosphere}</dd>
+              <dt className="text-mist/65 uppercase text-[10px]">Topic</dt>
+              <dd className="text-starlight mt-0.5 truncate">{activePlanet.topic}</dd>
             </div>
             <div className="rounded-md bg-void/45 border border-starlight/10 px-3 py-2">
-              <dt className="text-mist/65 uppercase text-[10px]">Temp</dt>
-              <dd className="text-starlight mt-0.5">{activePlanet.telemetry.temperature}</dd>
+              <dt className="text-mist/65 uppercase text-[10px]">Missions</dt>
+              <dd className="text-starlight mt-0.5">{activePlanet.totalLevels} Levels</dd>
             </div>
             <div className="rounded-md bg-void/45 border border-starlight/10 px-3 py-2">
-              <dt className="text-mist/65 uppercase text-[10px]">Gravity</dt>
-              <dd className="text-starlight mt-0.5">{activePlanet.telemetry.gravity}</dd>
-            </div>
-            <div className="rounded-md bg-void/45 border border-starlight/10 px-3 py-2">
-              <dt className="text-mist/65 uppercase text-[10px]">Clear Bonus</dt>
+              <dt className="text-mist/65 uppercase text-[10px]">Sector Bonus XP</dt>
               <dd className="text-solar-light mt-0.5 flex items-center gap-1 truncate">
                 <Cpu size={12} aria-hidden="true" /> +{activePlanet.completionReward.xp} XP
               </dd>
+            </div>
+            <div className="rounded-md bg-void/45 border border-starlight/10 px-3 py-2">
+              <dt className="text-mist/65 uppercase text-[10px]">Bonus Coins</dt>
+              <dd className="text-emerald mt-0.5">+{activePlanet.completionReward.coins} Coins</dd>
             </div>
           </dl>
         </div>

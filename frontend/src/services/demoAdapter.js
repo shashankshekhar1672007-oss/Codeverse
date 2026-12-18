@@ -502,11 +502,32 @@ export async function handleDemoRequest(config) {
 
     const dto = buildMissionDto(body.missionId, state);
     const firstCompletion = !state.completedMissions[dto.id];
+    let sectorBonus = null;
     if (firstCompletion) {
       state.completedMissions[dto.id] = new Date().toISOString();
       state.user.xp += dto.xpReward;
-      state.user.level = Math.floor(state.user.xp / 100) + 1;
       state.user.coins += dto.coinReward;
+
+      const planet = PLANETS.find((p) => p.id === dto.islandId);
+      if (planet && !state.user.completedIslands?.includes(planet.id)) {
+        const allDone = Array.from({ length: planet.totalLevels }, (_, i) => `${planet.id}-${i + 1}`).every(
+          (id) => Boolean(state.completedMissions[id])
+        );
+        if (allDone && planet.completionReward) {
+          state.user.completedIslands = [...(state.user.completedIslands || []), planet.id];
+          state.user.xp += planet.completionReward.xp || 0;
+          state.user.coins += planet.completionReward.coins || 0;
+          sectorBonus = {
+            planetId: planet.id,
+            planetName: planet.name,
+            xp: planet.completionReward.xp || 0,
+            coins: planet.completionReward.coins || 0,
+            artifact: planet.completionReward.artifact || null,
+          };
+        }
+      }
+
+      state.user.level = Math.floor(state.user.xp / 100) + 1;
       saveState(state);
     }
 
@@ -523,8 +544,9 @@ export async function handleDemoRequest(config) {
         xp: firstCompletion ? dto.xpReward : 0,
         coins: firstCompletion ? dto.coinReward : 0,
         firstCompletion,
+        ...(sectorBonus ? { sectorBonus } : {}),
       },
-      clue: `Subspace log decrypted: Next orbital coordinates unlocked for ${dto.islandName}.`,
+      clue: `Clue unlocked: Next level coordinates decrypted for ${dto.islandName}.`,
     });
   }
 

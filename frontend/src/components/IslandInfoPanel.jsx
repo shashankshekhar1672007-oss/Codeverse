@@ -31,7 +31,7 @@ export default function IslandInfoPanel({ island }) {
       </div>
 
       <div className="w-full h-[230px] relative z-10">
-        <Planet3D key={island.id} planet={island} fill showMoons />
+        <Planet3D key={island.id} planet={island} fill />
       </div>
 
       <div className="space-y-2 relative z-10">
@@ -68,7 +68,7 @@ export default function IslandInfoPanel({ island }) {
 
       <div className="p-3.5 rounded-md bg-void/65 border border-solar/30 space-y-1.5 relative z-10">
         <div className="flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider text-solar-light">
-          <Award size={14} aria-hidden="true" /> Sector Completion Core
+          <Award size={14} aria-hidden="true" /> Sector Bonus (On Clear)
         </div>
         <p className="font-heading text-sm font-medium text-starlight">
           {island.completionReward?.artifact || "Planetary Artifact"}
