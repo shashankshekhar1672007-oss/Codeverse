@@ -8,7 +8,7 @@ const shopError = (status, code, message) => Object.assign(new Error(message), {
 
 async function seedShop() {
   await ShopItem.bulkWrite(catalogue.map(({ _id, ...fields }) => ({
-    updateOne: { filter: { _id }, update: { $setOnInsert: fields }, upsert: true },
+    updateOne: { filter: { _id }, update: { $set: fields }, upsert: true },
   })));
 }
 

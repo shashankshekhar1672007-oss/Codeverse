@@ -1,5 +1,5 @@
 const COSMETIC_OVERRIDES = {
-  // Frames (Visor & HUD Mounts)
+  // Visor Frames
   gold: {
     name: "Solar Flare Frame",
     description: "A gold-anodized titanium HUD bezel engineered for deep-orbit command suits.",
@@ -15,7 +15,28 @@ const COSMETIC_OVERRIDES = {
     description: "Double-ringed flagship command bezel reserved for elite space explorers.",
     slotLabel: "Visor Frame",
   },
-  // Backgrounds (Orbital Sectors)
+  "ion-pulse": {
+    name: "Ion Pulse Frame",
+    description: "Luminous cyan holographic split-corner visor with laser telemetry pips.",
+    slotLabel: "Visor Frame",
+  },
+  "emerald-matrix": {
+    name: "Bio-Grid Matrix Frame",
+    description: "Neon emerald algorithmic targeting reticle with cybernetic scanner bars.",
+    slotLabel: "Visor Frame",
+  },
+  "crimson-nova": {
+    name: "Crimson Nova Frame",
+    description: "Deep crimson overdrive armor bezel with plasma-beveled lock-on reticles.",
+    slotLabel: "Visor Frame",
+  },
+  singularity: {
+    name: "Event Horizon Apex Frame",
+    description: "Prismatic obsidian-and-gold double aura frame with quantum corner crests.",
+    slotLabel: "Visor Frame",
+  },
+
+  // Orbital Backdrops
   forest: {
     name: "Bioluminescent Exoplanet",
     description: "Twilight alien ridge overlooking a colossal ringed gas giant.",
@@ -34,7 +55,32 @@ const COSMETIC_OVERRIDES = {
     asset: "/assets/accessories/space/ocean-mystery.jpg",
     slotLabel: "Orbital Backdrop",
   },
-  // Pins (Mission Badges)
+  "cyber-ring": {
+    name: "Orbital Ring Citadel",
+    description: "Colossal titanium orbital ring sweeping across deep sapphire starfields.",
+    asset: "/assets/accessories/space/orbital-ring.jpg",
+    slotLabel: "Orbital Backdrop",
+  },
+  "ion-aurora": {
+    name: "Cryo-Aurora Horizon",
+    description: "Crystalline ice spires beneath sweeping emerald-and-cyan plasma auroras.",
+    asset: "/assets/accessories/space/cryo-aurora.jpg",
+    slotLabel: "Orbital Backdrop",
+  },
+  "crimson-supernova": {
+    name: "Supernova Nursery",
+    description: "Radiant crimson-and-gold stellar shockwave filaments around a pulsar.",
+    asset: "/assets/accessories/space/supernova-nursery.jpg",
+    slotLabel: "Orbital Backdrop",
+  },
+  "black-hole": {
+    name: "Singularity Event Horizon",
+    description: "Gravitational-lensed obsidian black hole ringed by a golden accretion disk.",
+    asset: "/assets/accessories/space/singularity-horizon.jpg",
+    slotLabel: "Orbital Backdrop",
+  },
+
+  // Mission Badges
   compass: {
     name: "Pulsar Orbit Badge",
     description: "An engraved astrogation vector insignia worn on EVA chest plates.",
@@ -50,7 +96,8 @@ const COSMETIC_OVERRIDES = {
     description: "A holographic trajectory crest issued by Codeverse Command.",
     slotLabel: "Mission Badge",
   },
-  // Companions (Space Drones)
+
+  // Space Drones
   owl: {
     name: "Starlight Owl Bot",
     description: "Autonomous white-and-gold night optics drone with silent ion thrusters.",
@@ -78,6 +125,17 @@ export const COSMETIC_SLOT_LABELS = {
   companion: "Space Drones",
 };
 
+// Direct ID lookup so any component can render the user's active backdrop immediately
+const BACKDROP_BY_ID = {
+  "636f646573737973686f7004": { visual: "forest", ...COSMETIC_OVERRIDES.forest },
+  "636f646573737973686f7005": { visual: "dunes", ...COSMETIC_OVERRIDES.dunes },
+  "636f646573737973686f7006": { visual: "ocean", ...COSMETIC_OVERRIDES.ocean },
+  "636f646573737973686f7011": { visual: "cyber-ring", ...COSMETIC_OVERRIDES["cyber-ring"] },
+  "636f646573737973686f7012": { visual: "ion-aurora", ...COSMETIC_OVERRIDES["ion-aurora"] },
+  "636f646573737973686f7013": { visual: "crimson-supernova", ...COSMETIC_OVERRIDES["crimson-supernova"] },
+  "636f646573737973686f7014": { visual: "black-hole", ...COSMETIC_OVERRIDES["black-hole"] },
+};
+
 export function presentCosmetic(item) {
   if (!item) return item;
   const override = Object.hasOwn(COSMETIC_OVERRIDES, item.visual) ? COSMETIC_OVERRIDES[item.visual] : null;
@@ -86,7 +144,7 @@ export function presentCosmetic(item) {
     ...item,
     name: override.name,
     description: override.description,
-    cosmicAsset: override.asset ?? null,
+    cosmicAsset: override.asset ?? item.asset ?? null,
     slotLabel: override.slotLabel,
   };
 }
@@ -94,5 +152,15 @@ export function presentCosmetic(item) {
 export function equipmentArtwork(item) {
   if (!item) return null;
   const override = Object.hasOwn(COSMETIC_OVERRIDES, item.visual) ? COSMETIC_OVERRIDES[item.visual] : null;
-  return override?.asset ?? null;
+  return override?.asset ?? item.asset ?? null;
+}
+
+export function resolveEquippedBackdrop(user) {
+  const id = user?.avatar?.equipped?.background;
+  if (!id) return null;
+  if (typeof id === "object" && id !== null) {
+    const presented = presentCosmetic(id);
+    return { ...presented, asset: equipmentArtwork(presented) };
+  }
+  return BACKDROP_BY_ID[String(id)] ?? null;
 }

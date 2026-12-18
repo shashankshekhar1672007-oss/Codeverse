@@ -10,9 +10,10 @@ const userSchema = new Schema({
   coins: { type: Number, default: 0, min: 0 },
   completedIslands: [{ type: Schema.Types.ObjectId, ref: "Island" }],
   avatar: {
-    base: { type: String, default: "default" },
+    base: { type: String, default: "explorer-01" },
     equipped: { type: Map, of: Schema.Types.ObjectId, default: {} }, // slot -> ShopItem
   },
+  unlockedAvatars: { type: [String], default: ["explorer-01", "explorer-02"] },
   inventory: [{ type: Schema.Types.ObjectId, ref: "ShopItem" }],
   inventoryPurchases: [{
     _id: false,

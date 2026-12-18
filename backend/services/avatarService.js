@@ -1,23 +1,76 @@
 const User = require("../models/User");
 const ShopItem = require("../models/ShopItem");
 const { isObjectIdOrHexString } = require("mongoose");
-const BASE_AVATARS = new Set(
-  Array.from({ length: 10 }, (_, i) => `explorer-${String(i + 1).padStart(2, "0")}`)
-);
+const { AVATAR_PRICE_BY_ID, FREE_AVATAR_IDS } = require("../data/avatars");
+
 const EQUIPMENT_SLOTS = new Set(["frame", "background", "pin", "companion"]);
+const avatarError = (status, code, message) => Object.assign(new Error(message), { status, code });
 
 async function equipAvatar(userId, body, UserModel = User) {
   if (!body || typeof body !== "object" || Array.isArray(body) ||
-      Object.keys(body).length !== 1 || !BASE_AVATARS.has(body.base)) {
-    throw Object.assign(new Error("Choose an available explorer avatar"), {
-      status: 400, code: "INVALID_AVATAR",
-    });
+      Object.keys(body).length !== 1 || !AVATAR_PRICE_BY_ID.has(body.base)) {
+    throw avatarError(400, "INVALID_AVATAR", "Choose an available explorer avatar");
   }
-  const user = await UserModel.findByIdAndUpdate(userId, {
-    $set: { "avatar.base": body.base },
-  }, { new: true });
-  if (!user) throw Object.assign(new Error("User not found"), { status: 404, code: "USER_NOT_FOUND" });
-  return user;
+
+  if (FREE_AVATAR_IDS.has(body.base)) {
+    const user = await UserModel.findByIdAndUpdate(
+      userId,
+      { $set: { "avatar.base": body.base } },
+      { new: true }
+    );
+    if (!user) throw avatarError(404, "USER_NOT_FOUND", "User not found");
+    return user;
+  }
+
+  const user = await UserModel.findOneAndUpdate(
+    { _id: userId, unlockedAvatars: body.base },
+    { $set: { "avatar.base": body.base } },
+    { new: true }
+  );
+  if (user) return user;
+
+  const existing = await UserModel.findById(userId).select("unlockedAvatars").lean();
+  if (!existing) throw avatarError(404, "USER_NOT_FOUND", "User not found");
+  throw avatarError(403, "AVATAR_LOCKED", "Unlock this Space Explorer with Star Credits before assigning.");
+}
+
+async function unlockAvatar(userId, body, UserModel = User) {
+  if (!body || typeof body !== "object" || Array.isArray(body) ||
+      Object.keys(body).length !== 1 || !AVATAR_PRICE_BY_ID.has(body.base)) {
+    throw avatarError(400, "INVALID_AVATAR", "Choose an available explorer avatar");
+  }
+
+  const price = AVATAR_PRICE_BY_ID.get(body.base);
+  if (price === 0) {
+    const user = await UserModel.findByIdAndUpdate(
+      userId,
+      { $addToSet: { unlockedAvatars: body.base }, $set: { "avatar.base": body.base } },
+      { new: true }
+    );
+    if (!user) throw avatarError(404, "USER_NOT_FOUND", "Explorer account not found.");
+    return user;
+  }
+
+  const user = await UserModel.findOneAndUpdate(
+    { _id: userId, coins: { $gte: price }, unlockedAvatars: { $ne: body.base } },
+    {
+      $inc: { coins: -price },
+      $addToSet: { unlockedAvatars: body.base },
+      $set: { "avatar.base": body.base },
+    },
+    { new: true }
+  );
+  if (user) return user;
+
+  const current = await UserModel.findById(userId).select("coins unlockedAvatars").lean();
+  if (!current) throw avatarError(404, "USER_NOT_FOUND", "Explorer account not found.");
+  if ((current.unlockedAvatars ?? []).includes(body.base)) {
+    throw avatarError(409, "AVATAR_ALREADY_UNLOCKED", "This Space Explorer is already unlocked.");
+  }
+  if (current.coins < price) {
+    throw avatarError(409, "INSUFFICIENT_COINS", `You need ${price - current.coins} more Star Credits to unlock this explorer.`);
+  }
+  throw avatarError(409, "BALANCE_CHANGED", "Your account changed. Please retry.");
 }
 
 const equipmentError = (status, code, message) => Object.assign(new Error(message), { status, code });
@@ -44,4 +97,4 @@ async function equipItem(userId, body, { Users = User, Items = ShopItem } = {}) 
   return user;
 }
 
-module.exports = { equipAvatar, equipItem };
+module.exports = { equipAvatar, unlockAvatar, equipItem };

@@ -1,6 +1,7 @@
 import { Award, Orbit } from "lucide-react";
 import { useProgression } from "../game/progression.js";
 import CoinDisplay from "./CoinDisplay.jsx";
+import { EquippedBackdropLayer } from "./EquippedBackdropLayer.jsx";
 import { Planet3D } from "./Planet3D.jsx";
 
 export default function IslandInfoPanel({ island }) {
@@ -12,7 +13,11 @@ export default function IslandInfoPanel({ island }) {
   const pct = totalLevels > 0 ? Math.round((completedCount / totalLevels) * 100) : 0;
 
   return (
-    <aside className="hud-panel hud-reticles p-5 sm:p-6 space-y-5 overflow-hidden relative">
+    <aside className="hud-panel p-5 sm:p-6 space-y-5 overflow-hidden relative">
+      <EquippedBackdropLayer
+        imageClassName="opacity-20"
+        overlayStyle="linear-gradient(180deg, rgba(5,7,13,0.72) 0%, rgba(5,7,13,0.92) 100%)"
+      />
       <div
         className="pointer-events-none absolute -top-20 -right-20 w-56 h-56 rounded-full blur-3xl opacity-20"
         style={{ background: island.visual?.atmosphere || "#38bdf8" }}

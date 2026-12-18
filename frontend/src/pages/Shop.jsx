@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Check, Cpu, Frame, Orbit, ShoppingBag, Sparkles } from "lucide-react";
 import { Link, useSearchParams } from "react-router-dom";
 import CoinDisplay from "../components/CoinDisplay.jsx";
+import { EquippedBackdropLayer } from "../components/EquippedBackdropLayer.jsx";
 import { ShopArtwork } from "../components/ShopArtwork.jsx";
 import { ShopItem } from "../components/ShopItem.jsx";
 import { resolveAvatar } from "../data/avatars.js";
@@ -118,8 +119,9 @@ export default function Shop() {
 
   return (
     <section className="space-y-6">
-      <header className="hud-panel hud-reticles p-5 sm:p-6 flex flex-wrap items-center justify-between gap-4">
-        <div>
+      <header className="hud-panel relative overflow-hidden p-5 sm:p-6 flex flex-wrap items-center justify-between gap-4">
+        <EquippedBackdropLayer imageClassName="opacity-35" />
+        <div className="relative z-10">
           <p className="telemetry-kicker text-solar-light">
             <ShoppingBag size={14} aria-hidden="true" /> Orbital Requisition Bay
           </p>
@@ -130,7 +132,7 @@ export default function Shop() {
             Acquire visor frames, orbital backdrops, mission badges, and space drones using Star Credits.
           </p>
         </div>
-        <div className="px-4 py-2.5 rounded-lg bg-void/80 border border-solar/35">
+        <div className="relative z-10 px-4 py-2.5 rounded-lg bg-void/80 border border-solar/35">
           <p className="font-mono text-[10px] uppercase tracking-widest text-mist">Credit Balance</p>
           <CoinDisplay coins={balance} size={20} className="mt-0.5 text-base" />
         </div>

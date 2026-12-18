@@ -13,6 +13,7 @@ import { ExpeditionMaze } from "../components/puzzles/ExpeditionMaze.jsx";
 import { StructureWorkshop } from "../components/puzzles/StructureWorkshop.jsx";
 import { CodeRestoration } from "../components/puzzles/CodeRestoration.jsx";
 import { PuzzleInsignia } from "../components/puzzles/PuzzleInsignia.jsx";
+import { EquippedBackdropLayer } from "../components/EquippedBackdropLayer.jsx";
 import CoinDisplay from "../components/CoinDisplay.jsx";
 
 const modes = {
@@ -128,14 +129,10 @@ function PuzzleLobby() {
     <div className="space-y-6">
       <header className="hud-panel hud-reticles overflow-hidden">
         <div className="relative p-6 sm:p-8 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-          <img
-            src="/assets/scenes/observatory-hero.jpg"
-            alt=""
-            className="absolute inset-0 w-full h-full object-cover -z-20 opacity-45"
-          />
-          <div
-            className="absolute inset-0 -z-10"
-            style={{ background: "linear-gradient(90deg, rgba(5,7,13,0.94) 0%, rgba(5,7,13,0.75) 60%, rgba(5,7,13,0.5) 100%)" }}
+          <EquippedBackdropLayer
+            fallbackSrc="/assets/scenes/observatory-hero.jpg"
+            imageClassName="opacity-45"
+            overlayStyle="linear-gradient(90deg, rgba(5,7,13,0.94) 0%, rgba(5,7,13,0.75) 60%, rgba(5,7,13,0.5) 100%)"
           />
           <div className="space-y-2 max-w-2xl">
             <p className="telemetry-kicker text-solar-light">

@@ -1,5 +1,6 @@
 import { ArrowRight, Rocket } from "lucide-react";
 import CoinDisplay from "../CoinDisplay.jsx";
+import { EquippedBackdropLayer } from "../EquippedBackdropLayer.jsx";
 import { ArchiveEmblem } from "./ArchiveEmblem.jsx";
 import { recordedDate } from "./archivePresentation.js";
 
@@ -11,17 +12,10 @@ export function ArchiveIntroduction({ summary, latest, onOpen }) {
   return (
     <header className="hud-panel hud-reticles overflow-hidden">
       <div className="relative min-h-[210px] sm:min-h-[250px] flex items-center p-6 sm:p-10">
-        <img
-          src="/assets/scenes/observatory-hero.jpg"
-          alt=""
-          className="absolute inset-0 w-full h-full object-cover -z-20"
-          fetchPriority="high"
-        />
-        <div
-          className="absolute inset-0 -z-10"
-          style={{
-            background: "linear-gradient(95deg, rgba(5,7,13,0.92) 0%, rgba(5,7,13,0.68) 55%, rgba(5,7,13,0.3) 100%)",
-          }}
+        <EquippedBackdropLayer
+          fallbackSrc="/assets/scenes/observatory-hero.jpg"
+          imageClassName="opacity-65"
+          overlayStyle="linear-gradient(95deg, rgba(5,7,13,0.92) 0%, rgba(5,7,13,0.68) 55%, rgba(5,7,13,0.3) 100%)"
         />
         <div className="max-w-2xl space-y-2">
           <p className="telemetry-kicker text-solar-light">

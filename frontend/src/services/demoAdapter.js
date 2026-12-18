@@ -3,19 +3,40 @@ import { PLANETS } from "../data/planets.js";
 export const DEMO_TOKEN = "demo-token";
 const STORAGE_KEY = "codeverse_demo_state_v1";
 
+const AVATAR_PRICES = {
+  "explorer-01": 0,
+  "explorer-02": 0,
+  "explorer-03": 120,
+  "explorer-04": 200,
+  "explorer-05": 320,
+  "explorer-06": 480,
+  "explorer-07": 680,
+  "explorer-08": 920,
+  "explorer-09": 1200,
+  "explorer-10": 1500,
+};
+
 const SHOP_CATALOGUE = [
-  ["frame", "Solar Flare Frame", "A gold-anodized titanium HUD bezel engineered for deep-orbit command suits.", 35, "gold"],
+  ["frame", "Solar Flare Frame", "A gold-anodized titanium HUD bezel engineered for deep-orbit command suits.", 60, "gold"],
   ["frame", "Lunar Alloy Frame", "Brushed titanium orbital framing with crisp telemetry corner reticles.", 55, "silver"],
-  ["frame", "Nebula Crown Frame", "Double-ringed flagship command bezel reserved for elite space explorers.", 85, "royal"],
-  ["background", "Bioluminescent Exoplanet", "Twilight alien ridge overlooking a colossal ringed gas giant.", 30, "forest"],
+  ["frame", "Nebula Crown Frame", "Double-ringed flagship command bezel reserved for elite space explorers.", 110, "royal"],
+  ["background", "Bioluminescent Exoplanet", "Twilight alien ridge overlooking a colossal ringed gas giant.", 50, "forest"],
   ["background", "Twin-Sun Dunes", "Amber desert horizon illuminated by binary suns and rising moons.", 45, "dunes"],
-  ["background", "Deep Space Nebula", "Luminous cyan-and-gold starlight clouds drifting across an asteroid belt.", 60, "ocean"],
+  ["background", "Deep Space Nebula", "Luminous cyan-and-gold starlight clouds drifting across an asteroid belt.", 55, "ocean"],
   ["pin", "Pulsar Orbit Badge", "An engraved astrogation vector insignia worn on EVA chest plates.", 20, "compass"],
   ["pin", "Starlight Core Badge", "A gilded cargo-lock emblem marking recovered planetary artifacts.", 30, "treasure"],
   ["pin", "Galactic Chart Badge", "A holographic trajectory crest issued by Codeverse Command.", 40, "map"],
   ["companion", "Starlight Owl Bot", "Autonomous white-and-gold night optics drone with silent ion thrusters.", 50, "owl"],
   ["companion", "Solaris Fox Drone", "Agile amber-titanium surface scout equipped with a telemetry visor.", 70, "fox"],
   ["companion", "Void Raven Probe", "Obsidian deep-void reconnaissance drone tuned for anomaly sweeps.", 90, "raven"],
+  ["frame", "Ion Pulse Frame", "Luminous cyan holographic split-corner visor with laser telemetry pips.", 85, "ion-pulse"],
+  ["frame", "Bio-Grid Matrix Frame", "Neon emerald algorithmic targeting reticle with cybernetic scanner bars.", 140, "emerald-matrix"],
+  ["frame", "Crimson Nova Frame", "Deep crimson overdrive armor bezel with plasma-beveled lock-on reticles.", 220, "crimson-nova"],
+  ["frame", "Event Horizon Apex Frame", "Prismatic obsidian-and-gold double aura frame with quantum corner crests.", 380, "singularity"],
+  ["background", "Orbital Ring Citadel", "Colossal titanium orbital ring sweeping across deep sapphire starfields.", 95, "cyber-ring"],
+  ["background", "Cryo-Aurora Horizon", "Crystalline ice spires beneath sweeping emerald-and-cyan plasma auroras.", 160, "ion-aurora"],
+  ["background", "Supernova Nursery", "Radiant crimson-and-gold stellar shockwave filaments around a pulsar.", 260, "crimson-supernova"],
+  ["background", "Singularity Event Horizon", "Gravitational-lensed obsidian black hole ringed by a golden accretion disk.", 420, "black-hole"],
 ].map(([slot, name, description, price, visual], index) => ({
   id: "636f646573737973686f70" + (index + 1).toString(16).padStart(2, "0"),
   slot,
@@ -116,6 +137,7 @@ function defaultState() {
       level: 4,
       coins: 450,
       avatar: { base: "explorer-01", equipped: {} },
+      unlockedAvatars: ["explorer-01", "explorer-02"],
       inventory: ["636f646573737973686f7007"],
       inventoryPurchases: [{ item: "636f646573737973686f7007", purchasedAt: now }],
       achievements: [{ achievement: "first-expedition", unlockedAt: now, reward: { coins: 30 } }],
@@ -439,12 +461,38 @@ export async function handleDemoRequest(config) {
   }
 
   if (method === "patch" && path === "/users/me/avatar") {
+    const unlocked = new Set(state.user.unlockedAvatars ?? ["explorer-01", "explorer-02"]);
     if (body.base) {
+      const price = AVATAR_PRICES[body.base] ?? 0;
+      if (price > 0 && !unlocked.has(body.base)) {
+        return fail(403, "AVATAR_LOCKED", "Unlock this Space Explorer with Star Credits before assigning.");
+      }
       state.user.avatar.base = body.base;
     } else if (body.slot) {
       if (body.itemId === null) delete state.user.avatar.equipped[body.slot];
       else state.user.avatar.equipped[body.slot] = body.itemId;
     }
+    saveState(state);
+    return ok(state.user);
+  }
+
+  if (method === "post" && path === "/users/me/avatar/unlock") {
+    const base = body.base;
+    const price = AVATAR_PRICES[base];
+    if (price === undefined) return fail(400, "INVALID_AVATAR", "Choose an available explorer avatar.");
+    state.user.unlockedAvatars ??= ["explorer-01", "explorer-02"];
+    if (state.user.unlockedAvatars.includes(base) || price === 0) {
+      if (!state.user.unlockedAvatars.includes(base)) state.user.unlockedAvatars.push(base);
+      state.user.avatar.base = base;
+      saveState(state);
+      return ok(state.user);
+    }
+    if (state.user.coins < price) {
+      return fail(409, "INSUFFICIENT_COINS", `You need ${price - state.user.coins} more Star Credits to unlock this explorer.`);
+    }
+    state.user.coins -= price;
+    state.user.unlockedAvatars.push(base);
+    state.user.avatar.base = base;
     saveState(state);
     return ok(state.user);
   }

@@ -1,26 +1,65 @@
 const { test } = require("node:test");
 const assert = require("node:assert/strict");
-const { equipAvatar, equipItem } = require("../services/avatarService");
+const { equipAvatar, unlockAvatar, equipItem } = require("../services/avatarService");
 
-test("equipping updates only the authenticated user's base avatar", async () => {
-  const profile = { avatar: { base: "explorer-04", equipped: { hat: "owned" } }, xp: 500 };
-  const model = {
+test("equipping updates only the authenticated user's unlocked base avatar", async () => {
+  const freeProfile = { avatar: { base: "explorer-02", equipped: {} }, xp: 500 };
+  const freeModel = {
     findByIdAndUpdate: async (id, update, options) => {
       assert.equal(id, "authenticated-player");
-      assert.deepEqual(update, { $set: { "avatar.base": "explorer-04" } });
+      assert.deepEqual(update, { $set: { "avatar.base": "explorer-02" } });
       assert.deepEqual(options, { new: true });
-      return profile;
+      return freeProfile;
     },
   };
-  assert.equal(await equipAvatar("authenticated-player", { base: "explorer-04" }, model), profile);
-  const topTier = { avatar: { base: "explorer-10", equipped: {} } };
-  const topModel = {
-    findByIdAndUpdate: async (id, update) => {
+  assert.equal(await equipAvatar("authenticated-player", { base: "explorer-02" }, freeModel), freeProfile);
+
+  const paidProfile = { avatar: { base: "explorer-10", equipped: {} }, unlockedAvatars: ["explorer-01", "explorer-02", "explorer-10"] };
+  const paidModel = {
+    findOneAndUpdate: async (filter, update) => {
+      assert.deepEqual(filter, { _id: "authenticated-player", unlockedAvatars: "explorer-10" });
       assert.deepEqual(update, { $set: { "avatar.base": "explorer-10" } });
-      return topTier;
+      return paidProfile;
     },
   };
-  assert.equal(await equipAvatar("authenticated-player", { base: "explorer-10" }, topModel), topTier);
+  assert.equal(await equipAvatar("authenticated-player", { base: "explorer-10" }, paidModel), paidProfile);
+});
+
+test("assigning locked explorer fails with AVATAR_LOCKED", async () => {
+  const model = {
+    findOneAndUpdate: async () => null,
+    findById: () => ({ select: () => ({ lean: async () => ({ unlockedAvatars: ["explorer-01", "explorer-02"] }) }) }),
+  };
+  await assert.rejects(equipAvatar("authenticated-player", { base: "explorer-05" }, model), {
+    code: "AVATAR_LOCKED",
+    status: 403,
+  });
+});
+
+test("unlockAvatar checks balance and grants ownership atomically", async () => {
+  const unlocked = { coins: 180, avatar: { base: "explorer-03" }, unlockedAvatars: ["explorer-01", "explorer-02", "explorer-03"] };
+  const model = {
+    findOneAndUpdate: async (filter, update, options) => {
+      assert.deepEqual(filter, { _id: "player", coins: { $gte: 120 }, unlockedAvatars: { $ne: "explorer-03" } });
+      assert.deepEqual(update, {
+        $inc: { coins: -120 },
+        $addToSet: { unlockedAvatars: "explorer-03" },
+        $set: { "avatar.base": "explorer-03" },
+      });
+      assert.deepEqual(options, { new: true });
+      return unlocked;
+    },
+  };
+  assert.equal(await unlockAvatar("player", { base: "explorer-03" }, model), unlocked);
+
+  const brokeModel = {
+    findOneAndUpdate: async () => null,
+    findById: () => ({ select: () => ({ lean: async () => ({ coins: 50, unlockedAvatars: ["explorer-01", "explorer-02"] }) }) }),
+  };
+  await assert.rejects(unlockAvatar("player", { base: "explorer-03" }, brokeModel), {
+    status: 409,
+    code: "INSUFFICIENT_COINS",
+  });
 });
 
 test("unknown avatars and extra fields are rejected before persistence", async () => {
@@ -28,6 +67,7 @@ test("unknown avatars and extra fields are rejected before persistence", async (
   for (const body of [null, [], {}, { base: "explorer-99" }, { base: "/assets/avatars/explorer-01.webp" },
     { base: "explorer-02", xp: 999 }, { base: "explorer-03", user: "another-player" }]) {
     await assert.rejects(equipAvatar("authenticated-player", body, model), { code: "INVALID_AVATAR", status: 400 });
+    await assert.rejects(unlockAvatar("authenticated-player", body, model), { code: "INVALID_AVATAR", status: 400 });
   }
 });
 

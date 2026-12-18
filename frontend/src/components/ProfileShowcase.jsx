@@ -3,6 +3,7 @@ import { LogOut, Rocket } from "lucide-react";
 import { getRankProgress } from "../game/rankProgress.js";
 import { useAuth } from "../hooks/useAuth.js";
 import CoinDisplay from "./CoinDisplay.jsx";
+import { EquippedBackdropLayer } from "./EquippedBackdropLayer.jsx";
 import { EquippedPortrait } from "./EquippedPortrait.jsx";
 
 export function ProfileShowcase({ player, avatar, equipment, title }) {
@@ -12,8 +13,12 @@ export function ProfileShowcase({ player, avatar, equipment, title }) {
   const rankTier = rank >= 8 ? "Commander" : rank >= 4 ? "Navigator" : "Cadet";
 
   return (
-    <header className="hud-panel overflow-hidden grid lg:grid-cols-[minmax(0,380px)_minmax(0,1fr)]" aria-labelledby="chronicle-title">
-      <figure className="p-5 sm:p-6 bg-void/60 border-b lg:border-b-0 lg:border-r border-starlight/10 flex flex-col items-center justify-center gap-3">
+    <header className="hud-panel relative overflow-hidden grid lg:grid-cols-[minmax(0,380px)_minmax(0,1fr)]" aria-labelledby="chronicle-title">
+      <EquippedBackdropLayer
+        imageClassName="opacity-25"
+        overlayStyle="linear-gradient(95deg, rgba(5,7,13,0.92) 0%, rgba(5,7,13,0.78) 55%, rgba(5,7,13,0.55) 100%)"
+      />
+      <figure className="relative z-10 p-5 sm:p-6 bg-void/50 border-b lg:border-b-0 lg:border-r border-starlight/10 flex flex-col items-center justify-center gap-3">
         <EquippedPortrait avatar={avatar} equipment={equipment} showcase />
         <figcaption className="font-mono text-xs text-mist">
           {avatar.callsign} · {avatar.tier} // <strong className="text-starlight">{avatar.name}</strong>

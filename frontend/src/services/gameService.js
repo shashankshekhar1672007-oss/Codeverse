@@ -13,4 +13,5 @@ export const getAchievements = () => api.get("/achievements");
 export const getProfile = () => api.get("/users/me");
 export const getProfileJournal = () => api.get("/users/me", { params: { view: "journal" } });
 export const equipAvatar = (base) => api.patch("/users/me/avatar", { base });
+export const unlockExplorer = (base) => api.post("/users/me/avatar/unlock", { base });
 export const equipAvatarItem = (slot, itemId) => api.patch("/users/me/avatar", { slot, itemId });

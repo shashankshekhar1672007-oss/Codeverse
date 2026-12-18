@@ -8,11 +8,12 @@ const item = catalogue.find(entry => entry.name === "Compass Pin");
 const items = { findOne: () => ({ lean: async () => item }) };
 
 test("starter catalogue validates, with stable unique inventory IDs", () => {
-  assert.equal(catalogue.length, 12);
-  assert.equal(new Set(catalogue.map(entry => entry._id)).size, 12);
-  for (const slot of ["frame", "background", "pin", "companion"]) {
-    assert.equal(catalogue.filter(entry => entry.slot === slot).length, 3);
-  }
+  assert.equal(catalogue.length, 20);
+  assert.equal(new Set(catalogue.map(entry => entry._id)).size, 20);
+  assert.equal(catalogue.filter(entry => entry.slot === "frame").length, 7);
+  assert.equal(catalogue.filter(entry => entry.slot === "background").length, 7);
+  assert.equal(catalogue.filter(entry => entry.slot === "pin").length, 3);
+  assert.equal(catalogue.filter(entry => entry.slot === "companion").length, 3);
   for (const entry of catalogue) assert.equal(new ShopItem(entry).validateSync(), undefined);
 });
 
