@@ -44,7 +44,7 @@ First mission completions may include newly earned badges in `data.rewards.achie
 - Sample runs can return `Accepted` for samples only. Only POST `/submissions` can grant rewards.
 - Results stop at the first failure. Each result has `verdict` and `hidden`. Visible cases also include `stdout`, `stderr`, `compileOutput`, `time`, and `memory`. Hidden cases never return these fields, input, expected output, or Judge0 tokens.
 - Judge failures return `data.verdict: "Internal Judge Error"`, `passed: false`; no reward or clue. Infrastructure failures before evaluation can return standard HTTP errors.
-- Successful submission rewards are `{ xp, coins, firstCompletion }`; repeated completion returns zero rewards. Completion and user balance changes share a MongoDB transaction (Atlas/replica set required).
+- Successful submission rewards are `{ xp, coins, firstCompletion, achievements?, sectorBonus?, puzzleMilestone? }`; repeated completion returns zero rewards. Completion and user balance changes share a MongoDB transaction (Atlas/replica set required).
 - Comparator normalizes CRLF/CR, strips trailing spaces/tabs per line and terminal newlines. Leading whitespace, interior spacing, blank interior lines and case remain significant. An explicitly configured `unorderedLines` validator preserves duplicate counts.
 - Mission reference validation covers C++17, Java and Python 3. Tests, references, description, limits, and validator changes invalidate the stored fingerprint. Hidden, reference, and validation fields use `select: false`.
 
