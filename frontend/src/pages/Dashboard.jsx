@@ -1,62 +1,17 @@
 import { Link } from "react-router-dom";
-import { ArrowRight, CheckCircle2, Orbit } from "lucide-react";
+import { CheckCircle2, Orbit } from "lucide-react";
 import { useAuth } from "../hooks/useAuth.js";
 import { PLANETS } from "../data/planets.js";
-import { useProgression, getIslandProgress } from "../game/progression.js";
+import { getIslandProgress } from "../game/progression.js";
 import PlayerProfileSummary from "../components/PlayerProfileSummary.jsx";
 import { EarnedBadges } from "../components/EarnedBadges.jsx";
-import { Planet3D } from "../components/Planet3D.jsx";
 
 export default function Dashboard() {
   const { user } = useAuth();
-  const overall = useProgression();
 
   return (
     <div className="space-y-8">
       {user && <PlayerProfileSummary player={user} />}
-
-      {/* Hero Callout to 3D Star Atlas */}
-      <section className="hud-panel hud-reticles overflow-hidden p-6 sm:p-8 relative">
-        <div
-          className="pointer-events-none absolute inset-0 opacity-35"
-          style={{
-            background:
-              "radial-gradient(circle at 85% 45%, rgb(var(--c-ion) / 0.25), transparent 55%), radial-gradient(circle at 15% 80%, rgb(var(--c-solar) / 0.16), transparent 50%)",
-          }}
-        />
-        <div className="relative z-10 grid lg:grid-cols-[minmax(0,1.4fr)_auto] gap-8 items-center">
-          <div className="space-y-4 max-w-2xl">
-            <div className="flex flex-wrap items-center gap-3">
-              <span className="font-mono text-[11px] uppercase tracking-[0.2em] px-2.5 py-1 rounded bg-solar/15 border border-solar/40 text-solar-light">
-                Dashboard
-              </span>
-              <span className="font-mono text-xs text-mist">
-                10 Planets · {overall.completedCases}/{overall.totalCases} Missions Completed ({overall.percentage}%)
-              </span>
-            </div>
-            <h1 className="display-title text-4xl sm:text-5xl font-bold text-starlight">
-              Explore the 3D Star Map
-            </h1>
-            <p className="text-sm sm:text-base text-mist leading-relaxed">
-              Travel across 10 DSA worlds—from Arrays on Indexia Prime to Dynamic Programming on Chrono-Rift X. Your progress updates live as you solve missions.
-            </p>
-            <div className="flex flex-wrap items-center gap-4 pt-1">
-              <Link to="/map" className="btn-solar">
-                <Orbit size={17} aria-hidden="true" />
-                <span>Open 3D Star Map</span>
-                <ArrowRight size={16} aria-hidden="true" />
-              </Link>
-              <Link to="/puzzles" className="btn-airlock">
-                <span>Open Puzzles</span>
-              </Link>
-            </div>
-          </div>
-
-          <div className="hidden sm:flex w-72 h-52 justify-center">
-            <Planet3D planet={PLANETS[0]} fill interactive={false} />
-          </div>
-        </div>
-      </section>
 
       {/* 10 Planetary Sectors Grid */}
       <section className="space-y-4">

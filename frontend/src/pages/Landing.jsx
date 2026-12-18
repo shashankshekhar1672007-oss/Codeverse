@@ -1,4 +1,4 @@
-import { ArrowDown, ArrowRight, Code2, Orbit, Radio, Terminal, Users } from "lucide-react";
+import { ArrowDown, ArrowRight, Code2, Compass, Crown, Orbit, Radio, Rocket, Terminal, Users } from "lucide-react";
 import { Link } from "react-router-dom";
 import { ExpeditionAtlas } from "../components/ExpeditionAtlas.jsx";
 import { Planet3D } from "../components/Planet3D.jsx";
@@ -50,9 +50,33 @@ const protocolSteps = [
 ];
 
 const ranks = [
-  { tier: "TIER I", title: "Cadet", detail: "Start with Arrays, Strings, and Linked Lists to build your core skills." },
-  { tier: "TIER II", title: "Navigator", detail: "Tackle Stacks, Queues, Sorting, Searching, and Recursion." },
-  { tier: "TIER III", title: "Commander", detail: "Master Trees, Graphs, and Dynamic Programming across the outer rim." },
+  {
+    icon: Compass,
+    step: "01",
+    tier: "TIER I · CORE SECTORS",
+    accent: "from-ion/60 to-transparent",
+    iconStyle: "text-ion border-ion/35",
+    title: "Cadet",
+    detail: "Start with Arrays, Strings, and Linked Lists across inner sectors to build your foundations.",
+  },
+  {
+    icon: Rocket,
+    step: "02",
+    tier: "TIER II · DEEP ORBIT",
+    accent: "from-solar/60 to-transparent",
+    iconStyle: "text-solar-light border-solar/35",
+    title: "Navigator",
+    detail: "Tackle Stacks, Queues, Sorting, Searching, and Recursion to unlock mid-rim worlds.",
+  },
+  {
+    icon: Crown,
+    step: "03",
+    tier: "TIER III · OUTER RIM",
+    accent: "from-emerald/60 to-transparent",
+    iconStyle: "text-emerald border-emerald/35",
+    title: "Commander",
+    detail: "Master Trees, Graphs, and Dynamic Programming to claim every Sector Bonus.",
+  },
 ];
 
 export default function Landing() {
@@ -274,34 +298,47 @@ export default function Landing() {
         </div>
       </section>
 
-      {/* Section 04: Rank Progression */}
-      <section className="border-t border-starlight/10 bg-gradient-to-b from-cosmos/80 to-void py-20">
-        <div className="max-w-5xl mx-auto px-4 sm:px-8 text-center space-y-10">
-          <div className="space-y-2">
-            <p className="telemetry-kicker text-solar-light justify-center">04 // Rank Up</p>
-            <h2 className="display-title text-4xl sm:text-5xl font-bold text-starlight">
-              Ascend Through Codeverse
-            </h2>
-            <p className="text-mist max-w-xl mx-auto">
-              Every solved mission earns XP, coins, and rank badges.
-            </p>
-          </div>
-
-          <div className="grid sm:grid-cols-3 gap-5 text-left">
-            {ranks.map((r) => (
-              <div key={r.tier} className="hud-panel hud-reticles p-6 space-y-2">
-                <span className="font-mono text-xs text-ion">{r.tier}</span>
-                <h3 className="display-title text-2xl font-bold text-starlight">{r.title}</h3>
-                <p className="text-sm text-mist">{r.detail}</p>
-              </div>
-            ))}
-          </div>
-
-          <div>
-            <Link to={isAuthenticated ? "/dashboard" : "/register"} className="btn-solar px-8 py-3.5 text-base">
+      {/* Section 04: Rank Progression (aligned with Sections 01–03) */}
+      <section id="rank-progression" className="border-t border-starlight/10 bg-cosmos/40 py-20">
+        <div className="max-w-[92rem] mx-auto px-4 sm:px-8 space-y-10">
+          <header className="flex flex-wrap items-end justify-between gap-4">
+            <div className="space-y-2 max-w-2xl">
+              <p className="telemetry-kicker text-solar-light">04 // Rank Up</p>
+              <h2 className="display-title text-4xl sm:text-5xl font-bold text-starlight">
+                Ascend Through Codeverse
+              </h2>
+              <p className="text-mist">
+                Every solved mission earns XP, Star Credits, and explorer rank badges across the galaxy.
+              </p>
+            </div>
+            <Link to={isAuthenticated ? "/dashboard" : "/register"} className="btn-solar">
               <span>{isAuthenticated ? "Open Dashboard" : "Create Free Account"}</span>
-              <ArrowRight size={18} aria-hidden="true" />
+              <ArrowRight size={16} aria-hidden="true" />
             </Link>
+          </header>
+
+          <div className="grid md:grid-cols-3 gap-5">
+            {ranks.map(({ icon: Icon, step, tier, accent, iconStyle, title, detail }) => (
+              <article
+                key={step}
+                className="hud-panel p-6 relative overflow-hidden flex flex-col justify-between gap-6 group hover:border-starlight/25 transition-all"
+              >
+                <div className={`pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r ${accent}`} />
+                <div className="flex items-start justify-between gap-4">
+                  <span className={`w-11 h-11 rounded-lg bg-hull-light border flex items-center justify-center ${iconStyle}`}>
+                    <Icon size={20} aria-hidden="true" />
+                  </span>
+                  <span className="display-title text-4xl font-extrabold text-starlight/10 group-hover:text-starlight/20 transition-colors">
+                    {step}
+                  </span>
+                </div>
+                <div className="space-y-2">
+                  <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-ion">{tier}</p>
+                  <h3 className="font-heading font-semibold text-xl text-starlight">{title}</h3>
+                  <p className="text-sm text-mist leading-relaxed">{detail}</p>
+                </div>
+              </article>
+            ))}
           </div>
         </div>
       </section>

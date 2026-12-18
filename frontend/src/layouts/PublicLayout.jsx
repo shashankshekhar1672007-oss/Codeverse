@@ -4,6 +4,7 @@ import { Link, NavLink, Outlet, useLocation } from "react-router-dom";
 import Navbar from "../components/Navbar.jsx";
 import { SpaceBackground } from "../components/SpaceBackground.jsx";
 import { CodeverseBrand } from "../components/CodeverseBrand.jsx";
+import { Footer } from "../components/Footer.jsx";
 import { useAuth } from "../hooks/useAuth.js";
 
 export default function PublicLayout() {
@@ -47,9 +48,7 @@ export default function PublicLayout() {
       <main className="flex-1 min-w-0">
         <Outlet />
       </main>
-      <footer className="border-t border-starlight/10 bg-void/90 py-5 px-4 text-center font-mono text-[11px] uppercase tracking-[0.2em] text-mist/80">
-        Codeverse · Universe of Coding · 10 Star Sectors
-      </footer>
+      <Footer />
     </div>
   );
 }

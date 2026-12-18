@@ -1,6 +1,7 @@
 import { Outlet, useLocation } from "react-router-dom";
 import Navbar from "../components/Navbar.jsx";
 import { SpaceBackground } from "../components/SpaceBackground.jsx";
+import { Footer } from "../components/Footer.jsx";
 
 export default function MainLayout() {
   const { pathname } = useLocation();
@@ -19,9 +20,7 @@ export default function MainLayout() {
       >
         <Outlet />
       </main>
-      <footer className="border-t border-starlight/10 py-4 px-4 text-center font-mono text-[11px] uppercase tracking-[0.2em] text-mist/70">
-        Codeverse · Universe of Coding · 10 Star Sectors
-      </footer>
+      <Footer compact={isFullBleed} />
     </div>
   );
 }
