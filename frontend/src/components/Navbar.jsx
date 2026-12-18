@@ -1,8 +1,7 @@
 import { useLayoutEffect, useRef } from "react";
 import { NavLink, Link } from "react-router-dom";
-import { Award, LayoutDashboard, Orbit, Radio, ShoppingBag, User, Users } from "lucide-react";
+import { Award, LayoutDashboard, LogOut, Orbit, Radio, ShoppingBag, User, Users } from "lucide-react";
 import { useAuth } from "../hooks/useAuth.js";
-import PlayerHeader from "./PlayerHeader.jsx";
 import { CodeverseBrand } from "./CodeverseBrand.jsx";
 
 const links = [
@@ -16,7 +15,7 @@ const links = [
 ];
 
 export default function Navbar() {
-  const { isAuthenticated } = useAuth();
+  const { isAuthenticated, logout } = useAuth();
   const headerRef = useRef(null);
 
   useLayoutEffect(() => {
@@ -64,6 +63,17 @@ export default function Navbar() {
                 <span className="hidden lg:inline">{label}</span>
               </NavLink>
             ))}
+            <span className="hidden sm:block h-4 w-px bg-starlight/10 mx-1" aria-hidden="true" />
+            <button
+              type="button"
+              onClick={logout}
+              aria-label="Sign Out"
+              title="Sign Out"
+              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md font-heading text-xs sm:text-sm text-mist hover:text-crimson hover:bg-crimson/10 border border-transparent transition-all whitespace-nowrap"
+            >
+              <LogOut size={15} aria-hidden="true" />
+              <span className="hidden xl:inline">Sign Out</span>
+            </button>
           </div>
         ) : (
           <div className="flex items-center gap-2.5">
@@ -76,8 +86,6 @@ export default function Navbar() {
           </div>
         )}
       </nav>
-
-      {isAuthenticated && <PlayerHeader />}
     </header>
   );
 }

@@ -1,10 +1,12 @@
 import { Link } from "react-router-dom";
-import { Rocket } from "lucide-react";
+import { LogOut, Rocket } from "lucide-react";
 import { getRankProgress } from "../game/rankProgress.js";
+import { useAuth } from "../hooks/useAuth.js";
 import CoinDisplay from "./CoinDisplay.jsx";
 import { EquippedPortrait } from "./EquippedPortrait.jsx";
 
 export function ProfileShowcase({ player, avatar, equipment, title }) {
+  const { isDemo, logout } = useAuth();
   const { level: rank, xp, xpToNext } = getRankProgress(player.xp);
   const pct = Math.min(100, Math.round((xp / (xpToNext || 1)) * 100));
   const rankTier = rank >= 8 ? "Commander" : rank >= 4 ? "Navigator" : "Cadet";
@@ -30,6 +32,11 @@ export function ProfileShowcase({ player, avatar, equipment, title }) {
             <span className="font-mono text-xs text-ion uppercase tracking-wider">
               {title || avatar.role || "Space Explorer"}
             </span>
+            {isDemo && (
+              <span className="font-mono text-[10px] uppercase tracking-widest px-2 py-0.5 rounded bg-ion/15 border border-ion/40 text-ion">
+                Demo Explorer
+              </span>
+            )}
           </div>
           <p className="text-sm text-mist mt-2 max-w-xl">{avatar.description}</p>
         </div>
@@ -79,6 +86,14 @@ export function ProfileShowcase({ player, avatar, equipment, title }) {
           <Link className="btn-airlock py-2 px-4 text-xs" to="/map">
             Open 3D Star Map
           </Link>
+          <button
+            type="button"
+            onClick={logout}
+            className="btn-airlock py-2 px-4 text-xs text-mist hover:text-crimson hover:border-crimson/40"
+          >
+            <LogOut size={13} aria-hidden="true" />
+            <span>Sign Out</span>
+          </button>
         </div>
       </div>
     </header>
