@@ -1,42 +1,45 @@
 # Codeverse — Universe of Coding
 
-An interactive space-exploration game for mastering **Data Structures & Algorithms**. Pilot a deep-space explorer across **10 uncharted planetary sectors**, solve algorithmic missions in **C, C++17, Python 3, or Java** evaluated server-side through **Judge0 CE**, decode logic puzzles, earn **XP and Star Credits**, unlock **Sector Bonuses**, and upgrade **10 tiers of Space Explorers** with custom suit gear.
+An interactive space-exploration coding game for mastering **Data Structures & Algorithms**. Pilot a deep-space explorer across **10 planetary sectors**, solve algorithmic missions in **C, C++17, Python 3, or Java** evaluated server-side through **Judge0 CE**, decode logic puzzles, earn **XP and Star Credits**, unlock **Sector Bonuses**, and upgrade **10 tiers of Space Explorers** with custom gear.
 
 ---
 
-## Features
+## Key Features
 
-- **Star Map (`Three.js`)**: Interactive rotating starfield and 10 procedural planets with orbital rings, atmospheric rims, smooth camera focus, and sector progression.
-- **87 Algorithmic Missions across 10 DSA Topics**: Live **Monaco Editor** code lab with sample runs, custom stdin testing, hidden server-side evaluation, hints/editorials, and story clues.
-- **Server-Authoritative Judge0 Evaluation**: User code never runs on the Node.js host—all code runs inside isolated **Judge0 CE** containers (`C`, `C++17`, `Python 3`, `Java`), with hidden test suites excluded from API responses and atomic MongoDB reward transactions (`XP`, `Coins`, achievements, and `Sector Bonus` on clearing all missions of a planet).
-- **60 Subspace Logic Puzzles**: Unlocks one interactive puzzle every 2 completed coding missions across 6 mechanics (*Detective Board*, *Artifact Arrangement*, *Cipher Decoder*, *Expedition Maze*, *Data Structure Workshop*, and *Code Restoration*) with persistent drafts and progressive hints.
-- **10 Hierarchical Space Explorers & Gear Shop**: Unlock and customize portraits (`EXP-01` through `EXP-10`), purchase 22 cosmetic items across `frame` (visor frames), `background` (orbital backdrops), and `companion` (8 space drones), and earn 13 mission/puzzle badges and commendations.
-- **Explorer Demo Mode**: Offline sandbox mode available right from the login screen to explore the UI without external credentials.
+- **Interactive Star Map (`Three.js`)**: Rotating starfield and 10 procedural planets with orbital rings, atmospheric glows, keyboard/arrow navigation, and live sector progress tracking.
+- **87 Algorithmic Missions across 10 DSA Topics**: Built-in **Monaco Editor** code workspace with per-language draft persistence (`C++17`, `Python 3`, `Java`, `C`), sample execution, custom `stdin` testing, hidden server-side evaluation, hints, editorials, and decoded clues.
+- **Server-Authoritative Judge0 Evaluation**: User submissions run exclusively inside isolated **Judge0 CE** sandboxes. Hidden test inputs/outputs are never exposed to the client, and mission completions credit XP, coins, achievements, puzzle milestones, and **Sector Bonuses** atomically via MongoDB transactions.
+- **Level & Sector Progression**: Level 1 of every planet is unlocked from the start so players can pick any DSA topic right away; subsequent levels unlock sequentially upon verified completion, and clearing every mission on a planet grants a one-time **Sector Bonus**.
+- **60 Logic Puzzles**: Every 2 solved coding missions unlock a bonus interactive puzzle across 6 challenge mechanics (*Logic Board*, *Order Builder*, *Cipher Decoder*, *Grid Path*, *Memory Lab*, and *Code Fix*) with saved drafts and progressive hints.
+- **10 Hierarchical Space Explorers**: Explorers `EXP-01` (`Astra Vega`) and `EXP-02` (`Orion Hale`) are unlocked by default, while `EXP-03` through `EXP-10` (`Lyra Solis` up to `Aetherion Prime`) unlock progressively using earned Star Credits (`120`–`1500` Coins).
+- **Gear Shop & Profile Gear Locker**: Purchase **22 cosmetic items** across **Visor Frames** (7), **Orbital Backdrops** (7), and **Space Drones** (8) with strict one-time purchase protection, and equip or remove gear directly from either **Gear Shop** or **Profile → Gear Locker** with live preview updates across the UI.
+- **Badges & Commendations**: **13 badges** earned purely through gameplay milestones (never sold in the shop).
+- **Offline Demo Mode**: Try the full explorer experience offline (`AstraVega`) directly from the Sign In page without backend credentials.
 
 ---
 
-## Planetary Sectors
+## Planetary Sectors & DSA Roadmap
 
-| Sector | Planet | DSA Topic |
-| :--- | :--- | :--- |
-| `SEC-01` | **Indexia Prime** | Arrays |
-| `SEC-02` | **Lexis-9** | Strings |
-| `SEC-03` | **Nexa Chain** | Linked Lists |
-| `SEC-04` | **Chrono-Well** | Stacks & Queues |
-| `SEC-05` | **Aurelia Drift** | Sorting |
-| `SEC-06` | **Kryo-Apex** | Searching |
-| `SEC-07` | **Fractalis** | Recursion |
-| `SEC-08` | **Yggdra-Core** | Trees & BST |
-| `SEC-09` | **Vortex Relay** | Graphs |
-| `SEC-10` | **Chrono-Rift X** | Dynamic Programming |
+| Sector | Planet | DSA Topic | Missions |
+| :--- | :--- | :--- | :--- |
+| `SEC-01` | **Indexia Prime** | Arrays | 15 Levels |
+| `SEC-02` | **Lexis-9** | Strings | 8 Levels |
+| `SEC-03` | **Nexa Chain** | Linked Lists | 8 Levels |
+| `SEC-04` | **Chrono-Well** | Stacks & Queues | 8 Levels |
+| `SEC-05` | **Aurelia Drift** | Sorting | 8 Levels |
+| `SEC-06` | **Kryo-Apex** | Searching | 8 Levels |
+| `SEC-07` | **Fractalis** | Recursion | 8 Levels |
+| `SEC-08` | **Yggdra-Core** | Trees & BST | 8 Levels |
+| `SEC-09` | **Vortex Relay** | Graphs | 8 Levels |
+| `SEC-10` | **Chrono-Rift X** | Dynamic Programming | 8 Levels |
 
 ---
 
 ## Tech Stack
 
-- **Frontend:** React 18, Vite, Tailwind CSS 3, Three.js, React Router 6, Monaco Editor (`@monaco-editor/react`), Motion, Axios, Lucide Icons
+- **Frontend:** React 18, Vite, Tailwind CSS 3, Three.js, React Router 6, Monaco Editor (`@monaco-editor/react` + `monaco-editor` local worker), Motion, Axios, Lucide Icons
 - **Backend:** Node.js, Express, MongoDB Atlas (Mongoose transactions), JWT, bcryptjs, Helmet, CORS, Express Rate Limit
-- **Code Execution Sandbox:** Judge0 CE (server-to-server integration only)
+- **Code Execution Sandbox:** Judge0 CE (server-to-server integration with retry/backoff & base64 I/O)
 
 ---
 
@@ -47,25 +50,27 @@ An interactive space-exploration game for mastering **Data Structures & Algorith
 ├── backend/
 │   ├── config/          # Environment & MongoDB connection
 │   ├── controllers/     # Express HTTP handlers
-│   ├── data/            # 87 missions, 60 puzzles, 12 shop items, 13 achievements
+│   ├── data/            # 87 missions, 60 puzzles, 25 inventory definitions, 13 achievements, 10 explorers
 │   ├── middleware/      # JWT auth & error handling
-│   ├── models/          # Mongoose schemas (User, Island, Mission, Progress, etc.)
+│   ├── models/          # Mongoose schemas (User, Island, Mission, Progress, ShopItem, etc.)
 │   ├── routes/          # /api/* Express routers
-│   ├── services/        # Business logic, Judge0 integration, atomic rewards
+│   ├── services/        # Business logic, Judge0 CE integration, atomic rewards
 │   ├── tests/           # Node native unit test suite
-│   └── utils/           # Seeders, Judge0 smoke test, mission validator
+│   ├── utils/           # Seeders, Judge0 smoke test, mission & journey validators
+│   └── validation/      # Per-sector reference validation reports
 ├── frontend/
-│   ├── public/          # Explorer portraits, gear assets, SPA redirects
+│   ├── public/          # Explorer portraits, drone/backdrop artwork, SPA redirects
 │   └── src/
-│       ├── components/  # Navbar, 3D planets, Galaxy Atlas, Monaco wrapper, puzzles
-│       ├── context/     # AuthContext & demo toggle
-│       ├── data/        # 10 planets, 10 explorer tiers, equipment artwork
-│       ├── game/        # Rank math, languages, progression helpers
+│       ├── components/  # Navbar, Footer, Star Map & Planet renderers, Monaco wrapper, Gear Locker, Puzzles
+│       ├── context/     # AuthContext & demo session state
+│       ├── data/        # 10 planets, 10 explorer tiers, equipment artwork, badge metadata
+│       ├── game/        # Rank math, language definitions, progression helpers
+│       ├── hooks/       # Data fetching & equipment state hooks
 │       ├── layouts/     # PublicLayout & MainLayout
-│       ├── pages/       # Route views (/map, /dashboard, /missions/:id, /puzzles, etc.)
-│       ├── services/    # Axios client, API modules & demoAdapter
+│       ├── pages/       # Route views (/, /map, /islands/:id, /missions/:id, /puzzles, /avatar, /shop, /achievements, /profile)
+│       ├── services/    # Axios client, API modules & offline demoAdapter
 │       ├── styles/      # Cosmic Horizon CSS design tokens & Tailwind rules
-│       └── three/       # Procedural Three.js planet surface textures
+│       └── three/       # Procedural Three.js planet surface textures & snapshots
 ├── deploy/              # Production hosting & self-hosted Judge0 CE guides
 ├── API_CONTRACT.md      # Full REST API specification
 └── package.json         # Root helper scripts
@@ -77,9 +82,9 @@ An interactive space-exploration game for mastering **Data Structures & Algorith
 
 ### Prerequisites
 
-- **Node.js 20+** (required for built-in `fetch` and `node --test`)
+- **Node.js 20+** (required for built-in `fetch`, `AbortSignal.timeout`, and `node --test`)
 - **MongoDB Atlas** cluster (or a local MongoDB replica set—transactions are used for progression and rewards)
-- **Judge0 CE** instance (optional for exploring the UI/demo mode; required for live code execution and seeding reference validation)
+- **Judge0 CE** instance (optional for Offline Demo Mode; required for live code execution and mission reference validation)
 
 ### 1. Install Dependencies
 
@@ -111,14 +116,14 @@ JUDGE0_LANGUAGE_JAVA=62
 JUDGE0_LANGUAGE_PYTHON=71
 ```
 
-> **Note:** In development, Vite proxies `/api` requests from `http://localhost:5173` directly to the backend (`http://127.0.0.1:5001`).
+> **Note:** In development, Vite proxies `/api` requests from `http://localhost:5173` directly to `http://127.0.0.1:5001`.
 
-### 3. Seed the Database
+### 3. Seed & Verify the Database
 
 ```bash
 cd backend
-npm run seed          # Seeds planets, missions, shop items & achievements
-npm run seed:status   # Verifies seeded document & validation counts
+npm run seed          # Seeds all 10 planets, 87 missions, 25 gear entries & 13 badges
+npm run seed:status   # Verifies seeded document & reference-validation counts
 ```
 
 ### 4. Run Locally
@@ -144,8 +149,11 @@ npm run dev:frontend
 # Backend unit tests
 cd backend && npm test
 
-# Judge0 CE smoke test (C, C++17, Java, Python 3)
+# Judge0 CE smoke test (C, C++17, Java, Python 3 + error verdicts)
 cd backend && npm run judge:smoke
+
+# Check seeded MongoDB totals
+cd backend && npm run seed:status
 
 # Production frontend build
 cd frontend && npm run build

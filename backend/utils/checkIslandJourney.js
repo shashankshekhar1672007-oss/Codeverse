@@ -9,8 +9,9 @@ async function main() {
   }
   const { missions } = require(path.join(__dirname, "../data", slug));
   let token;
+  const baseUrl = process.env.API_URL || "http://localhost:5001/api";
   async function api(route, body, status = 200) {
-    const response = await fetch("http://localhost:5000/api" + route, {
+    const response = await fetch(baseUrl + route, {
       method: body ? "POST" : "GET",
       headers: { "Content-Type": "application/json", ...(token ? { Authorization: "Bearer " + token } : {}) },
       body: body ? JSON.stringify(body) : undefined,

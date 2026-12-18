@@ -4,7 +4,7 @@ async function assertUnlocked(user, mission) {
   if (mission.level === 1) return;
   const previous = await Mission.findOne({ island: mission.island, level: mission.level - 1 }).select("_id").lean();
   if (!previous || !await Progress.exists({ user, mission: previous._id, status: "completed" })) {
-    throw Object.assign(new Error("Complete the previous mission on this island first"), { status: 403, code: "MISSION_LOCKED" });
+    throw Object.assign(new Error("Complete the previous level on this planet first"), { status: 403, code: "MISSION_LOCKED" });
   }
 }
 async function recordIncorrectSubmission(user, mission) {

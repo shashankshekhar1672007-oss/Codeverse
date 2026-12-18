@@ -3,6 +3,15 @@ const DEFAULT_IDS = { c: 50, cpp: 54, java: 62, python: 71 };
 const NAMES = { c: /^C \(/, cpp: /^C\+\+ \(/, java: /^Java \(/, python: /^Python \(3\./ };
 const DEFAULT_LIMITS = Object.freeze({ cpu: 2, wall: 10, memory: 262144 });
 const RETRYABLE_STATUSES = new Set([429, 502, 503, 504]);
+const RETRYABLE_NETWORK_CODES = new Set(["ECONNRESET", "ETIMEDOUT", "EAI_AGAIN", "UND_ERR_CONNECT_TIMEOUT", "UND_ERR_HEADERS_TIMEOUT", "UND_ERR_BODY_TIMEOUT"]);
+
+function isRetryableError(err) {
+  if (RETRYABLE_STATUSES.has(err?.httpStatus)) return true;
+  if (err?.name === "TimeoutError" || err?.name === "AbortError") return true;
+  if (err?.message === "fetch failed") return true;
+  const code = err?.cause?.code || err?.code;
+  return Boolean(code && RETRYABLE_NETWORK_CODES.has(code));
+}
 
 function checkedLimits(limits = DEFAULT_LIMITS) {
   const value = { ...DEFAULT_LIMITS, ...limits };
@@ -13,14 +22,14 @@ function checkedLimits(limits = DEFAULT_LIMITS) {
 }
 
 function createJudgeClient({ url, key, rapidApiHost, languageIds = DEFAULT_IDS,
-  fetchImpl = globalThis.fetch, pause = sleep, pollLimit = 60, maxRetries = 2 } = {}) {
+  fetchImpl = globalThis.fetch, pause = sleep, pollLimit = 60, maxRetries = 3 } = {}) {
   let languages;
 
   async function requestOnce(path, body, deadline) {
     if (!url) throw new Error("Judge0 is not configured");
     const base = new URL(url);
     if (!["http:", "https:"].includes(base.protocol) || base.username || base.password) throw new Error("Invalid judge URL");
-    const remaining = Math.min(15000, (deadline ?? Date.now() + 15000) - Date.now());
+    const remaining = Math.min(45000, (deadline ?? Date.now() + 45000) - Date.now());
     if (remaining <= 0) throw new Error("Judge deadline exceeded");
     const headers = { "Content-Type": "application/json" };
     if (key) headers[rapidApiHost ? "X-RapidAPI-Key" : "X-Auth-Token"] = key;
@@ -56,7 +65,7 @@ function createJudgeClient({ url, key, rapidApiHost, languageIds = DEFAULT_IDS,
         return await requestOnce(path, body, deadline);
       } catch (err) {
         lastError = err;
-        const canRetry = attempt < maxRetries && RETRYABLE_STATUSES.has(err?.httpStatus);
+        const canRetry = attempt < maxRetries && isRetryableError(err);
         if (!canRetry) break;
         const delayMs = 700 * (attempt + 1);
         if (deadline !== undefined && Date.now() + delayMs >= deadline) break;

@@ -36,7 +36,7 @@ async function getEditorial(user,id) {
 }
 async function getIsland(user,slug) {
   const island=await Island.findOne({slug}).lean();
-  if(!island)throw Object.assign(new Error("This island's case files have not been published yet"),{status:404,code:"ISLAND_NOT_PUBLISHED"});
+  if(!island)throw Object.assign(new Error("This planet's missions have not been published yet"),{status:404,code:"ISLAND_NOT_PUBLISHED"});
   const missions=await Mission.find({island:island._id}).sort({level:1}).select("_id level title difficulty xpReward coinReward introduction").lean();
   const records=await Progress.find({user,island:island._id,status:"completed"}).select("mission completedAt").lean();
   const lastCompletedAt=records.reduce((latest, record) =>

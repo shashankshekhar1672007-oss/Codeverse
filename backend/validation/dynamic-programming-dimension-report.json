@@ -3,7 +3,7 @@
   "missions": [
     {
       "level": 1,
-      "id": "6af0459ee741366be7eaf269",
+      "id": "6b2575ec193b47e8d075a060",
       "title": "The Lantern Stair Toll",
       "status": "passed",
       "languages": [
@@ -15,7 +15,7 @@
     },
     {
       "level": 2,
-      "id": "6af0459ee741366be7eaf26a",
+      "id": "6b2575ee193b47e8d075a069",
       "title": "The Cracked Mosaic Route",
       "status": "passed",
       "languages": [
@@ -27,7 +27,7 @@
     },
     {
       "level": 3,
-      "id": "6af0459ee741366be7eaf26b",
+      "id": "6b2575ef193b47e8d075a071",
       "title": "The Survey Satchel",
       "status": "passed",
       "languages": [
@@ -39,7 +39,7 @@
     },
     {
       "level": 4,
-      "id": "6af0459ee741366be7eaf26c",
+      "id": "6b2575f1193b47e8d075a073",
       "title": "The Aligned Witness Logs",
       "status": "passed",
       "languages": [
@@ -51,7 +51,7 @@
     },
     {
       "level": 5,
-      "id": "6af0459ee741366be7eaf26d",
+      "id": "6b2575f2193b47e8d075a07b",
       "title": "The Fused Archive Canisters",
       "status": "passed",
       "languages": [

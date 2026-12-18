@@ -8,7 +8,7 @@ const { isValidated, validateReferences } = require("../services/missionValidati
 
 const privateFields = "+hiddenTestCases +referenceSolutions +executionLimits +validator +validation";
 const allMissions = banks.flatMap(bank => bank.missions);
-const validationWorkers = 4;
+const validationWorkers = 2;
 
 async function validateAll(existing = new Map()) {
   const approvals = new Map();
@@ -75,28 +75,30 @@ async function readExisting(session = null) {
 }
 
 async function publish(approvals) {
-  return mongoose.connection.transaction(async session => {
-    const existing = await readExisting(session);
-    let inserted = 0;
-    for (const { island, missions } of banks) {
-      const current = await Island.findOne({ slug: island.slug }).session(session).lean();
-      const additions = missions.filter(mission => !existing.has(mission.slug));
-      for (const mission of additions) {
-        if (!isValidated({ ...mission, validation: approvals.get(mission.slug) })) {
-          throw new Error("Unvalidated mission: " + mission.slug);
-        }
+  const existing = await readExisting();
+  let inserted = 0;
+  for (const { island, missions } of banks) {
+    const current = await Island.findOne({ slug: island.slug }).lean();
+    const additions = missions.filter(mission => !existing.has(mission.slug));
+    for (const mission of additions) {
+      if (!isValidated({ ...mission, validation: approvals.get(mission.slug) })) {
+        throw new Error("Unvalidated mission: " + mission.slug);
       }
-      if (additions.length) {
-        await Mission.insertMany(additions.map(mission => ({
-          ...mission, island: current._id, validation: approvals.get(mission.slug),
-        })), { session });
-      }
-      await Island.updateOne({ _id: current._id, totalLevels: { $lt: island.totalLevels } },
-        { $set: { totalLevels: island.totalLevels } }, { session });
-      inserted += additions.length;
     }
-    return inserted;
-  });
+    for (const mission of additions) {
+      await Mission.updateOne(
+        { island: current._id, level: mission.level },
+        { $setOnInsert: { ...mission, island: current._id, validation: approvals.get(mission.slug) } },
+        { upsert: true }
+      );
+    }
+    await Island.updateOne(
+      { _id: current._id, totalLevels: { $lt: island.totalLevels } },
+      { $set: { totalLevels: island.totalLevels } }
+    );
+    inserted += additions.length;
+  }
+  return inserted;
 }
 
 async function main() {

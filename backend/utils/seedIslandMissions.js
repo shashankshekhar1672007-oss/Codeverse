@@ -32,23 +32,29 @@ async function main() {
     return validation;
   }
   const approvals = [];
-  // Bound parallel reference validation. Each solution still runs its tests sequentially.
-  for (let start = 0; start < missions.length; start += 2) {
-    approvals.push(...await Promise.all(missions.slice(start, start + 2).map(validate)));
+  // Validate sequentially so public Judge0 endpoints are not saturated.
+  for (const mission of missions) {
+    approvals.push(await validate(mission));
   }
 
-  const report = await mongoose.connection.transaction(async session => {
-    const document = await Island.findOneAndUpdate({ slug }, { $set: island }, { upsert: true, new: true, session });
-    const rows = [];
-    for (const [index, mission] of missions.entries()) {
-      const record = await Mission.findOneAndUpdate({ island: document._id, level: mission.level },
-        { $set: { ...mission, island: document._id, validation: approvals[index] } },
-        { new: true, upsert: true, runValidators: true, session });
-      rows.push({ level: mission.level, id: String(record._id), title: mission.title, status: "passed",
-        languages: approvals[index].languages, testsPerLanguage: mission.sampleTestCases.length + mission.hiddenTestCases.length });
-    }
-    return rows;
-  });
+  const document = await Island.findOneAndUpdate({ slug }, { $set: island }, { upsert: true, new: true });
+  const rows = [];
+  for (const [index, mission] of missions.entries()) {
+    const record = await Mission.findOneAndUpdate(
+      { island: document._id, level: mission.level },
+      { $set: { ...mission, island: document._id, validation: approvals[index] } },
+      { new: true, upsert: true, runValidators: true }
+    );
+    rows.push({
+      level: mission.level,
+      id: String(record._id),
+      title: mission.title,
+      status: "passed",
+      languages: approvals[index].languages,
+      testsPerLanguage: mission.sampleTestCases.length + mission.hiddenTestCases.length,
+    });
+  }
+  const report = rows;
   const folder = path.join(__dirname, "../validation");
   fs.mkdirSync(folder, { recursive: true });
   fs.writeFileSync(path.join(folder, slug + "-report.json"), JSON.stringify({ island: slug, missions: report }, null, 2) + "\n");
