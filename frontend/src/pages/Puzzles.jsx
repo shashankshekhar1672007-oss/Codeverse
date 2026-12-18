@@ -16,32 +16,32 @@ import { PuzzleInsignia } from "../components/puzzles/PuzzleInsignia.jsx";
 import CoinDisplay from "../components/CoinDisplay.jsx";
 
 const modes = {
-  detective: ["Telemetry Board", "Crew Evidence Matrix", DetectiveBoard],
-  arrangement: ["Reactor Alignment", "Module Assembly Rail", ArtifactArrangement],
-  cipher: ["Subspace Cipher", "Frequency Decoder Dial", CipherDecoder],
-  maze: ["Asteroid Navigation", "Thruster Trajectory Grid", ExpeditionMaze],
-  workshop: ["Memory Lab", "Data Buffer Simulator", StructureWorkshop],
-  code: ["Firmware Patch", "Subroutine Restoration", CodeRestoration],
+  detective: ["Logic Board", "Clue Comparison", DetectiveBoard],
+  arrangement: ["Order Builder", "Sequence Rail", ArtifactArrangement],
+  cipher: ["Cipher Decoder", "Symbol Substitution", CipherDecoder],
+  maze: ["Grid Path", "Route Finder", ExpeditionMaze],
+  workshop: ["Memory Lab", "Buffer Simulator", StructureWorkshop],
+  code: ["Code Fix", "Bug Repair", CodeRestoration],
 };
 
 const labels = {
-  available: "Ready to decode",
+  available: "Ready",
   active: "In progress",
-  skipped: "Set aside",
-  completed: "Decoded",
+  skipped: "Skipped",
+  completed: "Solved",
 };
 
 const feedback = {
-  incorrect: "Signal remains encrypted. Check the constraints and adjust your configuration.",
-  incomplete: "Incomplete transmission. Fill in all required parameters before submitting.",
-  invalid: "Invalid sequence detected. Review the trial rules and try again.",
+  incorrect: "Not quite right. Review the clues and adjust your answer.",
+  incomplete: "Incomplete answer. Fill in all required steps before submitting.",
+  invalid: "Invalid sequence detected. Check the puzzle rules and try again.",
 };
 
 const catalogueLabels = {
   available: "Available",
-  upcoming: "Upcoming",
+  upcoming: "Next Up",
   locked: "Locked",
-  completed: "Completed",
+  completed: "Solved",
 };
 const catalogueSeals = { available: Rocket, upcoming: Hourglass, locked: Lock, completed: Check };
 const normalizeTitle = (text) => text.trim().toLowerCase().replace(/[‘’]/g, "'");
@@ -109,14 +109,15 @@ function PuzzleLobby() {
   const matching = catalogue.filter(
     (row) => (filter === "all" || row.status === filter) && normalizeTitle(row.title).includes(search)
   );
-  const selected = matching.find((row) => row.puzzleId === (selectedId ?? data?.current?.puzzleId));
+  const selected =
+    matching.find((row) => row.puzzleId === (selectedId ?? data?.current?.puzzleId)) ?? matching[0];
   const session = data?.history.find((row) => row.id === selected?.sessionId);
   const completed = catalogue.filter((row) => row.status === "completed");
   const archived = matching.filter((row) => row.status === "completed");
   const until = data?.missionsToNext;
   const action =
-    { active: "Resume Signal", skipped: "Revisit Signal", completed: "Inspect Solution" }[selected?.sessionStatus] ??
-    "Open Signal";
+    { active: "Resume Puzzle", skipped: "Revisit Puzzle", completed: "View Solution" }[selected?.sessionStatus] ??
+    "Start Puzzle";
 
   function selectQuest(puzzleId) {
     setSelectedId(puzzleId);
@@ -138,31 +139,31 @@ function PuzzleLobby() {
           />
           <div className="space-y-2 max-w-2xl">
             <p className="telemetry-kicker text-solar-light">
-              <Radio size={14} aria-hidden="true" /> Deep-Space Signal Lab
+              <Radio size={14} aria-hidden="true" /> Bonus Challenges
             </p>
             <h1 className="display-title text-4xl sm:text-6xl font-bold text-starlight">
-              Subspace Artifact Vault
+              Logic Puzzles
             </h1>
             <p className="text-sm sm:text-base text-mist">
-              Every two coding missions decoded unlock an interactive subspace puzzle across six algorithmic instruments.
+              Every 2 coding missions you solve unlock a bonus interactive logic puzzle across 6 challenge types.
             </p>
           </div>
 
           {data && (
             <dl className="grid grid-cols-3 gap-4 border-t lg:border-t-0 lg:border-l border-starlight/15 pt-4 lg:pt-0 lg:pl-6 font-mono shrink-0">
               <div>
-                <dt className="text-[10px] uppercase text-mist">Coding Cleared</dt>
+                <dt className="text-[10px] uppercase text-mist">Missions</dt>
                 <dd className="text-2xl font-semibold text-starlight mt-0.5">{data.missionsCompleted}</dd>
               </div>
               <div>
-                <dt className="text-[10px] uppercase text-mist">Assigned</dt>
+                <dt className="text-[10px] uppercase text-mist">Unlocked</dt>
                 <dd className="text-2xl font-semibold text-ion mt-0.5">
                   {data.history.length}
                   <span className="text-xs text-mist">/{catalogue.length}</span>
                 </dd>
               </div>
               <div>
-                <dt className="text-[10px] uppercase text-mist">Decoded</dt>
+                <dt className="text-[10px] uppercase text-mist">Solved</dt>
                 <dd className="text-2xl font-semibold text-emerald mt-0.5">{completed.length}</dd>
               </div>
             </dl>
@@ -175,14 +176,14 @@ function PuzzleLobby() {
               <Hourglass size={15} className="text-solar-light shrink-0" aria-hidden="true" />
               <span>
                 {data.exhausted
-                  ? "All subspace transmissions have been assigned."
+                  ? "All bonus puzzles have been unlocked."
                   : data.nextReachable === false
-                  ? "Next assignment requires additional published sector missions."
-                  : `${until} coding ${until === 1 ? "mission" : "missions"} until the next artifact signal unlocks.`}
+                  ? "More coding missions are needed before the next puzzle unlocks."
+                  : `${until} coding ${until === 1 ? "mission" : "missions"} until your next puzzle unlocks.`}
               </span>
             </div>
             <Link to="/map" className="btn-airlock py-1.5 px-3 text-xs">
-              <Orbit size={14} aria-hidden="true" /> 3D Star Atlas
+              <Orbit size={14} aria-hidden="true" /> Open 3D Star Map
             </Link>
           </div>
         )}
@@ -204,17 +205,17 @@ function PuzzleLobby() {
         </div>
       ) : !data ? (
         <p className="hud-panel p-5 font-mono text-xs text-mist" role="status">
-          Scanning subspace frequencies...
+          Loading puzzles...
         </p>
       ) : (
         <div className="grid lg:grid-cols-[minmax(0,360px)_minmax(0,1fr)] gap-6 items-start">
           {/* Left: Catalogue by Planet */}
-          <nav className="hud-panel p-4 space-y-4" aria-label="Artifact catalogue by planet">
+          <nav className="hud-panel p-4 space-y-4" aria-label="Puzzles by planet">
             <div className="border-b border-starlight/10 pb-3">
               <p className="telemetry-kicker text-ion">
-                <BookOpen size={13} aria-hidden="true" /> Sector Index
+                <BookOpen size={13} aria-hidden="true" /> Browse by Planet
               </p>
-              <h2 className="display-title text-2xl font-bold text-starlight mt-0.5">Planetary Signals</h2>
+              <h2 className="display-title text-2xl font-bold text-starlight mt-0.5">All Puzzles</h2>
             </div>
 
             <div className="grid grid-cols-2 gap-2.5">
@@ -246,15 +247,21 @@ function PuzzleLobby() {
             </div>
 
             <p className="font-mono text-[11px] text-mist" role="status">
-              Showing {matching.length} of {catalogue.length} signals
+              Showing {matching.length} of {catalogue.length} puzzles
             </p>
 
             <div className="space-y-2.5 max-h-[580px] overflow-y-auto cosmic-scroll pr-1">
               {PLANETS.map((planet) => {
                 const quests = catalogue.filter((row) => row.islandId === planet.id);
                 const visible = matching.filter((row) => row.islandId === planet.id);
+                const isFiltering = Boolean(search) || filter !== "all";
+                const isOpenByDefault = isFiltering ? visible.length > 0 : selected?.islandId === planet.id;
                 return (
-                  <details key={planet.id} open className="rounded-lg bg-void/65 border border-starlight/10 overflow-hidden group">
+                  <details
+                    key={`${planet.id}-${isFiltering ? "filtered" : "default"}`}
+                    open={isOpenByDefault}
+                    className="rounded-lg bg-void/65 border border-starlight/10 overflow-hidden group"
+                  >
                     <summary className="flex items-center gap-2.5 px-3 py-2.5 cursor-pointer bg-hull/60 hover:bg-hull-light/60 list-none">
                       <PlanetOrb planetId={planet.id} size={26} />
                       <div className="min-w-0 flex-1">
@@ -294,7 +301,7 @@ function PuzzleLobby() {
                         ))}
                       </ul>
                     ) : (
-                      <p className="p-3 font-mono text-[11px] text-mist">No signals match filters.</p>
+                      <p className="p-3 font-mono text-[11px] text-mist">No puzzles match your filter.</p>
                     )}
                   </details>
                 );
@@ -302,13 +309,13 @@ function PuzzleLobby() {
             </div>
           </nav>
 
-          {/* Right: Selected Signal Preview + Completed Archive */}
+          {/* Right: Selected Puzzle Preview + Solved Archive */}
           <div className="space-y-6 min-w-0">
-            <section ref={preview} className="hud-panel hud-reticles p-6 space-y-5" aria-label="Selected signal">
+            <section ref={preview} className="hud-panel hud-reticles p-6 space-y-5" aria-label="Selected puzzle">
               <div className="flex flex-wrap items-center justify-between gap-3 border-b border-starlight/10 pb-3">
                 <p className="telemetry-kicker text-solar-light">
                   <Archive size={14} aria-hidden="true" />
-                  {selected?.id === data.current?.puzzleId ? "Current Transmission" : "Signal Dossier"}
+                  {selected?.id === data.current?.puzzleId ? "Current Puzzle" : "Puzzle Details"}
                 </p>
                 {selected && <QuestStatus status={selected.status} />}
               </div>
@@ -316,13 +323,13 @@ function PuzzleLobby() {
               <div className="grid sm:grid-cols-[minmax(0,1fr)_auto] gap-6 items-center">
                 <div className="space-y-3">
                   <p className="font-mono text-xs text-ion">
-                    {selected ? getPlanetDisplay(selected.islandId, selected.islandName).name : "Subspace Network"}
+                    {selected ? getPlanetDisplay(selected.islandId, selected.islandName).name : "Codeverse Puzzles"}
                   </p>
                   <h2 className="display-title text-3xl sm:text-4xl font-bold text-starlight">
-                    {selected?.title ?? "Select a Signal"}
+                    {selected?.title ?? "No Puzzle Selected"}
                   </h2>
                   <p className="text-sm text-mist leading-relaxed">
-                    {selected?.synopsis ?? "Select a planetary signal from the catalogue to inspect its telemetry."}
+                    {selected?.synopsis ?? "Pick a puzzle from the left list or adjust your filters to preview it."}
                   </p>
                   {selected && (
                     <div className="flex flex-wrap items-center gap-3 pt-1">
@@ -343,12 +350,12 @@ function PuzzleLobby() {
                   )}
                   {selected?.status === "upcoming" && (
                     <p className="font-mono text-xs text-ion">
-                      One coding mission remaining before the next signal draw.
+                      Solve 1 more coding mission to unlock this puzzle.
                     </p>
                   )}
                   {selected?.status === "locked" && (
                     <p className="font-mono text-xs text-mist">
-                      Locked until drawn by solving coding missions.
+                      Locked — complete coding missions on the Star Map to unlock bonus puzzles.
                     </p>
                   )}
                 </div>
@@ -360,7 +367,7 @@ function PuzzleLobby() {
                 )}
               </div>
 
-              {selected?.sessionId && (
+              {selected?.sessionId ? (
                 <div className="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-starlight/10">
                   {session && (
                     <div className="flex items-center gap-2 font-mono text-xs text-mist">
@@ -368,12 +375,22 @@ function PuzzleLobby() {
                         coins={selected.status === "completed" ? session.coinsAwarded : session.coins}
                         size={17}
                       />
-                      <span>{selected.status === "completed" ? "credits earned" : "reward pool"}</span>
+                      <span>{selected.status === "completed" ? "coins earned" : "reward"}</span>
                     </div>
                   )}
                   <Link className="btn-solar ml-auto" to={`/puzzles/${selected.sessionId}`}>
                     <span>{action}</span>
                     <ArrowRight size={15} aria-hidden="true" />
+                  </Link>
+                </div>
+              ) : selected && (
+                <div className="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-starlight/10">
+                  <span className="font-mono text-xs text-mist">
+                    Solve coding missions to unlock playable puzzles.
+                  </span>
+                  <Link className="btn-airlock ml-auto text-xs" to="/map">
+                    <span>Go to 3D Star Map</span>
+                    <ArrowRight size={14} aria-hidden="true" />
                   </Link>
                 </div>
               )}
@@ -382,9 +399,9 @@ function PuzzleLobby() {
             <section className="hud-panel p-6 space-y-4" aria-labelledby="pz-archive-title">
               <div className="flex items-center justify-between border-b border-starlight/10 pb-3">
                 <div>
-                  <p className="telemetry-kicker text-emerald">Closed Transmissions</p>
+                  <p className="telemetry-kicker text-emerald">Completed</p>
                   <h2 id="pz-archive-title" className="display-title text-2xl font-bold text-starlight">
-                    Decoded Archive
+                    Solved Puzzles
                   </h2>
                 </div>
                 <span className="font-mono text-xs px-2.5 py-1 rounded bg-emerald/15 border border-emerald/35 text-emerald">
@@ -415,7 +432,7 @@ function PuzzleLobby() {
                 </ul>
               ) : (
                 <p className="font-mono text-xs text-mist">
-                  {completed.length ? "No decoded records match the current filter." : "Solved artifact puzzles will be archived here."}
+                  {completed.length ? "No solved puzzles match your filter." : "Solved puzzles will appear here."}
                 </p>
               )}
             </section>
@@ -465,13 +482,13 @@ function PuzzleRoom({ id }) {
           {puzzle && <PuzzleInsignia mechanic={puzzle.mechanic} />}
           <div className="min-w-0">
             <Link to="/puzzles" className="font-mono text-xs text-ion inline-flex items-center gap-1 no-underline hover:underline mb-1">
-              <ArrowLeft size={13} aria-hidden="true" /> Signal Lab
+              <ArrowLeft size={13} aria-hidden="true" /> Back to Puzzles
             </Link>
             <p className="telemetry-kicker text-mist">
-              {puzzle ? `${planet.name} · ${mode}` : "Subspace Transmission"}
+              {puzzle ? `${planet.name} · ${mode}` : "Logic Puzzle"}
             </p>
             <h1 className="display-title text-2xl sm:text-4xl font-bold text-starlight truncate">
-              {puzzle?.title ?? "Decrypting Signal..."}
+              {puzzle?.title ?? "Loading Puzzle..."}
             </h1>
           </div>
         </div>
@@ -495,7 +512,7 @@ function PuzzleRoom({ id }) {
 
       {!row && !error && (
         <p className="hud-panel p-6 font-mono text-xs text-mist" role="status">
-          Unsealing subspace transmission...
+          Loading puzzle workspace...
         </p>
       )}
 
@@ -505,15 +522,15 @@ function PuzzleRoom({ id }) {
           <aside className="hud-panel p-5 space-y-4 text-sm">
             <div className="flex items-center gap-2.5 border-b border-starlight/10 pb-3">
               <BookOpen size={17} className="text-ion" aria-hidden="true" />
-              <h2 className="font-heading font-semibold text-base text-starlight">Transmission Brief</h2>
+              <h2 className="font-heading font-semibold text-base text-starlight">Puzzle Brief</h2>
             </div>
             <p className="text-mist leading-relaxed">{puzzle.story}</p>
             <div>
-              <h3 className="font-mono text-[10px] uppercase tracking-widest text-solar-light mb-1">Objective</h3>
+              <h3 className="font-mono text-[10px] uppercase tracking-widest text-solar-light mb-1">Goal</h3>
               <p className="text-starlight/90 text-xs leading-relaxed">{puzzle.objective}</p>
             </div>
             <div>
-              <h3 className="font-mono text-[10px] uppercase tracking-widest text-ion mb-1">Instructions</h3>
+              <h3 className="font-mono text-[10px] uppercase tracking-widest text-ion mb-1">How to Play</h3>
               <p className="text-mist text-xs leading-relaxed">{puzzle.instructions}</p>
             </div>
             <div>
@@ -545,21 +562,21 @@ function PuzzleRoom({ id }) {
                 <div className="w-14 h-14 mx-auto rounded-full bg-emerald/20 border border-emerald text-emerald flex items-center justify-center">
                   <Sparkles size={26} aria-hidden="true" />
                 </div>
-                <h3 className="display-title text-3xl font-bold text-starlight">Artifact Decoded</h3>
+                <h3 className="display-title text-3xl font-bold text-starlight">Puzzle Solved</h3>
                 <p className="font-mono text-sm text-emerald" role="status">
-                  {row.awarded ? `+${row.awarded} Star Credits awarded` : `${row.coinsAwarded} Credits previously awarded`}
+                  {row.awarded ? `+${row.awarded} coins earned` : `${row.coinsAwarded} coins previously earned`}
                 </p>
                 {row.achievements?.map((a) => (
                   <p key={a.key} className="font-mono text-xs text-solar-light">
-                    Commendation unlocked: {a.name}
+                    Badge unlocked: {a.name}
                   </p>
                 ))}
                 <div className="text-left p-4 rounded-lg bg-void/70 border border-starlight/10 space-y-1">
-                  <h4 className="font-mono text-[10px] uppercase tracking-widest text-ion">Technical Explanation</h4>
+                  <h4 className="font-mono text-[10px] uppercase tracking-widest text-ion">Explanation</h4>
                   <p className="text-sm text-mist leading-relaxed">{row.explanation}</p>
                 </div>
                 {profileError && (
-                  <p className="font-mono text-xs text-mist">Reward recorded. Refresh to update credit balance.</p>
+                  <p className="font-mono text-xs text-mist">Reward saved. Refresh to update your coin balance.</p>
                 )}
               </div>
             ) : row.status === "active" ? (
@@ -571,8 +588,8 @@ function PuzzleRoom({ id }) {
               <div className="p-8 rounded-xl bg-void/65 border border-starlight/10 text-center space-y-4">
                 <p className="text-sm text-mist max-w-md mx-auto">
                   {row.status === "skipped"
-                    ? "Your saved instrument state is ready to resume."
-                    : "The artifact interface is sealed. Activate the chamber to begin decoding."}
+                    ? "Your saved puzzle progress is ready to resume."
+                    : "Click below to start solving this interactive puzzle."}
                 </p>
                 <button
                   type="button"
@@ -580,7 +597,7 @@ function PuzzleRoom({ id }) {
                   disabled={busy || Boolean(error)}
                   onClick={() => act("start")}
                 >
-                  {row.status === "skipped" ? "Resume Signal" : "Activate Instrument"}
+                  {row.status === "skipped" ? "Resume Puzzle" : "Start Puzzle"}
                 </button>
               </div>
             )}
@@ -598,7 +615,7 @@ function PuzzleRoom({ id }) {
           {/* Right: Telemetry & Field Notes */}
           <aside className="hud-panel p-5 space-y-4 text-xs">
             <h2 className="font-heading font-semibold text-base text-starlight border-b border-starlight/10 pb-2.5 flex items-center gap-2">
-              <Orbit size={16} className="text-solar-light" aria-hidden="true" /> Signal Telemetry
+              <Orbit size={16} className="text-solar-light" aria-hidden="true" /> Puzzle Details
             </h2>
             <dl className="space-y-2 font-mono">
               <div className="flex justify-between">
@@ -631,7 +648,7 @@ function PuzzleRoom({ id }) {
             </div>
 
             <div className="space-y-1.5">
-              <h3 className="font-mono text-[10px] uppercase tracking-widest text-ion">Active Findings</h3>
+              <h3 className="font-mono text-[10px] uppercase tracking-widest text-ion">Your Moves</h3>
               {discoveries.length ? (
                 <ul className="space-y-1 font-mono text-starlight/90">
                   {discoveries.map((entry, idx) => (
@@ -641,7 +658,7 @@ function PuzzleRoom({ id }) {
                   ))}
                 </ul>
               ) : (
-                <p className="font-mono text-mist/70">Interacting with the instrument updates notes here.</p>
+                <p className="font-mono text-mist/70">Your selected moves and notes appear here as you solve.</p>
               )}
             </div>
 
@@ -663,7 +680,7 @@ function PuzzleRoom({ id }) {
                   disabled={busy || Boolean(error)}
                   onClick={() => act("submit")}
                 >
-                  Transmit Solution
+                  Submit Answer
                 </button>
                 <button
                   type="button"
@@ -671,7 +688,7 @@ function PuzzleRoom({ id }) {
                   disabled={busy || Boolean(error) || row.hints.length >= row.hintTotal}
                   onClick={() => act("hint")}
                 >
-                  Decrypt Hint
+                  Get Hint
                 </button>
                 <button
                   type="button"
@@ -697,15 +714,15 @@ function PuzzleRoom({ id }) {
         )}
 
         <Link className="btn-airlock text-xs ml-auto" to="/puzzles">
-          Exit to Signal Lab
+          Back to Puzzles
         </Link>
 
         {confirm && (
           <div className="w-full p-3 rounded-md bg-void/85 border border-solar/40 flex flex-wrap items-center gap-3 text-xs font-mono" role="group">
             <span className="text-starlight">
               {confirm === "reset"
-                ? "Clear your current instrument configuration? Unlocked hints stay saved."
-                : "Set this signal aside? You can resume it anytime from the Signal Lab."}
+                ? "Reset your current answer? Unlocked hints stay saved."
+                : "Skip this puzzle for now? You can resume it anytime from Puzzles."}
             </span>
             <button
               type="button"

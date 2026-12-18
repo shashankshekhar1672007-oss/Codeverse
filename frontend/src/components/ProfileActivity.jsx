@@ -3,10 +3,10 @@ import { ArrowUpRight, Award, BookOpen, Feather, Radio, ShoppingBag } from "luci
 import { journalDate } from "../utils/journalDate.js";
 
 const actions = {
-  mission: { Icon: BookOpen, label: "Mission cleared", tone: "text-emerald border-emerald/40 bg-emerald/15" },
-  achievement: { Icon: Award, label: "Commendation unlocked", tone: "text-solar-light border-solar/40 bg-solar/15" },
-  puzzle: { Icon: Radio, label: "Subspace signal solved", tone: "text-ion border-ion/40 bg-ion/15" },
-  purchase: { Icon: ShoppingBag, label: "Module acquired", tone: "text-mist border-starlight/25 bg-hull" },
+  mission: { Icon: BookOpen, label: "Mission completed", tone: "text-emerald border-emerald/40 bg-emerald/15" },
+  achievement: { Icon: Award, label: "Badge unlocked", tone: "text-solar-light border-solar/40 bg-solar/15" },
+  puzzle: { Icon: Radio, label: "Puzzle solved", tone: "text-ion border-ion/40 bg-ion/15" },
+  purchase: { Icon: ShoppingBag, label: "Gear purchased", tone: "text-mist border-starlight/25 bg-hull" },
 };
 
 export function ProfileActivity({ activity }) {
@@ -15,13 +15,13 @@ export function ProfileActivity({ activity }) {
       <div className="flex flex-wrap items-end justify-between gap-3 border-b border-starlight/10 pb-3">
         <div>
           <p className="telemetry-kicker text-solar-light">
-            <Feather size={14} aria-hidden="true" /> Subspace Flight Log
+            <Feather size={14} aria-hidden="true" /> Activity Feed
           </p>
           <h2 id="ec-activity-title" className="display-title text-2xl sm:text-3xl font-bold text-starlight mt-0.5">
-            Recent Telemetry
+            Recent Activity
           </h2>
         </div>
-        <p className="font-mono text-[11px] text-mist">Latest transmissions first</p>
+        <p className="font-mono text-[11px] text-mist">Newest updates first</p>
       </div>
 
       {activity.length ? (
@@ -37,7 +37,7 @@ export function ProfileActivity({ activity }) {
                   <div className="min-w-0">
                     <p className="font-mono text-[11px] text-mist">
                       {label}
-                      {event.kind === "puzzle" && event.coins > 0 ? ` · +${event.coins} Credits` : ""}
+                      {event.kind === "puzzle" && event.coins > 0 ? ` · +${event.coins} Coins` : ""}
                     </p>
                     <Link
                       to={event.href}
@@ -57,7 +57,7 @@ export function ProfileActivity({ activity }) {
         </ol>
       ) : (
         <p className="font-mono text-xs text-mist">
-          Your telemetry feed will populate as you decode sectors and unlock equipment.
+          Your activity feed will update automatically as you solve missions, complete puzzles, and unlock gear.
         </p>
       )}
     </section>

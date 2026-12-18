@@ -36,7 +36,7 @@ export default function Profile() {
         syncUser.current(data.player);
       })
       .catch((failure) => {
-        if (active) setError(failure.message || "Pilot flight log could not be loaded.");
+        if (active) setError(failure.message || "Could not load your profile.");
       });
     return () => {
       active = false;
@@ -66,7 +66,7 @@ export default function Profile() {
     return () => window.removeEventListener("storage", refreshAfterWardrobeChange);
   }, [token]);
 
-  const player = journal && (user ?? journal.player);
+  const player = journal && (journal.player ?? user);
   const avatar = resolveAvatar(player?.avatar);
   const savedEquipment = journal?.inventory.equipped ?? [];
   const equippedIds = player?.avatar?.equipped ?? Object.fromEntries(savedEquipment.map((item) => [item.slot, item.id]));
@@ -80,21 +80,21 @@ export default function Profile() {
     return (
       <section className="hud-panel p-6 space-y-3 max-w-xl mx-auto">
         <p className="telemetry-kicker text-solar-light">
-          <Orbit size={14} aria-hidden="true" /> Space Explorer Star Log
+          <Orbit size={14} aria-hidden="true" /> Explorer Profile
         </p>
-        <h1 className="display-title text-3xl font-bold text-starlight">Telemetry Archive</h1>
+        <h1 className="display-title text-3xl font-bold text-starlight">Player Profile</h1>
         {error ? (
           <div className="space-y-3">
             <p role="alert" className="text-sm text-crimson">
               {error}
             </p>
             <button className="btn-airlock text-xs" type="button" onClick={() => setAttempt((v) => v + 1)}>
-              Retry Sync
+              Retry
             </button>
           </div>
         ) : (
           <p role="status" className="font-mono text-xs text-mist">
-            Downloading pilot chronicle from Fleet Command...
+            Loading your profile...
           </p>
         )}
       </section>
@@ -105,7 +105,7 @@ export default function Profile() {
     <section className="space-y-6">
       <ProfileShowcase player={player} avatar={avatar} equipment={equipment} title={journal.achievements.titles.at(-1)} />
       <ExpeditionLedger stats={journal.stats} expeditions={journal.expeditions} player={player} />
-      <div className="grid lg:grid-cols-2 gap-6 items-start">
+      <div className="grid lg:grid-cols-2 gap-6 items-stretch">
         <ProfileHonours achievements={journal.achievements} />
         <ProfileInventory inventory={journal.inventory} equipment={equipment} />
       </div>

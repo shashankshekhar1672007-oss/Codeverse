@@ -23,25 +23,26 @@ export function ProfileHonours({ achievements }) {
   const visible = showLocked ? locked : earned;
 
   return (
-    <section className="hud-panel p-5 sm:p-6 space-y-5" aria-labelledby="ec-honours-title">
+    <section className="hud-panel p-5 sm:p-6 h-full flex flex-col justify-between gap-5" aria-labelledby="ec-honours-title">
+      <div className="space-y-5">
       <div className="flex flex-wrap items-end justify-between gap-3 border-b border-starlight/10 pb-3">
         <div>
           <p className="telemetry-kicker text-solar-light">
             <Award size={14} aria-hidden="true" /> Medals & Milestones
           </p>
           <h2 id="ec-honours-title" className="display-title text-2xl sm:text-3xl font-bold text-starlight mt-0.5">
-            Commendations
+            Badges
           </h2>
         </div>
         <Link className="font-mono text-xs text-ion inline-flex items-center gap-1 hover:underline" to="/achievements">
-          Full Vault <ArrowUpRight size={14} aria-hidden="true" />
+          View All <ArrowUpRight size={14} aria-hidden="true" />
         </Link>
       </div>
 
       <div className="space-y-1.5">
         <div className="flex justify-between font-mono text-xs text-mist">
           <span>
-            <strong className="text-starlight">{summary.unlocked} / {summary.total}</strong> commendations earned
+            <strong className="text-starlight">{summary.unlocked} / {summary.total}</strong> badges earned
           </span>
           <span className="text-solar-light">{summary.percent}%</span>
         </div>
@@ -55,20 +56,20 @@ export function ProfileHonours({ achievements }) {
           <ArchiveEmblem item={exhibit} size={68} />
           <div className="min-w-0">
             <p className="font-mono text-[10px] uppercase tracking-widest text-solar-light">
-              {featured ? "Featured Distinction" : "Next Objective"}
+              {featured ? "Featured Badge" : "Next Badge"}
             </p>
             <h3 className="font-heading font-semibold text-base text-starlight">{exhibit.name}</h3>
             <p className="text-xs text-mist mt-0.5">{featured ? exhibit.description : exhibit.condition}</p>
             {featured?.unlockedAt && (
               <time className="block font-mono text-[10px] text-ion mt-1" dateTime={featured.unlockedAt}>
-                Inscribed {journalDate(featured.unlockedAt)}
+                Unlocked {journalDate(featured.unlockedAt)}
               </time>
             )}
           </div>
         </div>
       )}
 
-      <div className="flex gap-2 border-b border-starlight/10 pb-2" role="group" aria-label="Commendation filter">
+      <div className="flex gap-2 border-b border-starlight/10 pb-2" role="group" aria-label="Badge filter">
         <button
           type="button"
           aria-pressed={!showLocked}
@@ -83,7 +84,7 @@ export function ProfileHonours({ achievements }) {
           onClick={() => setShowLocked(true)}
           className={showLocked ? "btn-solar py-1 px-3 text-xs" : "btn-airlock py-1 px-3 text-xs"}
         >
-          Pending ({locked.length})
+          Locked ({locked.length})
         </button>
       </div>
 
@@ -130,9 +131,14 @@ export function ProfileHonours({ achievements }) {
         )
       ) : (
         <p className="font-mono text-xs text-mist">
-          {showLocked ? "All Fleet Command honours earned!" : "Complete your first mission to earn a medal."}
+          {showLocked ? "All badges earned!" : "Complete your first mission to earn a badge."}
         </p>
       )}
+      </div>
+
+      <Link className="font-mono text-xs text-ion inline-flex items-center gap-1 hover:underline" to="/achievements">
+        Open Badges Page <ArrowUpRight size={14} aria-hidden="true" />
+      </Link>
     </section>
   );
 }

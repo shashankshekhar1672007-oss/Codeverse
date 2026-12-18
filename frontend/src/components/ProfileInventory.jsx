@@ -15,87 +15,89 @@ export function ProfileInventory({ inventory, equipment }) {
   const purchases = new Map(inventory.recent.map((item) => [item.id, item.at]));
 
   return (
-    <section className="hud-panel p-5 sm:p-6 space-y-5" aria-labelledby="ec-inventory-title">
-      <div className="flex flex-wrap items-end justify-between gap-3 border-b border-starlight/10 pb-3">
-        <div>
-          <p className="telemetry-kicker text-ion">
-            <Gem size={14} aria-hidden="true" /> Hangar Keepsakes
-          </p>
-          <h2 id="ec-inventory-title" className="display-title text-2xl sm:text-3xl font-bold text-starlight mt-0.5">
-            Equipment Locker
-          </h2>
+    <section className="hud-panel p-5 sm:p-6 h-full flex flex-col justify-between gap-5" aria-labelledby="ec-inventory-title">
+      <div className="space-y-5">
+        <div className="flex flex-wrap items-end justify-between gap-3 border-b border-starlight/10 pb-3">
+          <div>
+            <p className="telemetry-kicker text-ion">
+              <Gem size={14} aria-hidden="true" /> Owned Items
+            </p>
+            <h2 id="ec-inventory-title" className="display-title text-2xl sm:text-3xl font-bold text-starlight mt-0.5">
+              Gear Locker
+            </h2>
+          </div>
+          <Link className="font-mono text-xs text-solar-light inline-flex items-center gap-1 hover:underline" to="/shop">
+            Gear Shop <ArrowUpRight size={14} aria-hidden="true" />
+          </Link>
         </div>
-        <Link className="font-mono text-xs text-solar-light inline-flex items-center gap-1 hover:underline" to="/shop">
-          Outfitter <ArrowUpRight size={14} aria-hidden="true" />
-        </Link>
-      </div>
 
-      <div className="flex flex-wrap items-center justify-between gap-3 font-mono text-xs text-mist">
-        <p>
-          <strong className="text-starlight">{inventory.count}</strong> owned ·{" "}
-          <strong className="text-ion">{Object.keys(equipment).length}</strong> equipped
-        </p>
-        {slots.length > 1 && (
-          <label className="inline-flex items-center gap-2">
-            <span>Filter</span>
-            <select
-              className="hud-field w-auto py-1 px-2.5 text-xs font-mono"
-              value={slot}
-              onChange={(event) => setSlot(event.target.value)}
-            >
-              <option value="all">All modules</option>
-              {slots.map((value) => (
-                <option value={value} key={value}>
-                  {COSMETIC_SLOT_LABELS[value] ?? value}
-                </option>
-              ))}
-            </select>
-          </label>
+        <div className="flex flex-wrap items-center justify-between gap-3 font-mono text-xs text-mist">
+          <p>
+            <strong className="text-starlight">{inventory.count}</strong> owned ·{" "}
+            <strong className="text-ion">{Object.keys(equipment).length}</strong> equipped
+          </p>
+          {slots.length > 1 && (
+            <label className="inline-flex items-center gap-2">
+              <span>Filter</span>
+              <select
+                className="hud-field w-auto py-1 px-2.5 text-xs font-mono"
+                value={slot}
+                onChange={(event) => setSlot(event.target.value)}
+              >
+                <option value="all">All items</option>
+                {slots.map((value) => (
+                  <option value={value} key={value}>
+                    {COSMETIC_SLOT_LABELS[value] ?? value}
+                  </option>
+                ))}
+              </select>
+            </label>
+          )}
+        </div>
+
+        {visible.length ? (
+          <ul className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+            {visible.map((item) => {
+              const equipped = equipment[item.slot]?.id === item.id;
+              const at = purchases.get(item.id);
+              return (
+                <li
+                  key={item.id}
+                  className={`p-2.5 rounded-lg border bg-void/65 space-y-2 ${
+                    equipped ? "border-emerald/50" : "border-starlight/10"
+                  }`}
+                >
+                  <ShopArtwork item={item} />
+                  <div>
+                    <h3 className="font-heading text-xs font-semibold text-starlight truncate">{item.name}</h3>
+                    <p className={`font-mono text-[10px] flex items-center gap-1 mt-0.5 ${equipped ? "text-emerald" : "text-mist"}`}>
+                      {equipped ? (
+                        <>
+                          <Check size={11} aria-hidden="true" /> Equipped
+                        </>
+                      ) : (
+                        "In Locker"
+                      )}
+                    </p>
+                    {at && (
+                      <time className="block font-mono text-[10px] text-mist/70" dateTime={at}>
+                        {journalDate(at)}
+                      </time>
+                    )}
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+        ) : (
+          <p className="font-mono text-xs text-mist">
+            {inventory.count ? "No items match this filter." : "No gear unlocked yet. Visit the Gear Shop to buy items with earned coins."}
+          </p>
         )}
       </div>
 
-      {visible.length ? (
-        <ul className="grid grid-cols-2 sm:grid-cols-3 gap-3">
-          {visible.map((item) => {
-            const equipped = equipment[item.slot]?.id === item.id;
-            const at = purchases.get(item.id);
-            return (
-              <li
-                key={item.id}
-                className={`p-2.5 rounded-lg border bg-void/65 space-y-2 ${
-                  equipped ? "border-emerald/50" : "border-starlight/10"
-                }`}
-              >
-                <ShopArtwork item={item} />
-                <div>
-                  <h3 className="font-heading text-xs font-semibold text-starlight truncate">{item.name}</h3>
-                  <p className={`font-mono text-[10px] flex items-center gap-1 mt-0.5 ${equipped ? "text-emerald" : "text-mist"}`}>
-                    {equipped ? (
-                      <>
-                        <Check size={11} aria-hidden="true" /> Equipped
-                      </>
-                    ) : (
-                      "Stored"
-                    )}
-                  </p>
-                  {at && (
-                    <time className="block font-mono text-[10px] text-mist/70" dateTime={at}>
-                      {journalDate(at)}
-                    </time>
-                  )}
-                </div>
-              </li>
-            );
-          })}
-        </ul>
-      ) : (
-        <p className="font-mono text-xs text-mist">
-          {inventory.count ? "No modules match this filter." : "Your hangar locker awaits its first acquisition."}
-        </p>
-      )}
-
       <Link className="font-mono text-xs text-ion inline-flex items-center gap-1 hover:underline" to="/avatar">
-        Open Crew & Suit Bay <ArrowUpRight size={14} aria-hidden="true" />
+        Open Explorer Bay <ArrowUpRight size={14} aria-hidden="true" />
       </Link>
     </section>
   );

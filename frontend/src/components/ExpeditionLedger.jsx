@@ -6,10 +6,10 @@ import { formatNumber } from "../utils/format.js";
 export function ExpeditionLedger({ stats, expeditions, player }) {
   const measures = [
     { label: "Planets Explored", value: `${stats.islandsExplored} / ${stats.islandCount}`, Icon: Orbit },
-    { label: "Missions Cleared", value: formatNumber(stats.missionsCompleted), Icon: BookOpen },
-    { label: "Signals Decoded", value: formatNumber(stats.puzzlesSolved), Icon: KeyRound },
-    { label: "Lifetime XP", value: formatNumber(player.xp), Icon: Sparkles },
-    { label: "Commendations", value: formatNumber(stats.achievementsUnlocked), Icon: Award },
+    { label: "Missions Solved", value: formatNumber(stats.missionsCompleted), Icon: BookOpen },
+    { label: "Puzzles Solved", value: formatNumber(stats.puzzlesSolved), Icon: KeyRound },
+    { label: "Total XP", value: formatNumber(player.xp), Icon: Sparkles },
+    { label: "Badges Earned", value: formatNumber(stats.achievementsUnlocked), Icon: Award },
   ];
 
   return (
@@ -32,14 +32,14 @@ export function ExpeditionLedger({ stats, expeditions, player }) {
       </dl>
 
       {expeditions.length > 0 && (
-        <details className="border-t border-starlight/10 group">
+        <details className="border-t border-starlight/10 group" open={stats.missionsCompleted > 0}>
           <summary className="flex items-center justify-between gap-3 px-5 py-3.5 cursor-pointer hover:bg-hull-light/40 transition-colors list-none">
             <span className="inline-flex items-center gap-2 font-heading text-sm font-medium text-starlight">
               <Orbit size={16} className="text-solar-light" aria-hidden="true" />
-              Planetary Sector Breakdown
+              Planet Progress
             </span>
             <span className="inline-flex items-center gap-2 font-mono text-xs text-mist">
-              <span>Inspect all 10 orbits</span>
+              <span>View all {expeditions.length} planets</span>
               <ChevronDown size={15} className="transition-transform group-open:rotate-180" aria-hidden="true" />
             </span>
           </summary>
@@ -82,11 +82,11 @@ export function ExpeditionLedger({ stats, expeditions, player }) {
 
       {stats.missionsCompleted === 0 && (
         <p className="px-5 py-3 border-t border-starlight/10 font-mono text-xs text-mist">
-          Your Star Log is initialized.{" "}
+          Your profile is ready.{" "}
           <Link to="/map" className="text-solar-light hover:underline">
-            Select a planet in the 3D Star Atlas
+            Pick a planet on the 3D Star Map
           </Link>{" "}
-          to launch your first mission.
+          to start your first coding mission.
         </p>
       )}
     </section>
