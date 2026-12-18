@@ -38,7 +38,7 @@ export default function PublicLayout() {
                 Sign In
               </NavLink>
               <NavLink to="/register" className="btn-solar py-2 px-4 text-xs sm:text-sm">
-                <span>Begin Odyssey</span>
+                <span>Get Started</span>
                 <ArrowUpRight size={15} aria-hidden="true" />
               </NavLink>
             </div>

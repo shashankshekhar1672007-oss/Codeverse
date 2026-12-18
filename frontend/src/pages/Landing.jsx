@@ -84,8 +84,14 @@ export default function Landing() {
 
   return (
     <div className="relative">
-      {/* Minimalist Grand Hero with Dedicated 3D Revolving Planet */}
-      <section className="relative isolate min-h-[calc(100svh-4rem)] flex flex-col items-center justify-center overflow-hidden border-b border-starlight/10 px-4 sm:px-8 py-20">
+      {/* Full-Viewport Hero with Dedicated 3D Revolving Planet */}
+      <section
+        className={`relative isolate flex flex-col items-center justify-center overflow-hidden border-b border-starlight/10 px-4 sm:px-8 ${
+          isAuthenticated
+            ? "min-h-[calc(100svh-var(--navigation-height,4rem))] py-16"
+            : "min-h-[100svh] pt-24 pb-16"
+        }`}
+      >
         {/* Ambient cosmic backdrop glow */}
         <div
           aria-hidden="true"
@@ -119,8 +125,8 @@ export default function Landing() {
           />
         </div>
 
-        {/* Clean Centered Hero Typography & CTAs */}
-        <div className="relative z-20 max-w-4xl mx-auto text-center space-y-6">
+        {/* Clean Full-Width Centered Hero Typography & CTAs */}
+        <div className="relative z-20 w-full max-w-6xl mx-auto text-center space-y-6">
           <p className="font-mono text-xs sm:text-sm tracking-[0.42em] uppercase text-solar-light">
             Explore · Code · Ascend
           </p>
@@ -129,13 +135,13 @@ export default function Landing() {
             CODEVERSE
           </h1>
 
-          <div className="flex items-center justify-center gap-4 font-mono text-xs sm:text-sm uppercase tracking-[0.34em] text-starlight/85">
-            <span className="h-px w-10 sm:w-16 bg-starlight/35" />
-            <span>Universe of Coding</span>
-            <span className="h-px w-10 sm:w-16 bg-starlight/35" />
+          <div className="flex items-center justify-center gap-4 sm:gap-6 max-w-3xl mx-auto font-mono text-xs sm:text-sm uppercase tracking-[0.34em] text-starlight/85">
+            <span className="h-px flex-1 bg-gradient-to-r from-transparent to-starlight/35" />
+            <span className="shrink-0">Universe of Coding</span>
+            <span className="h-px flex-1 bg-gradient-to-l from-transparent to-starlight/35" />
           </div>
 
-          <p className="max-w-xl mx-auto text-sm sm:text-base text-starlight/80 leading-relaxed pt-1">
+          <p className="font-heading font-medium tracking-wide max-w-4xl mx-auto text-sm sm:text-base md:text-lg text-starlight/85 leading-relaxed pt-1">
             Solve data structures and algorithms challenges across 10 interactive 3D worlds and level up your space explorer.
           </p>
 
