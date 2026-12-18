@@ -45,7 +45,7 @@ export function ShopArtwork({ item: rawItem, portrait }) {
               className={
                 item.slot === "background"
                   ? "absolute inset-0 h-full w-full object-cover"
-                  : "h-[82%] w-[82%] object-contain rounded-lg"
+                  : "h-full w-full object-cover rounded-lg"
               }
             />
           )}

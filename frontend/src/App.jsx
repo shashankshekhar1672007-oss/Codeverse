@@ -1,11 +1,10 @@
-import { Routes, Route } from "react-router-dom";
+import { Navigate, Routes, Route } from "react-router-dom";
 import MainLayout from "./layouts/MainLayout.jsx";
 import PublicLayout from "./layouts/PublicLayout.jsx";
 import ProtectedRoute from "./components/ProtectedRoute.jsx";
 import Landing from "./pages/Landing.jsx";
 import Login from "./pages/Login.jsx";
 import Register from "./pages/Register.jsx";
-import Dashboard from "./pages/Dashboard.jsx";
 import WorldMap from "./pages/WorldMap.jsx";
 import IslandDetails from "./pages/IslandDetails.jsx";
 import Mission from "./pages/Mission.jsx";
@@ -29,7 +28,7 @@ export default function App() {
       <Route element={<MainLayout />}>
         {/* Game routes require login. Server still enforces unlock state. */}
         <Route element={<ProtectedRoute />}>
-          <Route path="dashboard" element={<Dashboard />} />
+          <Route path="dashboard" element={<Navigate to="/profile" replace />} />
           <Route path="map" element={<WorldMap />} />
           <Route path="islands/:islandId" element={<IslandDetails />} />
           <Route path="missions/:missionId" element={<Mission />} />

@@ -311,8 +311,8 @@ export default function Landing() {
                 Every solved mission earns XP, Star Credits, and explorer rank badges across the galaxy.
               </p>
             </div>
-            <Link to={isAuthenticated ? "/dashboard" : "/register"} className="btn-solar">
-              <span>{isAuthenticated ? "Open Dashboard" : "Create Free Account"}</span>
+            <Link to={isAuthenticated ? "/profile" : "/register"} className="btn-solar">
+              <span>{isAuthenticated ? "Open Profile" : "Create Free Account"}</span>
               <ArrowRight size={16} aria-hidden="true" />
             </Link>
           </header>

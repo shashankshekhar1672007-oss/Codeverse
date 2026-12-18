@@ -69,6 +69,9 @@ export function ProfileInventory({ inventory, equipment }) {
                 >
                   <ShopArtwork item={item} />
                   <div>
+                    <p className="font-mono text-[9.5px] uppercase tracking-wider text-ion truncate">
+                      {item.slotLabel ?? COSMETIC_SLOT_LABELS[item.slot] ?? item.slot}
+                    </p>
                     <h3 className="font-heading text-xs font-semibold text-starlight truncate">{item.name}</h3>
                     <p className={`font-mono text-[10px] flex items-center gap-1 mt-0.5 ${equipped ? "text-emerald" : "text-mist"}`}>
                       {equipped ? (

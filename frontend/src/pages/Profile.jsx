@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Orbit } from "lucide-react";
 import { ExpeditionLedger } from "../components/ExpeditionLedger.jsx";
+import { PlanetSectorsGrid } from "../components/PlanetSectorsGrid.jsx";
 import { ProfileActivity } from "../components/ProfileActivity.jsx";
 import { ProfileHonours } from "../components/ProfileHonours.jsx";
 import { ProfileInventory } from "../components/ProfileInventory.jsx";
@@ -102,9 +103,10 @@ export default function Profile() {
   }
 
   return (
-    <section className="space-y-6">
+    <section className="space-y-8">
       <ProfileShowcase player={player} avatar={avatar} equipment={equipment} title={journal.achievements.titles.at(-1)} />
-      <ExpeditionLedger stats={journal.stats} expeditions={journal.expeditions} player={player} />
+      <ExpeditionLedger stats={journal.stats} player={player} />
+      <PlanetSectorsGrid expeditions={journal.expeditions} />
       <div className="grid lg:grid-cols-2 gap-6 items-stretch">
         <ProfileHonours achievements={journal.achievements} />
         <ProfileInventory inventory={journal.inventory} equipment={equipment} />

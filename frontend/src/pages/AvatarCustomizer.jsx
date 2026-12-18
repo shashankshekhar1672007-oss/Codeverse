@@ -1,10 +1,11 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { Check, Users } from "lucide-react";
+import { Check, RotateCcw, Users } from "lucide-react";
 import { AvatarArtwork } from "../components/AvatarArtwork.jsx";
 import { AvatarEquipment } from "../components/AvatarEquipment.jsx";
 import { EquippedPortrait } from "../components/EquippedPortrait.jsx";
-import { useAvatarItems } from "../hooks/useAvatarItems.js";
+import { COSMETIC_SLOT_LABELS, presentCosmetic } from "../data/equipmentArtwork.js";
+import { EQUIPMENT_SLOTS, useAvatarItems } from "../hooks/useAvatarItems.js";
 import { AVATARS, resolveAvatar } from "../data/avatars.js";
 import { useAuth } from "../hooks/useAuth.js";
 import { equipAvatar } from "../services/gameService.js";
@@ -13,6 +14,7 @@ export default function AvatarCustomizer() {
   const { user, token, setUser, profileError } = useAuth();
   const items = useAvatarItems();
   const [selectedId, setSelectedId] = useState(null);
+  const [previewGear, setPreviewGear] = useState({});
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
@@ -20,6 +22,20 @@ export default function AvatarCustomizer() {
   const equipped = resolveAvatar(user?.avatar);
   const preview = AVATARS.find((avatar) => avatar.id === selectedId) ?? equipped;
   const isEquipped = preview?.id === equipped?.id;
+
+  const hasGearPreview = Object.keys(previewGear).length > 0;
+  const displayEquipment = { ...items.equipped, ...previewGear };
+
+  function handleTogglePreview(item) {
+    setPreviewGear((prev) => {
+      if (prev[item.slot]?.id === item.id) {
+        const next = { ...prev };
+        delete next[item.slot];
+        return next;
+      }
+      return { ...prev, [item.slot]: item };
+    });
+  }
 
   async function save() {
     if (!user || !preview || saving || items.savingSlot || isEquipped) return;
@@ -40,16 +56,26 @@ export default function AvatarCustomizer() {
 
   return (
     <section className="space-y-6">
-      <header className="hud-panel hud-reticles p-5 sm:p-6">
-        <p className="telemetry-kicker text-solar-light">
-          <Users size={14} aria-hidden="true" /> Crew & Loadout
-        </p>
-        <h1 className="display-title text-3xl sm:text-5xl font-bold text-starlight mt-1">
-          Space Explorer Bay
-        </h1>
-        <p className="text-sm text-mist mt-1 max-w-2xl">
-          Choose your space explorer and equip visor frames, backdrops, badges, and companion drones.
-        </p>
+      <header className="hud-panel p-5 sm:p-6 flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <p className="telemetry-kicker text-solar-light">
+            <Users size={14} aria-hidden="true" /> Crew & Loadout
+          </p>
+          <h1 className="display-title text-3xl sm:text-5xl font-bold text-starlight mt-1">
+            Space Explorer Bay
+          </h1>
+          <p className="text-sm text-mist mt-1 max-w-2xl">
+            Select your active Space Explorer and manage your visor frames, orbital backdrops, mission badges, and space drones.
+          </p>
+        </div>
+        <div className="flex flex-wrap items-center gap-2 font-mono text-xs text-mist">
+          <span className="px-3 py-1.5 rounded-full bg-void/70 border border-starlight/10">
+            Active: <strong className="text-starlight">{equipped?.name}</strong>
+          </span>
+          <span className="px-3 py-1.5 rounded-full bg-void/70 border border-starlight/10">
+            <strong className="text-ion">{Object.keys(items.equipped).length}</strong> / 4 Gear Equipped
+          </span>
+        </div>
       </header>
 
       {!user && (
@@ -62,7 +88,7 @@ export default function AvatarCustomizer() {
 
       {user && preview && (
         <div className="grid gap-6 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.25fr)] items-start">
-          <article className="hud-panel hud-reticles p-5 space-y-4">
+          <article className="hud-panel p-5 space-y-4">
             <div className="flex items-start justify-between gap-2">
               <div>
                 <p className="font-mono text-[11px] uppercase tracking-wider text-ion">
@@ -83,12 +109,45 @@ export default function AvatarCustomizer() {
               </span>
             </div>
 
-            <EquippedPortrait key={preview.id} avatar={preview} equipment={items.equipped} />
+            <EquippedPortrait key={preview.id} avatar={preview} equipment={displayEquipment} />
+
+            {hasGearPreview && (
+              <div className="flex items-center justify-between gap-2 p-2.5 rounded-lg bg-solar/10 border border-solar/35 font-mono text-[11px] text-solar-light">
+                <span>Previewing unowned gear</span>
+                <button
+                  type="button"
+                  onClick={() => setPreviewGear({})}
+                  className="inline-flex items-center gap-1 text-starlight hover:text-solar-light underline"
+                >
+                  <RotateCcw size={11} aria-hidden="true" />
+                  Reset
+                </button>
+              </div>
+            )}
 
             <p className="text-sm text-mist">{preview.description}</p>
-            <p className="font-mono text-xs text-mist">
-              Active Space Explorer: <span className="text-starlight">{equipped?.name ?? "None"}</span>
-            </p>
+
+            {/* Quick 4-slot loadout indicators on preview card */}
+            <dl className="grid grid-cols-2 gap-2 pt-2 border-t border-starlight/10 font-mono text-[11px]">
+              {EQUIPMENT_SLOTS.map(({ id }) => {
+                const slotItem = presentCosmetic(displayEquipment[id]);
+                const isTemp = Boolean(previewGear[id]);
+                return (
+                  <div key={id} className="p-2 rounded bg-void/65 border border-starlight/10 min-w-0">
+                    <dt className="text-[10px] uppercase tracking-wider text-mist truncate">
+                      {COSMETIC_SLOT_LABELS[id] ?? id}
+                    </dt>
+                    <dd
+                      className={`truncate mt-0.5 ${
+                        isTemp ? "text-solar-light" : slotItem ? "text-starlight" : "text-mist/60"
+                      }`}
+                    >
+                      {slotItem ? `${slotItem.name}${isTemp ? " (Preview)" : ""}` : "Standard"}
+                    </dd>
+                  </div>
+                );
+              })}
+            </dl>
 
             <div className="flex flex-wrap gap-2.5 pt-1">
               <button
@@ -157,10 +216,7 @@ export default function AvatarCustomizer() {
                       <span className="block mt-2.5 font-heading font-semibold text-base text-starlight">
                         {avatar.name}
                       </span>
-                      <span
-                        className="block font-mono text-[11px]"
-                        style={{ color: avatar.tierColor }}
-                      >
+                      <span className="block font-mono text-[11px]" style={{ color: avatar.tierColor }}>
                         {avatar.role}
                       </span>
                       <span className="flex min-h-5 items-center gap-2 font-mono text-[11px] text-mist mt-1">
@@ -180,7 +236,15 @@ export default function AvatarCustomizer() {
         </div>
       )}
 
-      {user && <AvatarEquipment items={items} disabled={saving} />}
+      {user && (
+        <AvatarEquipment
+          items={items}
+          portrait={preview?.src}
+          disabled={saving}
+          previewGear={previewGear}
+          onTogglePreview={handleTogglePreview}
+        />
+      )}
     </section>
   );
 }

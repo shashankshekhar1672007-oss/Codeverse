@@ -2,7 +2,7 @@ import CoinDisplay from "./CoinDisplay.jsx";
 import { ShopArtwork } from "./ShopArtwork.jsx";
 import { presentCosmetic } from "../data/equipmentArtwork.js";
 
-export function ShopItem({ item: rawItem, category, owned, selected, onSelect }) {
+export function ShopItem({ item: rawItem, category, owned, equipped = false, selected, portrait, onSelect }) {
   const item = presentCosmetic(rawItem);
 
   return (
@@ -12,10 +12,10 @@ export function ShopItem({ item: rawItem, category, owned, selected, onSelect })
       aria-pressed={selected}
       aria-label={`Preview ${item.name}`}
       className={`hud-panel h-full min-w-0 space-y-2.5 p-3.5 text-left transition-all ${
-        selected ? "border-solar shadow-solar" : "hover:border-starlight/30"
+        selected ? "border-solar shadow-solar" : equipped ? "border-emerald/45" : "hover:border-starlight/30"
       }`}
     >
-      <ShopArtwork item={item} />
+      <ShopArtwork item={item} portrait={portrait} />
       <span className="font-mono text-[10px] uppercase tracking-widest text-ion block">{category}</span>
       <span className="block font-heading font-semibold text-base text-starlight leading-tight">
         {item.name}
@@ -25,10 +25,10 @@ export function ShopItem({ item: rawItem, category, owned, selected, onSelect })
         <CoinDisplay coins={item.price} size={15} />
         <span
           className={`font-mono text-[11px] ${
-            owned ? "text-emerald" : selected ? "text-solar-light" : "text-mist"
+            equipped ? "text-emerald" : owned ? "text-ion" : selected ? "text-solar-light" : "text-mist"
           }`}
         >
-          {owned ? "In Hangar" : selected ? "Selected" : "Available"}
+          {equipped ? "Equipped" : owned ? "In Hangar" : selected ? "Selected" : "Available"}
         </span>
       </span>
     </button>

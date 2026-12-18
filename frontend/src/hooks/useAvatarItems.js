@@ -62,6 +62,7 @@ export function useAvatarItems() {
   }
 
   return {
+    catalogue: catalogue ?? [],
     owned,
     equipped,
     loadError,

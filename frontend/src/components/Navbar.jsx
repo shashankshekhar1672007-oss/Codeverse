@@ -1,12 +1,11 @@
 import { useLayoutEffect, useRef } from "react";
 import { NavLink, Link } from "react-router-dom";
-import { Award, LayoutDashboard, LogOut, Orbit, Radio, ShoppingBag, User, Users } from "lucide-react";
+import { Award, LogOut, Orbit, Radio, ShoppingBag, User, Users } from "lucide-react";
 import { useAuth } from "../hooks/useAuth.js";
 import { CodeverseBrand } from "./CodeverseBrand.jsx";
 
 const links = [
   { to: "/map", label: "Star Map", Icon: Orbit },
-  { to: "/dashboard", label: "Dashboard", Icon: LayoutDashboard },
   { to: "/puzzles", label: "Puzzles", Icon: Radio },
   { to: "/avatar", label: "Explorers", Icon: Users },
   { to: "/shop", label: "Gear Shop", Icon: ShoppingBag },

@@ -12,7 +12,7 @@ export function ProfileShowcase({ player, avatar, equipment, title }) {
   const rankTier = rank >= 8 ? "Commander" : rank >= 4 ? "Navigator" : "Cadet";
 
   return (
-    <header className="hud-panel hud-reticles overflow-hidden grid lg:grid-cols-[minmax(0,420px)_minmax(0,1fr)]" aria-labelledby="chronicle-title">
+    <header className="hud-panel overflow-hidden grid lg:grid-cols-[minmax(0,380px)_minmax(0,1fr)]" aria-labelledby="chronicle-title">
       <figure className="p-5 sm:p-6 bg-void/60 border-b lg:border-b-0 lg:border-r border-starlight/10 flex flex-col items-center justify-center gap-3">
         <EquippedPortrait avatar={avatar} equipment={equipment} showcase />
         <figcaption className="font-mono text-xs text-mist">
@@ -85,6 +85,9 @@ export function ProfileShowcase({ player, avatar, equipment, title }) {
           </Link>
           <Link className="btn-airlock py-2 px-4 text-xs" to="/map">
             Open 3D Star Map
+          </Link>
+          <Link className="btn-airlock py-2 px-4 text-xs" to="/puzzles">
+            Open Puzzles
           </Link>
           <button
             type="button"

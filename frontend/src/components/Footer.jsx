@@ -7,15 +7,14 @@ const LANGUAGES = ["C", "C++17", "Python 3", "Java"];
 
 const AUTH_NAV = [
   { to: "/map", label: "Star Map" },
-  { to: "/dashboard", label: "Dashboard" },
   { to: "/puzzles", label: "Puzzles" },
   { to: "/avatar", label: "Explorers" },
 ];
 
 const AUTH_GEAR = [
+  { to: "/profile", label: "Profile" },
   { to: "/shop", label: "Gear Shop" },
   { to: "/achievements", label: "Badges" },
-  { to: "/profile", label: "Profile" },
 ];
 
 const PUBLIC_NAV = [

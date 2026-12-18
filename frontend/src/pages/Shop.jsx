@@ -1,12 +1,13 @@
 import { useEffect, useRef, useState } from "react";
 import { Check, Cpu, Frame, Orbit, ShoppingBag, Sparkles } from "lucide-react";
+import { Link, useSearchParams } from "react-router-dom";
 import CoinDisplay from "../components/CoinDisplay.jsx";
 import { ShopArtwork } from "../components/ShopArtwork.jsx";
 import { ShopItem } from "../components/ShopItem.jsx";
 import { resolveAvatar } from "../data/avatars.js";
 import { presentCosmetic } from "../data/equipmentArtwork.js";
 import { useAuth } from "../hooks/useAuth.js";
-import { getProfile, getShopItems, purchaseItem } from "../services/gameService.js";
+import { equipAvatarItem, getProfile, getShopItems, purchaseItem } from "../services/gameService.js";
 
 const categories = [
   { id: "frame", label: "Visor Frames", Icon: Frame },
@@ -17,18 +18,28 @@ const categories = [
 
 export default function Shop() {
   const { user, token, setUser } = useAuth();
+  const [searchParams, setSearchParams] = useSearchParams();
+  const slotParam = searchParams.get("slot");
+  const initialCategory = categories.find((c) => c.id === slotParam) ?? categories[0];
+
   const [catalogue, setCatalogue] = useState(null);
-  const [category, setCategory] = useState(categories[0]);
+  const [category, setCategory] = useState(initialCategory);
   const [selectedId, setSelectedId] = useState(null);
   const [loadError, setLoadError] = useState("");
   const [reload, setReload] = useState(0);
   const [purchaseError, setPurchaseError] = useState("");
   const [notice, setNotice] = useState("");
   const [buying, setBuying] = useState(false);
+  const [equipping, setEquipping] = useState(false);
   const purchaseLock = useRef(false);
   const preview = useRef(null);
   const updateProfile = useRef(setUser);
   updateProfile.current = setUser;
+
+  useEffect(() => {
+    const matched = categories.find((c) => c.id === slotParam);
+    if (matched) setCategory(matched);
+  }, [slotParam]);
 
   useEffect(() => {
     let active = true;
@@ -55,7 +66,25 @@ export default function Shop() {
   const balance = user?.coins ?? 0;
   const portrait = resolveAvatar(user?.avatar)?.src;
   const owned = selected && inventory.has(selected.id);
+  const isEquipped = Boolean(selected && user?.avatar?.equipped?.[selected.slot] === selected.id);
   const shortfall = selected ? selected.price - balance : 0;
+
+  async function toggleEquipSelected() {
+    if (!selected || !owned || equipping || buying) return;
+    setEquipping(true);
+    setNotice("");
+    setPurchaseError("");
+    try {
+      const updated = await equipAvatarItem(selected.slot, isEquipped ? null : selected.id);
+      if (localStorage.getItem("codeverse_token") !== token) return;
+      updateProfile.current(updated);
+      setNotice(isEquipped ? `${selected.name} unequipped.` : `${selected.name} equipped on your explorer.`);
+    } catch (error) {
+      setPurchaseError(error.message || "Could not update equipped gear.");
+    } finally {
+      setEquipping(false);
+    }
+  }
 
   function selectItem(item) {
     setSelectedId(item.id);
@@ -136,6 +165,7 @@ export default function Shop() {
                 className={category.id === entry.id ? "btn-solar py-2 px-4 text-xs" : "btn-airlock py-2 px-4 text-xs"}
                 onClick={() => {
                   setCategory(entry);
+                  setSearchParams({ slot: entry.id }, { replace: true });
                   setSelectedId(null);
                   setNotice("");
                   setPurchaseError("");
@@ -157,7 +187,9 @@ export default function Shop() {
                       item={item}
                       category={category.label}
                       owned={inventory.has(item.id)}
+                      equipped={user?.avatar?.equipped?.[item.slot] === item.id}
                       selected={item.id === selected?.id}
+                      portrait={portrait}
                       onSelect={() => {
                         if (!buying) selectItem(item);
                       }}
@@ -192,22 +224,38 @@ export default function Shop() {
 
                 <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-starlight/10">
                   <CoinDisplay coins={selected.price} size={18} />
-                  <button
-                    type="button"
-                    className="btn-solar"
-                    disabled={buying || owned || shortfall > 0}
-                    onClick={buy}
-                  >
-                    {owned ? (
-                      <>
-                        <Check size={16} aria-hidden="true" /> In Hangar
-                      </>
-                    ) : buying ? (
-                      "Processing..."
-                    ) : (
-                      "Acquire Item"
-                    )}
-                  </button>
+                  {owned ? (
+                    <div className="flex flex-wrap items-center gap-2">
+                      <button
+                        type="button"
+                        className={isEquipped ? "btn-airlock py-2 px-4 text-xs" : "btn-solar py-2 px-4 text-xs"}
+                        disabled={equipping || buying}
+                        onClick={toggleEquipSelected}
+                      >
+                        {equipping ? (
+                          "Updating..."
+                        ) : isEquipped ? (
+                          "Equipped · Unequip"
+                        ) : (
+                          <>
+                            <Check size={15} aria-hidden="true" /> Equip Now
+                          </>
+                        )}
+                      </button>
+                      <Link to="/avatar" className="btn-airlock py-2 px-3 text-xs">
+                        Explorer Bay
+                      </Link>
+                    </div>
+                  ) : (
+                    <button
+                      type="button"
+                      className="btn-solar"
+                      disabled={buying || shortfall > 0}
+                      onClick={buy}
+                    >
+                      {buying ? "Processing..." : "Acquire Item"}
+                    </button>
+                  )}
                 </div>
 
                 {!owned && shortfall > 0 && (
