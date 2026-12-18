@@ -1,0 +1,737 @@
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { Archive, ArrowLeft, ArrowRight, BookOpen, Check, ChevronDown, Hourglass, Lock, Orbit, Radio, Rocket, Sparkles } from "lucide-react";
+import { Link, useParams } from "react-router-dom";
+import { listPuzzles } from "../services/puzzleService.js";
+import { getMe } from "../services/authService.js";
+import { useAuth } from "../hooks/useAuth.js";
+import { usePuzzleSession } from "../hooks/usePuzzleSession.js";
+import { getPlanetDisplay, PLANETS } from "../data/planets.js";
+import { DetectiveBoard } from "../components/puzzles/DetectiveBoard.jsx";
+import { ArtifactArrangement } from "../components/puzzles/ArtifactArrangement.jsx";
+import { CipherDecoder } from "../components/puzzles/CipherDecoder.jsx";
+import { ExpeditionMaze } from "../components/puzzles/ExpeditionMaze.jsx";
+import { StructureWorkshop } from "../components/puzzles/StructureWorkshop.jsx";
+import { CodeRestoration } from "../components/puzzles/CodeRestoration.jsx";
+import { PuzzleInsignia } from "../components/puzzles/PuzzleInsignia.jsx";
+import CoinDisplay from "../components/CoinDisplay.jsx";
+
+const modes = {
+  detective: ["Telemetry Board", "Crew Evidence Matrix", DetectiveBoard],
+  arrangement: ["Reactor Alignment", "Module Assembly Rail", ArtifactArrangement],
+  cipher: ["Subspace Cipher", "Frequency Decoder Dial", CipherDecoder],
+  maze: ["Asteroid Navigation", "Thruster Trajectory Grid", ExpeditionMaze],
+  workshop: ["Memory Lab", "Data Buffer Simulator", StructureWorkshop],
+  code: ["Firmware Patch", "Subroutine Restoration", CodeRestoration],
+};
+
+const labels = {
+  available: "Ready to decode",
+  active: "In progress",
+  skipped: "Set aside",
+  completed: "Decoded",
+};
+
+const feedback = {
+  incorrect: "Signal remains encrypted. Check the constraints and adjust your configuration.",
+  incomplete: "Incomplete transmission. Fill in all required parameters before submitting.",
+  invalid: "Invalid sequence detected. Review the trial rules and try again.",
+};
+
+const catalogueLabels = {
+  available: "Available",
+  upcoming: "Upcoming",
+  locked: "Locked",
+  completed: "Completed",
+};
+const catalogueSeals = { available: Rocket, upcoming: Hourglass, locked: Lock, completed: Check };
+const normalizeTitle = (text) => text.trim().toLowerCase().replace(/[‘’]/g, "'");
+
+function QuestStatus({ status }) {
+  const Seal = catalogueSeals[status] ?? Lock;
+  const tone =
+    status === "completed"
+      ? "bg-emerald/15 border-emerald/40 text-emerald"
+      : status === "available"
+      ? "bg-solar/15 border-solar/40 text-solar-light"
+      : status === "upcoming"
+      ? "bg-ion/15 border-ion/40 text-ion"
+      : "bg-void/70 border-starlight/15 text-mist";
+
+  return (
+    <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full border font-mono text-[10px] uppercase tracking-wider shrink-0 ${tone}`}>
+      <Seal size={11} aria-hidden="true" />
+      {catalogueLabels[status]}
+    </span>
+  );
+}
+
+function PlanetOrb({ planetId, size = 36 }) {
+  const planet = getPlanetDisplay(planetId);
+  return (
+    <span
+      className="rounded-full shrink-0 inline-block"
+      style={{
+        width: size,
+        height: size,
+        background: `radial-gradient(circle at 30% 30%, ${planet.visual.palette[0]}, ${planet.visual.palette[1]} 75%)`,
+        boxShadow: `0 0 12px -3px ${planet.visual.atmosphere}`,
+      }}
+      aria-hidden="true"
+    />
+  );
+}
+
+function PuzzleLobby() {
+  const [data, setData] = useState(null);
+  const [error, setError] = useState(null);
+  const [retry, setRetry] = useState(0);
+  const [selectedId, setSelectedId] = useState(null);
+  const [query, setQuery] = useState("");
+  const [filter, setFilter] = useState("all");
+  const preview = useRef(null);
+
+  useEffect(() => {
+    let active = true;
+    listPuzzles()
+      .then((result) => {
+        if (active) setData(result);
+      })
+      .catch((err) => {
+        if (active) setError(err);
+      });
+    return () => {
+      active = false;
+    };
+  }, [retry]);
+
+  const catalogue = data?.catalogue ?? [];
+  const search = normalizeTitle(query);
+  const matching = catalogue.filter(
+    (row) => (filter === "all" || row.status === filter) && normalizeTitle(row.title).includes(search)
+  );
+  const selected = matching.find((row) => row.puzzleId === (selectedId ?? data?.current?.puzzleId));
+  const session = data?.history.find((row) => row.id === selected?.sessionId);
+  const completed = catalogue.filter((row) => row.status === "completed");
+  const archived = matching.filter((row) => row.status === "completed");
+  const until = data?.missionsToNext;
+  const action =
+    { active: "Resume Signal", skipped: "Revisit Signal", completed: "Inspect Solution" }[selected?.sessionStatus] ??
+    "Open Signal";
+
+  function selectQuest(puzzleId) {
+    setSelectedId(puzzleId);
+    if (window.matchMedia("(max-width: 64rem)").matches) preview.current?.scrollIntoView({ block: "start" });
+  }
+
+  return (
+    <div className="space-y-6">
+      <header className="hud-panel hud-reticles overflow-hidden">
+        <div className="relative p-6 sm:p-8 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+          <img
+            src="/assets/scenes/observatory-hero.jpg"
+            alt=""
+            className="absolute inset-0 w-full h-full object-cover -z-20 opacity-45"
+          />
+          <div
+            className="absolute inset-0 -z-10"
+            style={{ background: "linear-gradient(90deg, rgba(5,7,13,0.94) 0%, rgba(5,7,13,0.75) 60%, rgba(5,7,13,0.5) 100%)" }}
+          />
+          <div className="space-y-2 max-w-2xl">
+            <p className="telemetry-kicker text-solar-light">
+              <Radio size={14} aria-hidden="true" /> Deep-Space Signal Lab
+            </p>
+            <h1 className="display-title text-4xl sm:text-6xl font-bold text-starlight">
+              Subspace Artifact Vault
+            </h1>
+            <p className="text-sm sm:text-base text-mist">
+              Every two coding missions decoded unlock an interactive subspace puzzle across six algorithmic instruments.
+            </p>
+          </div>
+
+          {data && (
+            <dl className="grid grid-cols-3 gap-4 border-t lg:border-t-0 lg:border-l border-starlight/15 pt-4 lg:pt-0 lg:pl-6 font-mono shrink-0">
+              <div>
+                <dt className="text-[10px] uppercase text-mist">Coding Cleared</dt>
+                <dd className="text-2xl font-semibold text-starlight mt-0.5">{data.missionsCompleted}</dd>
+              </div>
+              <div>
+                <dt className="text-[10px] uppercase text-mist">Assigned</dt>
+                <dd className="text-2xl font-semibold text-ion mt-0.5">
+                  {data.history.length}
+                  <span className="text-xs text-mist">/{catalogue.length}</span>
+                </dd>
+              </div>
+              <div>
+                <dt className="text-[10px] uppercase text-mist">Decoded</dt>
+                <dd className="text-2xl font-semibold text-emerald mt-0.5">{completed.length}</dd>
+              </div>
+            </dl>
+          )}
+        </div>
+
+        {data && (
+          <div className="px-6 py-3.5 border-t border-starlight/10 bg-void/75 flex flex-wrap items-center justify-between gap-3 font-mono text-xs">
+            <div className="flex items-center gap-2.5 text-mist">
+              <Hourglass size={15} className="text-solar-light shrink-0" aria-hidden="true" />
+              <span>
+                {data.exhausted
+                  ? "All subspace transmissions have been assigned."
+                  : data.nextReachable === false
+                  ? "Next assignment requires additional published sector missions."
+                  : `${until} coding ${until === 1 ? "mission" : "missions"} until the next artifact signal unlocks.`}
+              </span>
+            </div>
+            <Link to="/map" className="btn-airlock py-1.5 px-3 text-xs">
+              <Orbit size={14} aria-hidden="true" /> 3D Star Atlas
+            </Link>
+          </div>
+        )}
+      </header>
+
+      {error ? (
+        <div className="hud-panel p-5 flex items-center gap-3 text-sm text-crimson" role="alert">
+          <span>{error.message}</span>
+          <button
+            type="button"
+            className="btn-airlock text-xs"
+            onClick={() => {
+              setError(null);
+              setRetry((v) => v + 1);
+            }}
+          >
+            Retry
+          </button>
+        </div>
+      ) : !data ? (
+        <p className="hud-panel p-5 font-mono text-xs text-mist" role="status">
+          Scanning subspace frequencies...
+        </p>
+      ) : (
+        <div className="grid lg:grid-cols-[minmax(0,360px)_minmax(0,1fr)] gap-6 items-start">
+          {/* Left: Catalogue by Planet */}
+          <nav className="hud-panel p-4 space-y-4" aria-label="Artifact catalogue by planet">
+            <div className="border-b border-starlight/10 pb-3">
+              <p className="telemetry-kicker text-ion">
+                <BookOpen size={13} aria-hidden="true" /> Sector Index
+              </p>
+              <h2 className="display-title text-2xl font-bold text-starlight mt-0.5">Planetary Signals</h2>
+            </div>
+
+            <div className="grid grid-cols-2 gap-2.5">
+              <label className="block space-y-1">
+                <span className="font-mono text-[10px] uppercase text-mist">Search</span>
+                <input
+                  type="search"
+                  className="hud-field py-1.5 px-2.5 text-xs"
+                  value={query}
+                  onChange={(e) => setQuery(e.target.value)}
+                  placeholder="Title..."
+                />
+              </label>
+              <label className="block space-y-1">
+                <span className="font-mono text-[10px] uppercase text-mist">Status</span>
+                <select
+                  className="hud-field py-1.5 px-2 text-xs font-mono"
+                  value={filter}
+                  onChange={(e) => setFilter(e.target.value)}
+                >
+                  <option value="all">All</option>
+                  {Object.entries(catalogueLabels).map(([key, label]) => (
+                    <option key={key} value={key}>
+                      {label}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            </div>
+
+            <p className="font-mono text-[11px] text-mist" role="status">
+              Showing {matching.length} of {catalogue.length} signals
+            </p>
+
+            <div className="space-y-2.5 max-h-[580px] overflow-y-auto cosmic-scroll pr-1">
+              {PLANETS.map((planet) => {
+                const quests = catalogue.filter((row) => row.islandId === planet.id);
+                const visible = matching.filter((row) => row.islandId === planet.id);
+                return (
+                  <details key={planet.id} open className="rounded-lg bg-void/65 border border-starlight/10 overflow-hidden group">
+                    <summary className="flex items-center gap-2.5 px-3 py-2.5 cursor-pointer bg-hull/60 hover:bg-hull-light/60 list-none">
+                      <PlanetOrb planetId={planet.id} size={26} />
+                      <div className="min-w-0 flex-1">
+                        <span className="block font-heading text-sm font-semibold text-starlight truncate">
+                          {planet.name}
+                        </span>
+                        <span className="block font-mono text-[10px] text-mist truncate">{planet.topic}</span>
+                      </div>
+                      <span className="font-mono text-[11px] text-mist">
+                        {visible.length}/{quests.length}
+                      </span>
+                      <ChevronDown size={14} className="text-mist group-open:rotate-180 transition-transform" />
+                    </summary>
+                    {visible.length ? (
+                      <ul className="divide-y divide-starlight/5 p-1">
+                        {visible.map((row) => (
+                          <li key={row.puzzleId}>
+                            <button
+                              type="button"
+                              aria-pressed={row.puzzleId === selected?.puzzleId}
+                              onClick={() => selectQuest(row.puzzleId)}
+                              className={`w-full flex items-center justify-between gap-2 px-2.5 py-2 rounded text-left transition-colors ${
+                                row.puzzleId === selected?.puzzleId
+                                  ? "bg-solar/15 border border-solar/40"
+                                  : "hover:bg-hull/50 border border-transparent"
+                              }`}
+                            >
+                              <span className="min-w-0">
+                                <strong className="block font-heading text-xs text-starlight truncate">
+                                  {row.title}
+                                </strong>
+                                <small className="font-mono text-[10px] text-mist capitalize">{row.difficulty}</small>
+                              </span>
+                              <QuestStatus status={row.status} />
+                            </button>
+                          </li>
+                        ))}
+                      </ul>
+                    ) : (
+                      <p className="p-3 font-mono text-[11px] text-mist">No signals match filters.</p>
+                    )}
+                  </details>
+                );
+              })}
+            </div>
+          </nav>
+
+          {/* Right: Selected Signal Preview + Completed Archive */}
+          <div className="space-y-6 min-w-0">
+            <section ref={preview} className="hud-panel hud-reticles p-6 space-y-5" aria-label="Selected signal">
+              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-starlight/10 pb-3">
+                <p className="telemetry-kicker text-solar-light">
+                  <Archive size={14} aria-hidden="true" />
+                  {selected?.id === data.current?.puzzleId ? "Current Transmission" : "Signal Dossier"}
+                </p>
+                {selected && <QuestStatus status={selected.status} />}
+              </div>
+
+              <div className="grid sm:grid-cols-[minmax(0,1fr)_auto] gap-6 items-center">
+                <div className="space-y-3">
+                  <p className="font-mono text-xs text-ion">
+                    {selected ? getPlanetDisplay(selected.islandId, selected.islandName).name : "Subspace Network"}
+                  </p>
+                  <h2 className="display-title text-3xl sm:text-4xl font-bold text-starlight">
+                    {selected?.title ?? "Select a Signal"}
+                  </h2>
+                  <p className="text-sm text-mist leading-relaxed">
+                    {selected?.synopsis ?? "Select a planetary signal from the catalogue to inspect its telemetry."}
+                  </p>
+                  {selected && (
+                    <div className="flex flex-wrap items-center gap-3 pt-1">
+                      <PuzzleInsignia mechanic={selected.mechanic} />
+                      <div>
+                        <p className="font-heading text-sm font-semibold text-starlight">
+                          {modes[selected.mechanic]?.[0]}
+                        </p>
+                        <p className="font-mono text-xs text-mist capitalize">
+                          {selected.difficulty}
+                          {session ? ` · Milestone #${session.milestone}` : ""}
+                        </p>
+                      </div>
+                    </div>
+                  )}
+                  {selected?.tags?.length > 0 && (
+                    <p className="font-mono text-[11px] text-mist">{selected.tags.join(" · ")}</p>
+                  )}
+                  {selected?.status === "upcoming" && (
+                    <p className="font-mono text-xs text-ion">
+                      One coding mission remaining before the next signal draw.
+                    </p>
+                  )}
+                  {selected?.status === "locked" && (
+                    <p className="font-mono text-xs text-mist">
+                      Locked until drawn by solving coding missions.
+                    </p>
+                  )}
+                </div>
+
+                {selected && (
+                  <div className="flex justify-center">
+                    <PlanetOrb planetId={selected.islandId} size={110} />
+                  </div>
+                )}
+              </div>
+
+              {selected?.sessionId && (
+                <div className="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-starlight/10">
+                  {session && (
+                    <div className="flex items-center gap-2 font-mono text-xs text-mist">
+                      <CoinDisplay
+                        coins={selected.status === "completed" ? session.coinsAwarded : session.coins}
+                        size={17}
+                      />
+                      <span>{selected.status === "completed" ? "credits earned" : "reward pool"}</span>
+                    </div>
+                  )}
+                  <Link className="btn-solar ml-auto" to={`/puzzles/${selected.sessionId}`}>
+                    <span>{action}</span>
+                    <ArrowRight size={15} aria-hidden="true" />
+                  </Link>
+                </div>
+              )}
+            </section>
+
+            <section className="hud-panel p-6 space-y-4" aria-labelledby="pz-archive-title">
+              <div className="flex items-center justify-between border-b border-starlight/10 pb-3">
+                <div>
+                  <p className="telemetry-kicker text-emerald">Closed Transmissions</p>
+                  <h2 id="pz-archive-title" className="display-title text-2xl font-bold text-starlight">
+                    Decoded Archive
+                  </h2>
+                </div>
+                <span className="font-mono text-xs px-2.5 py-1 rounded bg-emerald/15 border border-emerald/35 text-emerald">
+                  {completed.length} solved
+                </span>
+              </div>
+
+              {archived.length > 0 ? (
+                <ul className="grid sm:grid-cols-2 gap-3">
+                  {archived.map((row) => (
+                    <li key={row.puzzleId}>
+                      <button
+                        type="button"
+                        onClick={() => selectQuest(row.puzzleId)}
+                        className="w-full p-3 rounded-lg bg-void/65 border border-starlight/10 hover:border-emerald/45 flex items-center gap-3 text-left transition-colors"
+                      >
+                        <PlanetOrb planetId={row.islandId} size={34} />
+                        <span className="min-w-0 flex-1">
+                          <strong className="block font-heading text-sm text-starlight truncate">{row.title}</strong>
+                          <small className="font-mono text-[10px] text-mist capitalize">
+                            {row.difficulty} · {modes[row.mechanic]?.[0]}
+                          </small>
+                        </span>
+                        <Check size={15} className="text-emerald shrink-0" aria-hidden="true" />
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <p className="font-mono text-xs text-mist">
+                  {completed.length ? "No decoded records match the current filter." : "Solved artifact puzzles will be archived here."}
+                </p>
+              )}
+            </section>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
+const findings = {
+  detective: (data, draft) => (draft.evidence ?? []).map((id) => data.evidence.find((e) => e.id === id)?.title),
+  arrangement: (data, draft) => (draft.steps ?? []).map((step) => data.items.find((item) => item.id === step.id)?.name),
+  cipher: (_, draft) =>
+    Object.entries(draft.mapping ?? {})
+      .filter(([, letter]) => letter)
+      .map(([glyph, letter]) => `${glyph} ↔ ${letter}`),
+  maze: (_, draft) => (draft.moves?.length ? [`${draft.moves.length} ${draft.moves.length === 1 ? "step" : "steps"} charted`] : []),
+  workshop: (data, draft) => (draft.operations ?? []).map((id) => data.ops.find((op) => op.id === id)?.label),
+  code: (data, draft) => (draft.fragments ?? []).filter(Boolean).map((id) => data.choices.find((c) => c.id === id)?.label),
+};
+
+function PuzzleRoom({ id }) {
+  const { setUser, token } = useAuth();
+  const [profileError, setProfileError] = useState(false);
+  const [confirm, setConfirm] = useState(null);
+  const { row, draft, error, busy, saving, edit, act, reload } = usePuzzleSession(id, async () => {
+    try {
+      const player = await getMe();
+      if (localStorage.getItem("codeverse_token") === token) setUser(player);
+      setProfileError(false);
+    } catch {
+      setProfileError(true);
+    }
+  });
+
+  const puzzle = row?.puzzle;
+  const planet = getPlanetDisplay(puzzle?.island);
+  const [mode, chamber, Arena] = puzzle ? modes[puzzle.mechanic] : [];
+  const discoveries = puzzle ? findings[puzzle.mechanic](puzzle.data, draft).filter(Boolean) : [];
+  const solved = row?.status === "completed";
+
+  return (
+    <div className="space-y-5">
+      <header className="hud-panel hud-reticles p-5 sm:p-6 flex flex-wrap items-center justify-between gap-4">
+        <div className="flex items-center gap-4 min-w-0">
+          {puzzle && <PuzzleInsignia mechanic={puzzle.mechanic} />}
+          <div className="min-w-0">
+            <Link to="/puzzles" className="font-mono text-xs text-ion inline-flex items-center gap-1 no-underline hover:underline mb-1">
+              <ArrowLeft size={13} aria-hidden="true" /> Signal Lab
+            </Link>
+            <p className="telemetry-kicker text-mist">
+              {puzzle ? `${planet.name} · ${mode}` : "Subspace Transmission"}
+            </p>
+            <h1 className="display-title text-2xl sm:text-4xl font-bold text-starlight truncate">
+              {puzzle?.title ?? "Decrypting Signal..."}
+            </h1>
+          </div>
+        </div>
+
+        {row && (
+          <div className="font-mono text-xs text-right border-l border-starlight/15 pl-4">
+            <span className="block uppercase text-mist">{puzzle.difficulty}</span>
+            <strong className={solved ? "text-emerald" : "text-solar-light"}>{labels[row.status]}</strong>
+          </div>
+        )}
+      </header>
+
+      {error && (
+        <div className="hud-panel p-4 border-crimson/50 flex flex-wrap items-center justify-between gap-3" role="alert">
+          <span className="text-sm text-crimson">{error.message}</span>
+          <button type="button" className="btn-airlock text-xs" disabled={busy} onClick={reload}>
+            Reload Saved State
+          </button>
+        </div>
+      )}
+
+      {!row && !error && (
+        <p className="hud-panel p-6 font-mono text-xs text-mist" role="status">
+          Unsealing subspace transmission...
+        </p>
+      )}
+
+      {row && (
+        <div className="grid xl:grid-cols-[minmax(0,300px)_minmax(0,1fr)_minmax(0,280px)] gap-5 items-start">
+          {/* Left: Brief */}
+          <aside className="hud-panel p-5 space-y-4 text-sm">
+            <div className="flex items-center gap-2.5 border-b border-starlight/10 pb-3">
+              <BookOpen size={17} className="text-ion" aria-hidden="true" />
+              <h2 className="font-heading font-semibold text-base text-starlight">Transmission Brief</h2>
+            </div>
+            <p className="text-mist leading-relaxed">{puzzle.story}</p>
+            <div>
+              <h3 className="font-mono text-[10px] uppercase tracking-widest text-solar-light mb-1">Objective</h3>
+              <p className="text-starlight/90 text-xs leading-relaxed">{puzzle.objective}</p>
+            </div>
+            <div>
+              <h3 className="font-mono text-[10px] uppercase tracking-widest text-ion mb-1">Instructions</h3>
+              <p className="text-mist text-xs leading-relaxed">{puzzle.instructions}</p>
+            </div>
+            <div>
+              <h3 className="font-mono text-[10px] uppercase tracking-widest text-mist mb-1">Hints</h3>
+              {row.hints.length ? (
+                <ol className="list-decimal list-inside space-y-1.5 text-xs text-solar-light">
+                  {row.hints.map((hint) => (
+                    <li key={hint}>{hint}</li>
+                  ))}
+                </ol>
+              ) : (
+                <p className="font-mono text-xs text-mist/70">No hints unlocked.</p>
+              )}
+            </div>
+          </aside>
+
+          {/* Center: Interactive Instrument Arena */}
+          <section className="hud-panel p-5 sm:p-6 space-y-5 min-w-0" aria-label={mode}>
+            <div className="flex items-center gap-3 border-b border-starlight/10 pb-3">
+              <PuzzleInsignia mechanic={puzzle.mechanic} />
+              <div>
+                <p className="telemetry-kicker text-ion">{mode}</p>
+                <h2 className="display-title text-2xl font-bold text-starlight">{chamber}</h2>
+              </div>
+            </div>
+
+            {solved ? (
+              <div className="p-6 rounded-xl bg-emerald/10 border border-emerald/40 text-center space-y-4">
+                <div className="w-14 h-14 mx-auto rounded-full bg-emerald/20 border border-emerald text-emerald flex items-center justify-center">
+                  <Sparkles size={26} aria-hidden="true" />
+                </div>
+                <h3 className="display-title text-3xl font-bold text-starlight">Artifact Decoded</h3>
+                <p className="font-mono text-sm text-emerald" role="status">
+                  {row.awarded ? `+${row.awarded} Star Credits awarded` : `${row.coinsAwarded} Credits previously awarded`}
+                </p>
+                {row.achievements?.map((a) => (
+                  <p key={a.key} className="font-mono text-xs text-solar-light">
+                    Commendation unlocked: {a.name}
+                  </p>
+                ))}
+                <div className="text-left p-4 rounded-lg bg-void/70 border border-starlight/10 space-y-1">
+                  <h4 className="font-mono text-[10px] uppercase tracking-widest text-ion">Technical Explanation</h4>
+                  <p className="text-sm text-mist leading-relaxed">{row.explanation}</p>
+                </div>
+                {profileError && (
+                  <p className="font-mono text-xs text-mist">Reward recorded. Refresh to update credit balance.</p>
+                )}
+              </div>
+            ) : row.status === "active" ? (
+              <fieldset disabled={busy || Boolean(error)} className="min-w-0">
+                <legend className="sr-only">{mode} controls</legend>
+                <Arena data={puzzle.data} draft={draft} edit={edit} />
+              </fieldset>
+            ) : (
+              <div className="p-8 rounded-xl bg-void/65 border border-starlight/10 text-center space-y-4">
+                <p className="text-sm text-mist max-w-md mx-auto">
+                  {row.status === "skipped"
+                    ? "Your saved instrument state is ready to resume."
+                    : "The artifact interface is sealed. Activate the chamber to begin decoding."}
+                </p>
+                <button
+                  type="button"
+                  className="btn-solar"
+                  disabled={busy || Boolean(error)}
+                  onClick={() => act("start")}
+                >
+                  {row.status === "skipped" ? "Resume Signal" : "Activate Instrument"}
+                </button>
+              </div>
+            )}
+
+            {!solved && row.verdict && !saving && (
+              <p
+                className="p-3.5 rounded-md bg-crimson/15 border border-crimson/40 font-mono text-xs text-starlight"
+                role="status"
+              >
+                {feedback[row.verdict]}
+              </p>
+            )}
+          </section>
+
+          {/* Right: Telemetry & Field Notes */}
+          <aside className="hud-panel p-5 space-y-4 text-xs">
+            <h2 className="font-heading font-semibold text-base text-starlight border-b border-starlight/10 pb-2.5 flex items-center gap-2">
+              <Orbit size={16} className="text-solar-light" aria-hidden="true" /> Signal Telemetry
+            </h2>
+            <dl className="space-y-2 font-mono">
+              <div className="flex justify-between">
+                <dt className="text-mist">Difficulty</dt>
+                <dd className="text-starlight capitalize">{puzzle.difficulty}</dd>
+              </div>
+              <div className="flex justify-between">
+                <dt className="text-mist">Attempts</dt>
+                <dd className="text-starlight">{row.attempts}</dd>
+              </div>
+              <div className="flex justify-between">
+                <dt className="text-mist">Hints</dt>
+                <dd className="text-starlight">
+                  {row.hints.length}/{row.hintTotal}
+                </dd>
+              </div>
+              <div className="flex justify-between">
+                <dt className="text-mist">Est. Time</dt>
+                <dd className="text-starlight">{puzzle.minutes} min</dd>
+              </div>
+              <div className="flex justify-between">
+                <dt className="text-mist">Milestone</dt>
+                <dd className="text-ion">#{row.milestone}</dd>
+              </div>
+            </dl>
+
+            <div className="p-3 rounded-md bg-void/70 border border-starlight/10 flex items-center justify-between">
+              <span className="font-mono text-mist">{solved ? "Earned" : "Reward"}</span>
+              <CoinDisplay coins={solved ? row.coinsAwarded : puzzle.coins} size={16} />
+            </div>
+
+            <div className="space-y-1.5">
+              <h3 className="font-mono text-[10px] uppercase tracking-widest text-ion">Active Findings</h3>
+              {discoveries.length ? (
+                <ul className="space-y-1 font-mono text-starlight/90">
+                  {discoveries.map((entry, idx) => (
+                    <li key={idx} className="border-b border-starlight/5 pb-1">
+                      ◇ {entry}
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <p className="font-mono text-mist/70">Interacting with the instrument updates notes here.</p>
+              )}
+            </div>
+
+            <p className="font-mono text-[11px] text-emerald" role="status">
+              {saving ? "Syncing draft..." : row.status === "active" && !error ? "Draft saved" : ""}
+            </p>
+          </aside>
+        </div>
+      )}
+
+      <footer className="hud-panel p-4 flex flex-wrap items-center gap-3">
+        {row && !solved && (
+          <>
+            {row.status === "active" && (
+              <>
+                <button
+                  type="button"
+                  className="btn-solar text-xs"
+                  disabled={busy || Boolean(error)}
+                  onClick={() => act("submit")}
+                >
+                  Transmit Solution
+                </button>
+                <button
+                  type="button"
+                  className="btn-airlock text-xs"
+                  disabled={busy || Boolean(error) || row.hints.length >= row.hintTotal}
+                  onClick={() => act("hint")}
+                >
+                  Decrypt Hint
+                </button>
+                <button
+                  type="button"
+                  className="btn-airlock text-xs"
+                  disabled={busy || Boolean(error)}
+                  onClick={() => setConfirm("reset")}
+                >
+                  Reset
+                </button>
+              </>
+            )}
+            {row.status !== "skipped" && (
+              <button
+                type="button"
+                className="btn-airlock text-xs"
+                disabled={busy || Boolean(error)}
+                onClick={() => setConfirm("skip")}
+              >
+                Skip for Now
+              </button>
+            )}
+          </>
+        )}
+
+        <Link className="btn-airlock text-xs ml-auto" to="/puzzles">
+          Exit to Signal Lab
+        </Link>
+
+        {confirm && (
+          <div className="w-full p-3 rounded-md bg-void/85 border border-solar/40 flex flex-wrap items-center gap-3 text-xs font-mono" role="group">
+            <span className="text-starlight">
+              {confirm === "reset"
+                ? "Clear your current instrument configuration? Unlocked hints stay saved."
+                : "Set this signal aside? You can resume it anytime from the Signal Lab."}
+            </span>
+            <button
+              type="button"
+              className="btn-solar py-1 px-3 text-xs"
+              disabled={busy}
+              onClick={() => {
+                void act(confirm);
+                setConfirm(null);
+              }}
+            >
+              Confirm {confirm}
+            </button>
+            <button type="button" className="btn-airlock py-1 px-3 text-xs" onClick={() => setConfirm(null)}>
+              Cancel
+            </button>
+          </div>
+        )}
+      </footer>
+    </div>
+  );
+}
+
+export default function Puzzles() {
+  const { id } = useParams();
+  useLayoutEffect(() => {
+    window.scrollTo(0, 0);
+  }, [id]);
+  return id ? <PuzzleRoom key={id} id={id} /> : <PuzzleLobby />;
+}

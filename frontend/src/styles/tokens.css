@@ -1,0 +1,45 @@
+/* COSMIC HORIZON & 3D PLANETARY ODYSSEY — design tokens.
+   Space-separated RGB triplets allow Tailwind alpha modifiers. */
+:root {
+  /* Core Surfaces & Typography */
+  --c-void: 5 7 13;            /* #05070d deep space canvas */
+  --c-cosmos: 10 15 26;        /* #0a0f1a secondary void */
+  --c-hull: 16 23 38;          /* #101726 console glass */
+  --c-hull-light: 24 34 56;    /* #182238 interactive panel */
+  --c-starlight: 241 245 249;  /* #f1f5f9 primary text */
+  --c-mist: 148 163 184;       /* #94a3b8 muted telemetry */
+
+  /* Accents */
+  --c-solar: 245 158 11;       /* #f59e0b primary action / amber */
+  --c-amber: 251 191 36;       /* #fbbf24 highlight gold */
+  --c-ion: 56 189 248;         /* #38bdf8 orbital cyan */
+  --c-emerald: 16 185 129;     /* #10b981 verified / cleared */
+  --c-crimson: 239 68 68;      /* #ef4444 alert / failure */
+
+  /* Typography */
+  --font-display: "Barlow Condensed", "Space Grotesk", sans-serif;
+  --font-heading: "Space Grotesk", "Inter", sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Spacing & Radii */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 14px;
+
+  /* Shadows & Glows */
+  --shadow-hud: 0 1px 0 rgb(255 255 255 / 0.06) inset, 0 12px 32px -10px rgb(0 0 0 / 0.75);
+  --shadow-lift: 0 20px 44px -12px rgb(0 0 0 / 0.85);
+  --shadow-solar: 0 0 24px -4px rgb(245 158 11 / 0.42);
+  --shadow-ion: 0 0 24px -4px rgb(56 189 248 / 0.35);
+
+  /* Motion */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur: 200ms;
+}

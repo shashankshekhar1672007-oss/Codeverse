@@ -1,0 +1,65 @@
+{
+  "island": "stringwood-forest",
+  "missions": [
+    {
+      "level": 1,
+      "id": "6b24d5c2367e4271f9f63100",
+      "title": "The Ledger of Fallen Glyphs",
+      "status": "passed",
+      "languages": [
+        "cpp",
+        "java",
+        "python"
+      ],
+      "testsPerLanguage": 5
+    },
+    {
+      "level": 2,
+      "id": "6b24d5c2367e4271f9f63101",
+      "title": "The Mirrorbark Signature",
+      "status": "passed",
+      "languages": [
+        "cpp",
+        "java",
+        "python"
+      ],
+      "testsPerLanguage": 6
+    },
+    {
+      "level": 3,
+      "id": "6b24d5c2367e4271f9f63102",
+      "title": "The Rearranged Dispatch",
+      "status": "passed",
+      "languages": [
+        "cpp",
+        "java",
+        "python"
+      ],
+      "testsPerLanguage": 6
+    },
+    {
+      "level": 4,
+      "id": "6b24d5c2367e4271f9f63103",
+      "title": "The Unrepeated Trail",
+      "status": "passed",
+      "languages": [
+        "cpp",
+        "java",
+        "python"
+      ],
+      "testsPerLanguage": 6
+    },
+    {
+      "level": 5,
+      "id": "6b24d5c2367e4271f9f63104",
+      "title": "The Third Echo",
+      "status": "passed",
+      "languages": [
+        "cpp",
+        "java",
+        "python"
+      ],
+      "testsPerLanguage": 6
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+import CoinDisplay from "./CoinDisplay.jsx";
+import { ShopArtwork } from "./ShopArtwork.jsx";
+import { presentCosmetic } from "../data/equipmentArtwork.js";
+
+export function ShopItem({ item: rawItem, category, owned, selected, onSelect }) {
+  const item = presentCosmetic(rawItem);
+
+  return (
+    <button
+      type="button"
+      onClick={onSelect}
+      aria-pressed={selected}
+      aria-label={`Preview ${item.name}`}
+      className={`hud-panel h-full min-w-0 space-y-2.5 p-3.5 text-left transition-all ${
+        selected ? "border-solar shadow-solar" : "hover:border-starlight/30"
+      }`}
+    >
+      <ShopArtwork item={item} />
+      <span className="font-mono text-[10px] uppercase tracking-widest text-ion block">{category}</span>
+      <span className="block font-heading font-semibold text-base text-starlight leading-tight">
+        {item.name}
+      </span>
+      <span className="block text-xs text-mist leading-snug line-clamp-2">{item.description}</span>
+      <span className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-starlight/10">
+        <CoinDisplay coins={item.price} size={15} />
+        <span
+          className={`font-mono text-[11px] ${
+            owned ? "text-emerald" : selected ? "text-solar-light" : "text-mist"
+          }`}
+        >
+          {owned ? "In Hangar" : selected ? "Selected" : "Available"}
+        </span>
+      </span>
+    </button>
+  );
+}

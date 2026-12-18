@@ -1,0 +1,185 @@
+{
+  "at": "2026-12-18T06:39:44.186Z",
+  "missions": [
+    {
+      "level": 1,
+      "id": "6b24d282367e4271f9f630f0",
+      "title": "The Harbour Ledger",
+      "status": "passed",
+      "languages": [
+        "cpp",
+        "java",
+        "python"
+      ],
+      "testsPerLanguage": 7
+    },
+    {
+      "level": 2,
+      "id": "6b24d2a0367e4271f9f630f1",
+      "title": "The Forged Cargo Marks",
+      "status": "passed",
+      "languages": [
+        "cpp",
+        "java",
+        "python"
+      ],
+      "testsPerLanguage": 7
+    },
+    {
+      "level": 3,
+      "id": "6b24d2cf367e4271f9f630f2",
+      "title": "The Shifted Beacon Ring",
+      "status": "passed",
+      "languages": [
+        "cpp",
+        "java",
+        "python"
+      ],
+      "testsPerLanguage": 7
+    },
+    {
+      "level": 4,
+      "id": "6b24d2f6367e4271f9f630f3",
+      "title": "The Most Repeated Seal",
+      "status": "passed",
+      "languages": [
+        "cpp",
+        "java",
+        "python"
+      ],
+      "testsPerLanguage": 7
+    },
+    {
+      "level": 5,
+      "id": "6b24d324367e4271f9f630f4",
+      "title": "The Surveyor's Missing Totals",
+      "status": "passed",
+      "languages": [
+        "cpp",
+        "java",
+        "python"
+      ],
+      "testsPerLanguage": 7
+    },
+    {
+      "level": 6,
+      "id": "6b24d353367e4271f9f630f5",
+      "title": "The Quiet Patrol Stretch",
+      "status": "passed",
+      "languages": [
+        "cpp",
+        "java",
+        "python"
+      ],
+      "testsPerLanguage": 7
+    },
+    {
+      "level": 7,
+      "id": "6b24d37f367e4271f9f630f6",
+      "title": "The Profitable Smuggler Trail",
+      "status": "passed",
+      "languages": [
+        "cpp",
+        "java",
+        "python"
+      ],
+      "testsPerLanguage": 7
+    },
+    {
+      "level": 8,
+      "id": "6b24d3a9367e4271f9f630f7",
+      "title": "The Exact Tribute",
+      "status": "passed",
+      "languages": [
+        "cpp",
+        "java",
+        "python"
+      ],
+      "testsPerLanguage": 7
+    },
+    {
+      "level": 9,
+      "id": "6b24d3dd367e4271f9f630f8",
+      "title": "The Paired Crate Cipher",
+      "status": "passed",
+      "languages": [
+        "cpp",
+        "java",
+        "python"
+      ],
+      "testsPerLanguage": 7
+    },
+    {
+      "level": 10,
+      "id": "6b24d40f367e4271f9f630f9",
+      "title": "The Contiguous Safe Cargo",
+      "status": "passed",
+      "languages": [
+        "cpp",
+        "java",
+        "python"
+      ],
+      "testsPerLanguage": 7
+    },
+    {
+      "level": 11,
+      "id": "6b24d435367e4271f9f630fa",
+      "title": "The Shortest Storm Crossing",
+      "status": "passed",
+      "languages": [
+        "cpp",
+        "java",
+        "python"
+      ],
+      "testsPerLanguage": 7
+    },
+    {
+      "level": 12,
+      "id": "6b24d459367e4271f9f630fb",
+      "title": "The K-Sigil Evidence Chain",
+      "status": "passed",
+      "languages": [
+        "cpp",
+        "java",
+        "python"
+      ],
+      "testsPerLanguage": 7
+    },
+    {
+      "level": 13,
+      "id": "6b24d47e367e4271f9f630fc",
+      "title": "The Reversed Convoy Orders",
+      "status": "passed",
+      "languages": [
+        "cpp",
+        "java",
+        "python"
+      ],
+      "testsPerLanguage": 7
+    },
+    {
+      "level": 14,
+      "id": "6b24d4a9367e4271f9f630fd",
+      "title": "The Weakest Link Tribute",
+      "status": "passed",
+      "languages": [
+        "cpp",
+        "java",
+        "python"
+      ],
+      "testsPerLanguage": 7
+    },
+    {
+      "level": 15,
+      "id": "6b24d4ce367e4271f9f630fe",
+      "title": "The Final Expedition Windows",
+      "status": "passed",
+      "languages": [
+        "cpp",
+        "java",
+        "python"
+      ],
+      "testsPerLanguage": 7
+    }
+  ]
+}

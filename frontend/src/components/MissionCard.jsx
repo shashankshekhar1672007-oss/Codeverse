@@ -1,0 +1,77 @@
+import { Link } from "react-router-dom";
+import { ArrowRight, CheckCircle2, Lock, Rocket } from "lucide-react";
+import DifficultyIndicator from "./DifficultyIndicator.jsx";
+import CoinDisplay from "./CoinDisplay.jsx";
+
+export default function MissionCard({ mission, status = "locked" }) {
+  const isCompleted = status === "completed";
+  const isUnlocked = status === "unlocked";
+
+  return (
+    <div
+      className={`hud-panel p-4 sm:p-5 transition-all ${
+        isCompleted
+          ? "border-emerald/40 bg-emerald/[0.04]"
+          : isUnlocked
+          ? "border-solar/45 hover:border-solar shadow-hud"
+          : "opacity-55 border-starlight/10"
+      }`}
+    >
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div className="flex items-start sm:items-center gap-3.5 min-w-0">
+          {isCompleted ? (
+            <span className="w-9 h-9 rounded-full bg-emerald/15 border border-emerald/50 text-emerald flex items-center justify-center shrink-0">
+              <CheckCircle2 size={18} aria-hidden="true" />
+            </span>
+          ) : isUnlocked ? (
+            <span className="w-9 h-9 rounded-full bg-solar/15 border border-solar/60 text-solar-light flex items-center justify-center shrink-0 shadow-[0_0_12px_rgba(245,158,11,0.25)]">
+              <Rocket size={17} aria-hidden="true" />
+            </span>
+          ) : (
+            <span className="w-9 h-9 rounded-full bg-void/80 border border-starlight/15 text-mist flex items-center justify-center shrink-0">
+              <Lock size={15} aria-hidden="true" />
+            </span>
+          )}
+
+          <div className="min-w-0">
+            <h3 className="font-heading font-semibold text-base sm:text-lg text-starlight leading-snug">
+              Orbit {String(mission.level).padStart(2, "0")}: {mission.title}
+            </h3>
+            <div className="flex flex-wrap items-center gap-3 mt-1">
+              <DifficultyIndicator difficulty={mission.difficulty} />
+              <span className="font-mono text-[11px] text-mist">
+                {isCompleted
+                  ? "Verified & Archived"
+                  : isUnlocked
+                  ? "Ready for Launch"
+                  : `Requires Orbit ${mission.level - 1}`}
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <div className="flex items-center justify-between sm:justify-end gap-4 shrink-0 pt-2 sm:pt-0 border-t sm:border-t-0 border-starlight/10">
+          <div className="flex items-center gap-3 font-mono text-xs">
+            <span className="text-ion">+{mission.xp || 50} XP</span>
+            <CoinDisplay coins={mission.coins || 25} size={14} />
+          </div>
+
+          {isCompleted ? (
+            <Link to={`/missions/${mission.id}`} className="btn-airlock py-1.5 px-3 text-xs">
+              Review Log
+            </Link>
+          ) : isUnlocked ? (
+            <Link to={`/missions/${mission.id}`} className="btn-solar py-1.5 px-4 text-xs">
+              <span>Launch</span>
+              <ArrowRight size={13} aria-hidden="true" />
+            </Link>
+          ) : (
+            <span className="font-mono text-[11px] text-mist inline-flex items-center gap-1 px-2">
+              <Lock size={12} aria-hidden="true" /> Locked
+            </span>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}

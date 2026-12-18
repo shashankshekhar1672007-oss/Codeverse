@@ -1,0 +1,11 @@
+{
+  "name": "codeverse",
+  "private": true,
+  "description": "Codeverse – Universe of Coding. Root helper scripts for the frontend and backend packages.",
+  "scripts": {
+    "install:all": "npm --prefix frontend install && npm --prefix backend install",
+    "dev:frontend": "npm --prefix frontend run dev",
+    "dev:backend": "npm --prefix backend run dev",
+    "build:frontend": "npm --prefix frontend run build"
+  }
+}

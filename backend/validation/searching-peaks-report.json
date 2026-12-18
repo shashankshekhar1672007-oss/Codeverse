@@ -1,0 +1,65 @@
+{
+  "island": "searching-peaks",
+  "missions": [
+    {
+      "level": 1,
+      "id": "6b24d86d367e4271f9f63118",
+      "title": "The First Distress Flare",
+      "status": "passed",
+      "languages": [
+        "cpp",
+        "java",
+        "python"
+      ],
+      "testsPerLanguage": 5
+    },
+    {
+      "level": 2,
+      "id": "6b24d86d367e4271f9f63119",
+      "title": "The Minimum Safe Altitude",
+      "status": "passed",
+      "languages": [
+        "cpp",
+        "java",
+        "python"
+      ],
+      "testsPerLanguage": 5
+    },
+    {
+      "level": 3,
+      "id": "6b24d86d367e4271f9f6311a",
+      "title": "The Span of Buried Markers",
+      "status": "passed",
+      "languages": [
+        "cpp",
+        "java",
+        "python"
+      ],
+      "testsPerLanguage": 5
+    },
+    {
+      "level": 4,
+      "id": "6b24d86d367e4271f9f6311b",
+      "title": "The Rotated Ridge Chart",
+      "status": "passed",
+      "languages": [
+        "cpp",
+        "java",
+        "python"
+      ],
+      "testsPerLanguage": 5
+    },
+    {
+      "level": 5,
+      "id": "6b24d86d367e4271f9f6311c",
+      "title": "The Pass Before the Avalanche",
+      "status": "passed",
+      "languages": [
+        "cpp",
+        "java",
+        "python"
+      ],
+      "testsPerLanguage": 6
+    }
+  ]
+}
