@@ -33,8 +33,8 @@ export function useAvatarItems() {
     };
   }, [token, reload]);
 
-  const ids = new Set(user?.inventory ?? []);
-  const owned = (catalogue ?? []).filter((item) => ids.has(item.id));
+  const ids = new Set((user?.inventory ?? []).map((entry) => String(entry?._id ?? entry?.id ?? entry)));
+  const owned = (catalogue ?? []).filter((item) => ids.has(item.id) || item.owned);
   const equipped = Object.fromEntries(
     EQUIPMENT_SLOTS.flatMap(({ id }) => {
       const item = owned.find((entry) => entry.slot === id && entry.id === user?.avatar?.equipped?.[id]);

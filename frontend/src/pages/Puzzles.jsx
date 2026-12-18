@@ -127,7 +127,7 @@ function PuzzleLobby() {
 
   return (
     <div className="space-y-6">
-      <header className="hud-panel hud-reticles overflow-hidden">
+      <header className="hud-panel overflow-hidden">
         <div className="relative p-6 sm:p-8 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
           <EquippedBackdropLayer
             fallbackSrc="/assets/scenes/observatory-hero.jpg"
@@ -142,7 +142,7 @@ function PuzzleLobby() {
               Logic Puzzles
             </h1>
             <p className="text-sm sm:text-base text-mist">
-              Every 2 coding missions you solve unlock a bonus interactive logic puzzle across 6 challenge types.
+              Unlock a new logic puzzle every 2 coding missions solved.
             </p>
           </div>
 
@@ -180,7 +180,7 @@ function PuzzleLobby() {
               </span>
             </div>
             <Link to="/map" className="btn-airlock py-1.5 px-3 text-xs">
-              <Orbit size={14} aria-hidden="true" /> Open 3D Star Map
+              <Orbit size={14} aria-hidden="true" /> Open Star Map
             </Link>
           </div>
         )}
@@ -312,7 +312,9 @@ function PuzzleLobby() {
               <div className="flex flex-wrap items-center justify-between gap-3 border-b border-starlight/10 pb-3">
                 <p className="telemetry-kicker text-solar-light">
                   <Archive size={14} aria-hidden="true" />
-                  {selected?.id === data.current?.puzzleId ? "Current Puzzle" : "Puzzle Details"}
+                  {selected && data.current && selected.puzzleId === data.current.puzzleId
+                    ? "Current Puzzle"
+                    : "Puzzle Details"}
                 </p>
                 {selected && <QuestStatus status={selected.status} />}
               </div>

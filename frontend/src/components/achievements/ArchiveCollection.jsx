@@ -18,14 +18,14 @@ export function ArchiveCollection({
       <div className="flex flex-wrap items-end justify-between gap-3 border-b border-starlight/10 pb-3">
         <div>
           <p className="telemetry-kicker text-ion">
-            <BookOpen size={14} aria-hidden="true" /> Honour Registry
+            <BookOpen size={14} aria-hidden="true" /> Collection
           </p>
           <h2 id="aa-collection-title" className="display-title text-2xl sm:text-3xl font-bold text-starlight mt-0.5">
-            All Commendations
+            All Badges
           </h2>
         </div>
         <p className="font-mono text-xs text-mist" role="status">
-          {items.length} of {total} records
+          {items.length} / {total}
         </p>
       </div>
 

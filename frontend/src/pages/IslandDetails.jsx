@@ -46,7 +46,7 @@ export default function IslandDetails() {
           No planetary sector matching "{islandId}" appears on the Star Atlas.
         </p>
         <Link to="/map" className="btn-solar">
-          <Orbit size={16} /> Return to 3D Star Atlas
+          <Orbit size={16} /> Return to Star Map
         </Link>
       </div>
     );
@@ -76,7 +76,7 @@ export default function IslandDetails() {
               Coding Missions
             </h2>
             <p className="text-sm text-mist mt-1">
-              Solve each level in order to unlock story clues, earn XP and coins, and advance to the next challenge.
+              Clear levels in order to earn XP, coins, and sector bonuses.
             </p>
           </header>
 

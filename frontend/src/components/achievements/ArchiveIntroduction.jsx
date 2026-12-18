@@ -19,13 +19,13 @@ export function ArchiveIntroduction({ summary, latest, onOpen }) {
         />
         <div className="max-w-2xl space-y-2">
           <p className="telemetry-kicker text-solar-light">
-            <Rocket size={14} aria-hidden="true" /> Codeverse Command Archive
+            <Rocket size={14} aria-hidden="true" /> Milestones
           </p>
           <h1 className="display-title text-4xl sm:text-6xl font-bold text-starlight">
-            Hall of Commendations
+            Badges
           </h1>
           <p className="text-sm sm:text-base text-mist">
-            From your first orbital launch to charting all ten planetary systems, every honour is recorded in your Star Log.
+            Earned automatically by solving coding missions and puzzles.
           </p>
         </div>
       </div>

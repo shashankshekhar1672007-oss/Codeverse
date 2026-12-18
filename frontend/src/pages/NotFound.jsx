@@ -11,7 +11,7 @@ export default function NotFound() {
       <h1 className="display-title text-4xl font-bold text-starlight">Uncharted Void</h1>
       <p className="text-sm text-mist">These sector coordinates do not exist in the Codeverse Star Chart.</p>
       <Link to="/map" className="btn-solar text-xs">
-        <Orbit size={15} aria-hidden="true" /> Return to 3D Star Atlas
+        <Orbit size={15} aria-hidden="true" /> Return to Star Map
       </Link>
     </section>
   );

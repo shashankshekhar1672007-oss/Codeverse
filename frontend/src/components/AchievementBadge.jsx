@@ -34,7 +34,7 @@ export default function AchievementBadge({ achievement: raw, compact = false }) 
           <p className="font-mono text-[11px] uppercase tracking-wider text-ion">
             {unlocked ? "Unlocked" : !available ? "Offline" : status === "in-progress" ? "In Progress" : "Locked"}
           </p>
-          <p className="text-xs text-mist">{description || "Encrypted fleet record."}</p>
+          <p className="text-xs text-mist">{description || "Hidden milestone. Keep solving missions to reveal."}</p>
           {condition && <p className="font-mono text-[11px] text-starlight/80">{condition}</p>}
           {progress && (
             <div className="space-y-1">
@@ -51,7 +51,7 @@ export default function AchievementBadge({ achievement: raw, compact = false }) 
           )}
           {reward && (
             <div className="mt-auto border-t border-starlight/10 pt-2 text-xs font-mono text-solar-light flex justify-center">
-              {reward.coins ? <CoinDisplay coins={reward.coins} size={15} /> : reward.title ? `Title · ${reward.title}` : "Fleet Crest"}
+              {reward.coins ? <CoinDisplay coins={reward.coins} size={15} /> : reward.title ? `Title · ${reward.title}` : "Bonus Badge"}
             </div>
           )}
         </>

@@ -78,31 +78,6 @@
     box-shadow: var(--shadow-hud), var(--shadow-ion);
   }
 
-  /* Corner telemetry reticles */
-  .hud-reticles::before,
-  .hud-reticles::after {
-    content: "";
-    position: absolute;
-    width: 10px;
-    height: 10px;
-    pointer-events: none;
-    border-color: rgb(var(--c-solar) / 0.65);
-  }
-  .hud-reticles::before {
-    top: -1px;
-    left: -1px;
-    border-top: 2px solid;
-    border-left: 2px solid;
-    border-top-left-radius: 6px;
-  }
-  .hud-reticles::after {
-    bottom: -1px;
-    right: -1px;
-    border-bottom: 2px solid;
-    border-right: 2px solid;
-    border-bottom-right-radius: 6px;
-  }
-
   /* Typography helpers */
   .telemetry-kicker {
     @apply inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.2em] text-mist;

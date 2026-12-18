@@ -1,16 +1,16 @@
 # Codeverse — Universe of Coding
 
-An interactive 3D space-exploration game for mastering **Data Structures & Algorithms**. Pilot a deep-space explorer across **10 uncharted 3D planetary sectors**, solve algorithmic missions in **C, C++17, Python 3, or Java** evaluated server-side through **Judge0 CE**, decode logic puzzles, earn **XP and Star Credits**, unlock **Sector Bonuses**, and upgrade **10 tiers of Space Explorers** with custom suit gear.
+An interactive space-exploration game for mastering **Data Structures & Algorithms**. Pilot a deep-space explorer across **10 uncharted planetary sectors**, solve algorithmic missions in **C, C++17, Python 3, or Java** evaluated server-side through **Judge0 CE**, decode logic puzzles, earn **XP and Star Credits**, unlock **Sector Bonuses**, and upgrade **10 tiers of Space Explorers** with custom suit gear.
 
 ---
 
 ## Features
 
-- **3D Star Atlas (`Three.js`)**: Interactive rotating starfield and 10 procedural 3D planets with orbital rings, atmospheric rims, smooth camera focus, and sector progression.
+- **Star Map (`Three.js`)**: Interactive rotating starfield and 10 procedural planets with orbital rings, atmospheric rims, smooth camera focus, and sector progression.
 - **87 Algorithmic Missions across 10 DSA Topics**: Live **Monaco Editor** code lab with sample runs, custom stdin testing, hidden server-side evaluation, hints/editorials, and story clues.
 - **Server-Authoritative Judge0 Evaluation**: User code never runs on the Node.js host—all code runs inside isolated **Judge0 CE** containers (`C`, `C++17`, `Python 3`, `Java`), with hidden test suites excluded from API responses and atomic MongoDB reward transactions (`XP`, `Coins`, achievements, and `Sector Bonus` on clearing all missions of a planet).
 - **60 Subspace Logic Puzzles**: Unlocks one interactive puzzle every 2 completed coding missions across 6 mechanics (*Detective Board*, *Artifact Arrangement*, *Cipher Decoder*, *Expedition Maze*, *Data Structure Workshop*, and *Code Restoration*) with persistent drafts and progressive hints.
-- **10 Hierarchical Space Explorers & Gear Shop**: Unlock and customize portraits (`EXP-01` through `EXP-10`), purchase 12 cosmetic items across `frame`, `background`, `pin`, and `companion` slots, and earn 13 mission/puzzle commendations.
+- **10 Hierarchical Space Explorers & Gear Shop**: Unlock and customize portraits (`EXP-01` through `EXP-10`), purchase 22 cosmetic items across `frame` (visor frames), `background` (orbital backdrops), and `companion` (8 space drones), and earn 13 mission/puzzle badges and commendations.
 - **Explorer Demo Mode**: Offline sandbox mode available right from the login screen to explore the UI without external credentials.
 
 ---

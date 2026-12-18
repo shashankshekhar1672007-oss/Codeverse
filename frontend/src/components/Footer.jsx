@@ -55,7 +55,7 @@ export function Footer({ compact = false }) {
               <CodeverseBrand subtitle />
             </Link>
             <p className="text-sm text-mist leading-relaxed max-w-md">
-              An interactive 3D space-exploration game for mastering data structures and algorithms
+              An interactive space-exploration game for mastering data structures and algorithms
               across ten planetary worlds.
             </p>
             <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-hull/60 border border-starlight/10 font-mono text-[11px] text-mist">

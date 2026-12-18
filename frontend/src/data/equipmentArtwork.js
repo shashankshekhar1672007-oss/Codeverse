@@ -116,6 +116,36 @@ const COSMETIC_OVERRIDES = {
     asset: "/assets/accessories/space/tiny-raven.jpg",
     slotLabel: "Space Drone",
   },
+  falcon: {
+    name: "Aether Falcon Interceptor",
+    description: "Supersonic cyan-and-titanium orbital falcon drone with vector wings and targeting optics.",
+    asset: "/assets/accessories/space/aether-falcon.svg",
+    slotLabel: "Space Drone",
+  },
+  lynx: {
+    name: "Quantum Lynx Sentinel",
+    description: "Stealth obsidian-and-emerald reconnaissance cat drone with neon optical sensors.",
+    asset: "/assets/accessories/space/quantum-lynx.svg",
+    slotLabel: "Space Drone",
+  },
+  mantis: {
+    name: "Helios Mantis Automaton",
+    description: "Gilded gold-and-amber orbital repair drone powered by a glowing solar reactor core.",
+    asset: "/assets/accessories/space/helios-mantis.svg",
+    slotLabel: "Space Drone",
+  },
+  phoenix: {
+    name: "Nebula Phoenix Courier",
+    description: "Radiant crimson-and-gold plasma-winged flagship messenger drone.",
+    asset: "/assets/accessories/space/nebula-phoenix.svg",
+    slotLabel: "Space Drone",
+  },
+  manta: {
+    name: "Singularity Manta Core",
+    description: "Mythic obsidian-and-prismatic AI manta companion ringed by holographic gyroscopes.",
+    asset: "/assets/accessories/space/singularity-manta.svg",
+    slotLabel: "Space Drone",
+  },
 };
 
 export const COSMETIC_SLOT_LABELS = {

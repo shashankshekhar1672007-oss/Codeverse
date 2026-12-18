@@ -12,16 +12,13 @@ const actions = {
 export function ProfileActivity({ activity }) {
   return (
     <section className="hud-panel p-5 sm:p-6 space-y-4" aria-labelledby="ec-activity-title">
-      <div className="flex flex-wrap items-end justify-between gap-3 border-b border-starlight/10 pb-3">
-        <div>
-          <p className="telemetry-kicker text-solar-light">
-            <Feather size={14} aria-hidden="true" /> Activity Feed
-          </p>
-          <h2 id="ec-activity-title" className="display-title text-2xl sm:text-3xl font-bold text-starlight mt-0.5">
-            Recent Activity
-          </h2>
-        </div>
-        <p className="font-mono text-[11px] text-mist">Newest updates first</p>
+      <div className="border-b border-starlight/10 pb-3">
+        <p className="telemetry-kicker text-solar-light">
+          <Feather size={14} aria-hidden="true" /> Timeline
+        </p>
+        <h2 id="ec-activity-title" className="display-title text-2xl sm:text-3xl font-bold text-starlight mt-0.5">
+          Recent Activity
+        </h2>
       </div>
 
       {activity.length ? (
@@ -57,7 +54,7 @@ export function ProfileActivity({ activity }) {
         </ol>
       ) : (
         <p className="text-sm text-mist">
-          Your activity feed will update automatically as you solve missions, complete puzzles, and unlock gear.
+          No activity yet. Solve a mission or puzzle to get started.
         </p>
       )}
     </section>

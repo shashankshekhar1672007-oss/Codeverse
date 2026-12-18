@@ -9,13 +9,13 @@ const entries = [
   ["background", "Twin-Sun Dunes", "Amber desert horizon illuminated by binary suns and rising moons.", 45, "dunes", "/assets/accessories/space/golden-expedition.jpg"],
   ["background", "Deep Space Nebula", "Luminous cyan-and-gold starlight clouds drifting across an asteroid belt.", 55, "ocean", "/assets/accessories/space/ocean-mystery.jpg"],
   // Mission Badges (07-09)
-  ["pin", "Compass Pin", "A small brass compass badge for mission navigation.", 20, "compass"],
-  ["pin", "Treasure Pin", "A star-core emblem marking major planetary milestones.", 30, "treasure"],
-  ["pin", "Ancient Map Pin", "An orbital chart badge stamped with fleet telemetry.", 40, "map"],
+  ["pin", "Pulsar Orbit Badge", "An engraved astrogation vector insignia worn on EVA chest plates.", 20, "compass"],
+  ["pin", "Starlight Core Badge", "A gilded cargo-lock emblem marking recovered planetary artifacts.", 30, "treasure"],
+  ["pin", "Galactic Chart Badge", "A holographic trajectory crest issued by Codeverse Command.", 40, "map"],
   // Space Drones (10-12)
-  ["companion", "Little Owl", "A quiet night watchman with a keen eye for clues.", 50, "owl"],
-  ["companion", "Explorer Fox", "An inquisitive trail companion who always finds the path home.", 70, "fox"],
-  ["companion", "Tiny Raven", "A black-winged courier with a taste for shiny trinkets.", 90, "raven"],
+  ["companion", "Starlight Owl Bot", "Autonomous white-and-gold night optics drone with silent ion thrusters.", 50, "owl", "/assets/accessories/space/little-owl.jpg"],
+  ["companion", "Solaris Fox Drone", "Agile amber-titanium surface scout equipped with a telemetry visor.", 70, "fox", "/assets/accessories/space/explorer-fox.jpg"],
+  ["companion", "Void Raven Probe", "Obsidian deep-void reconnaissance drone tuned for anomaly sweeps.", 90, "raven", "/assets/accessories/space/tiny-raven.jpg"],
   // New Stylish Visor Frames (13-16)
   ["frame", "Ion Pulse Frame", "Luminous cyan holographic split-corner visor with laser telemetry pips.", 85, "ion-pulse"],
   ["frame", "Bio-Grid Matrix Frame", "Neon emerald algorithmic targeting reticle with cybernetic scanner bars.", 140, "emerald-matrix"],
@@ -26,6 +26,12 @@ const entries = [
   ["background", "Cryo-Aurora Horizon", "Crystalline ice spires beneath sweeping emerald-and-cyan plasma auroras.", 160, "ion-aurora", "/assets/accessories/space/cryo-aurora.jpg"],
   ["background", "Supernova Nursery", "Radiant crimson-and-gold stellar shockwave filaments around a pulsar.", 260, "crimson-supernova", "/assets/accessories/space/supernova-nursery.jpg"],
   ["background", "Singularity Event Horizon", "Gravitational-lensed obsidian black hole ringed by a golden accretion disk.", 420, "black-hole", "/assets/accessories/space/singularity-horizon.jpg"],
+  // Tiered Space Drones (21-25)
+  ["companion", "Aether Falcon Interceptor", "Supersonic cyan-and-titanium orbital falcon drone with vector wings and targeting optics.", 120, "falcon", "/assets/accessories/space/aether-falcon.svg"],
+  ["companion", "Quantum Lynx Sentinel", "Stealth obsidian-and-emerald reconnaissance cat drone with neon optical sensors.", 170, "lynx", "/assets/accessories/space/quantum-lynx.svg"],
+  ["companion", "Helios Mantis Automaton", "Gilded gold-and-amber orbital repair drone powered by a glowing solar reactor core.", 230, "mantis", "/assets/accessories/space/helios-mantis.svg"],
+  ["companion", "Nebula Phoenix Courier", "Radiant crimson-and-gold plasma-winged flagship messenger drone.", 310, "phoenix", "/assets/accessories/space/nebula-phoenix.svg"],
+  ["companion", "Singularity Manta Core", "Mythic obsidian-and-prismatic AI manta companion ringed by holographic gyroscopes.", 400, "manta", "/assets/accessories/space/singularity-manta.svg"],
 ];
 
 module.exports = entries.map(([slot, name, description, price, visual, asset], index) => ({

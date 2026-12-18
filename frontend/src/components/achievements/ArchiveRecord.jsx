@@ -32,7 +32,7 @@ function ArchiveRewards({ reward, earned }) {
         )}
         {reward.badge && (
           <li className="flex items-center gap-1.5 text-emerald">
-            <Award size={15} aria-hidden="true" /> <span>Fleet Crest</span>
+            <Award size={15} aria-hidden="true" /> <span>Bonus Badge</span>
           </li>
         )}
       </ul>
@@ -86,7 +86,7 @@ export function ArchiveRecord({ item, chapter, recordRef, onReturn }) {
               <Check size={13} aria-hidden="true" /> Inscribed <time dateTime={item.unlockedAt}>{date}</time>
             </p>
           )}
-          <p className="text-sm text-mist pt-1">{item.description || "Encrypted fleet commendation."}</p>
+          <p className="text-sm text-mist pt-1">{item.description || "Hidden milestone. Keep solving missions to reveal."}</p>
         </div>
 
         {item.condition && (

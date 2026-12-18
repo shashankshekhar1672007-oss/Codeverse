@@ -17,12 +17,12 @@ export function PlanetSectorsGrid({ expeditions = [] }) {
             All 10 Planets
           </h2>
           <p className="font-mono text-xs text-mist mt-0.5">
-            Level 1 of every planet is unlocked — pick any world to continue coding.
+            Pick any planet to start coding.
           </p>
         </div>
         <Link to="/map" className="btn-airlock text-xs py-1.5 px-3">
           <Orbit size={14} aria-hidden="true" />
-          <span>3D Star Map</span>
+          <span>Star Map</span>
         </Link>
       </header>
 

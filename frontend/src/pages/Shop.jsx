@@ -62,10 +62,11 @@ export default function Shop() {
   const items = catalogue?.filter((item) => item.slot === category.id) ?? [];
   const rawSelected = items.find((item) => item.id === selectedId) ?? items[0];
   const selected = presentCosmetic(rawSelected);
-  const inventory = new Set(user?.inventory ?? []);
+  const inventory = new Set((user?.inventory ?? []).map((entry) => String(entry?._id ?? entry?.id ?? entry)));
+  const isOwned = (item) => Boolean(item && (inventory.has(item.id) || item.owned));
   const balance = user?.coins ?? 0;
   const portrait = resolveAvatar(user?.avatar)?.src;
-  const owned = selected && inventory.has(selected.id);
+  const owned = isOwned(rawSelected);
   const isEquipped = Boolean(selected && user?.avatar?.equipped?.[selected.slot] === selected.id);
   const shortfall = selected ? selected.price - balance : 0;
 
@@ -103,12 +104,21 @@ export default function Shop() {
       const updated = await purchaseItem(selected.id);
       if (localStorage.getItem("codeverse_token") !== token) return;
       updateProfile.current(updated);
+      setCatalogue((prev) =>
+        prev ? prev.map((entry) => (entry.id === selected.id ? { ...entry, owned: true } : entry)) : prev
+      );
       setNotice(`${selected.name} acquired and stored in your hangar.`);
     } catch (error) {
       setPurchaseError(error.message || "Transaction could not be completed.");
       if (["ITEM_ALREADY_OWNED", "INSUFFICIENT_COINS", "BALANCE_CHANGED"].includes(error.code)) {
-        const updated = await getProfile().catch(() => null);
-        if (updated && localStorage.getItem("codeverse_token") === token) updateProfile.current(updated);
+        const [updated, refreshedItems] = await Promise.all([
+          getProfile().catch(() => null),
+          getShopItems().catch(() => null),
+        ]);
+        if (localStorage.getItem("codeverse_token") === token) {
+          if (updated) updateProfile.current(updated);
+          if (refreshedItems) setCatalogue(refreshedItems);
+        }
       }
     } finally {
       purchaseLock.current = false;
@@ -122,13 +132,13 @@ export default function Shop() {
         <EquippedBackdropLayer imageClassName="opacity-35" />
         <div className="relative z-10">
           <p className="telemetry-kicker text-solar-light">
-            <ShoppingBag size={14} aria-hidden="true" /> Orbital Requisition Bay
+            <ShoppingBag size={14} aria-hidden="true" /> Cosmetics
           </p>
           <h1 className="display-title text-3xl sm:text-5xl font-bold text-starlight mt-1">
-            Orbital Outfitter
+            Gear Shop
           </h1>
           <p className="text-sm text-mist mt-1">
-            Acquire visor frames, orbital backdrops, and space drones using Star Credits. Mission badges are earned by solving problems.
+            Unlock visor frames, backdrops, and drones with Star Credits. Badges are earned by solving missions.
           </p>
         </div>
         <div className="relative z-10 px-4 py-2.5 rounded-lg bg-void/80 border border-solar/35">
@@ -137,22 +147,20 @@ export default function Shop() {
         </div>
       </header>
 
-      {loadError && (
+      {loadError ? (
         <div className="hud-panel p-5 space-y-3">
           <p role="alert" className="text-sm text-crimson">
             {loadError}
           </p>
           <button type="button" className="btn-airlock text-xs" onClick={() => setReload((v) => v + 1)}>
-            Retry Requisition Feed
+            Retry
           </button>
         </div>
-      )}
-
-        ) : (
-          <p className="hud-panel p-5 text-sm text-mist" role="status">
-            Loading Gear Shop catalogue...
-          </p>
-        )}
+      ) : !catalogue ? (
+        <p className="hud-panel p-5 text-sm text-mist" role="status">
+          Loading Gear Shop catalogue...
+        </p>
+      ) : null}
 
       {catalogue && (
         <>
@@ -187,7 +195,7 @@ export default function Shop() {
                       key={item.id}
                       item={item}
                       category={category.label}
-                      owned={inventory.has(item.id)}
+                      owned={isOwned(item)}
                       equipped={user?.avatar?.equipped?.[item.slot] === item.id}
                       selected={item.id === selected?.id}
                       portrait={portrait}
@@ -219,9 +227,6 @@ export default function Shop() {
 
                 <ShopArtwork key={selected.id} item={selected} portrait={portrait} locked={!owned} />
                 <p className="text-sm text-mist leading-relaxed">{selected.description}</p>
-                <p className="text-xs text-mist">
-                  Equip owned gear directly here and view your full explorer setup in Profile or Explorer Bay.
-                </p>
 
                 <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-starlight/10">
                   <CoinDisplay coins={selected.price} size={18} />
@@ -236,15 +241,15 @@ export default function Shop() {
                         {equipping ? (
                           "Updating..."
                         ) : isEquipped ? (
-                          "Equipped · Unequip"
+                          "Remove"
                         ) : (
                           <>
-                            <Check size={15} aria-hidden="true" /> Equip Now
+                            <Check size={15} aria-hidden="true" /> Equip
                           </>
                         )}
                       </button>
                       <Link to="/avatar" className="btn-airlock py-2 px-3 text-xs">
-                        Explorer Bay
+                        Explorers
                       </Link>
                     </div>
                   ) : (

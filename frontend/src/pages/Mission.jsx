@@ -102,6 +102,7 @@ export default function Mission() {
         setMission((previous) => ({ ...previous, completed: true }));
         await refreshProgress();
         const updated = await getMe();
+        if (current !== generation.current) return;
         setUser(updated);
       }
     } catch (err) {
@@ -112,10 +113,13 @@ export default function Mission() {
   }
 
   async function revealEditorial() {
+    if (!mission?.id) return;
+    const current = generation.current;
     try {
-      setEditorial(await getEditorial(mission.id));
+      const data = await getEditorial(mission.id);
+      if (current === generation.current) setEditorial(data);
     } catch (err) {
-      setError(err.message);
+      if (current === generation.current) setError(err.message);
     }
   }
 
@@ -128,7 +132,7 @@ export default function Mission() {
             {error || "Loading mission briefing and test cases..."}
           </p>
           <Link to="/map" className="btn-airlock text-xs">
-            Return to 3D Star Atlas
+            Return to Star Map
           </Link>
         </section>
       </div>
@@ -347,7 +351,7 @@ export default function Mission() {
                 <span>Provide Custom Stdin for Run</span>
               </label>
               <span className="font-mono text-[11px] text-mist">
-                Run tests samples · Submit runs full hidden suite
+                Run checks samples · Submit checks hidden tests
               </span>
             </div>
 

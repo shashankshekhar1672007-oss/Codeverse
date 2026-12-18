@@ -38,8 +38,8 @@ export function ShopArtwork({ item: rawItem, portrait, locked = false }) {
               onError={() => markFailed(asset)}
               className={`${
                 item.slot === "background"
-                  ? "absolute inset-0 h-full w-full object-cover"
-                  : "h-full w-full object-cover rounded-lg"
+                  ? "absolute inset-0 h-full w-full object-cover object-center"
+                  : "h-full w-full object-cover object-center rounded-lg"
               } ${showDroneGreyLock ? "grayscale brightness-75 contrast-90" : ""}`}
             />
           )}

@@ -135,10 +135,6 @@ export function ProfileHonours({ achievements }) {
         </p>
       )}
       </div>
-
-      <Link className="font-mono text-xs text-ion inline-flex items-center gap-1 hover:underline" to="/achievements">
-        Open Badges Page <ArrowUpRight size={14} aria-hidden="true" />
-      </Link>
     </section>
   );
 }

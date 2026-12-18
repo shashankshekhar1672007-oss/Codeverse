@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { LogOut, Rocket } from "lucide-react";
+import { Rocket } from "lucide-react";
 import { getRankProgress } from "../game/rankProgress.js";
 import { useAuth } from "../hooks/useAuth.js";
 import CoinDisplay from "./CoinDisplay.jsx";
@@ -7,18 +7,18 @@ import { EquippedBackdropLayer } from "./EquippedBackdropLayer.jsx";
 import { EquippedPortrait } from "./EquippedPortrait.jsx";
 
 export function ProfileShowcase({ player, avatar, equipment, title }) {
-  const { isDemo, logout } = useAuth();
+  const { isDemo } = useAuth();
   const { level: rank, xp, xpToNext } = getRankProgress(player.xp);
   const pct = Math.min(100, Math.round((xp / (xpToNext || 1)) * 100));
   const rankTier = rank >= 8 ? "Commander" : rank >= 4 ? "Navigator" : "Cadet";
 
   return (
-    <header className="hud-panel relative overflow-hidden grid lg:grid-cols-[minmax(0,380px)_minmax(0,1fr)]" aria-labelledby="chronicle-title">
+    <header className="hud-panel relative overflow-hidden grid lg:grid-cols-[minmax(0,480px)_minmax(0,1fr)] xl:grid-cols-[minmax(0,540px)_minmax(0,1fr)]" aria-labelledby="chronicle-title">
       <EquippedBackdropLayer
-        imageClassName="opacity-25"
-        overlayStyle="linear-gradient(95deg, rgba(5,7,13,0.92) 0%, rgba(5,7,13,0.78) 55%, rgba(5,7,13,0.55) 100%)"
+        imageClassName="opacity-35"
+        overlayStyle="linear-gradient(95deg, rgba(5,7,13,0.92) 0%, rgba(5,7,13,0.72) 55%, rgba(5,7,13,0.42) 100%)"
       />
-      <figure className="relative z-10 p-5 sm:p-6 bg-void/50 border-b lg:border-b-0 lg:border-r border-starlight/10 flex flex-col items-center justify-center gap-3">
+      <figure className="relative z-10 p-4 sm:p-5 bg-void/45 border-b lg:border-b-0 lg:border-r border-starlight/10 flex flex-col items-center justify-center gap-3">
         <EquippedPortrait avatar={avatar} equipment={equipment} showcase />
         <figcaption className="font-mono text-xs text-mist">
           {avatar.callsign} · {avatar.tier} // <strong className="text-starlight">{avatar.name}</strong>
@@ -28,7 +28,7 @@ export function ProfileShowcase({ player, avatar, equipment, title }) {
       <div className="p-6 sm:p-8 flex flex-col justify-center space-y-5 relative">
         <div>
           <p className="telemetry-kicker text-solar-light">
-            <Rocket size={14} aria-hidden="true" /> Explorer Profile
+            <Rocket size={14} aria-hidden="true" /> Profile
           </p>
           <h1 id="chronicle-title" className="display-title text-4xl sm:text-5xl font-bold text-starlight mt-1">
             {player.username}
@@ -39,7 +39,7 @@ export function ProfileShowcase({ player, avatar, equipment, title }) {
             </span>
             {isDemo && (
               <span className="font-mono text-[10px] uppercase tracking-widest px-2 py-0.5 rounded bg-ion/15 border border-ion/40 text-ion">
-                Demo Explorer
+                Demo
               </span>
             )}
           </div>
@@ -65,7 +65,7 @@ export function ProfileShowcase({ player, avatar, equipment, title }) {
 
         <div className="space-y-2">
           <div className="flex justify-between font-mono text-xs">
-            <span className="text-mist">Progress to Level {rank + 1}</span>
+            <span className="text-mist">Level {rank + 1}</span>
             <strong className="text-starlight">
               {xp} / {xpToNext} XP
             </strong>
@@ -78,30 +78,19 @@ export function ProfileShowcase({ player, avatar, equipment, title }) {
           </div>
         </div>
 
-        {Object.keys(equipment).length === 0 && (
-          <p className="font-mono text-xs text-mist">
-            No gear equipped yet. Visit Explorers or Gear Shop to customize your suit.
-          </p>
-        )}
-
-        <div className="flex flex-wrap gap-3">
+        <div className="flex flex-wrap gap-2.5">
           <Link className="btn-solar py-2 px-4 text-xs" to="/avatar">
-            Customize Explorer
+            Explorers
+          </Link>
+          <Link className="btn-airlock py-2 px-4 text-xs" to="/shop">
+            Gear Shop
           </Link>
           <Link className="btn-airlock py-2 px-4 text-xs" to="/map">
-            Open 3D Star Map
+            Star Map
           </Link>
           <Link className="btn-airlock py-2 px-4 text-xs" to="/puzzles">
-            Open Puzzles
+            Puzzles
           </Link>
-          <button
-            type="button"
-            onClick={logout}
-            className="btn-airlock py-2 px-4 text-xs text-mist hover:text-crimson hover:border-crimson/40"
-          >
-            <LogOut size={13} aria-hidden="true" />
-            <span>Sign Out</span>
-          </button>
         </div>
       </div>
     </header>

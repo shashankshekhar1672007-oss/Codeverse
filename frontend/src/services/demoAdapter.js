@@ -26,24 +26,30 @@ const SHOP_CATALOGUE = [
   ["pin", "Pulsar Orbit Badge", "An engraved astrogation vector insignia worn on EVA chest plates.", 20, "compass"],
   ["pin", "Starlight Core Badge", "A gilded cargo-lock emblem marking recovered planetary artifacts.", 30, "treasure"],
   ["pin", "Galactic Chart Badge", "A holographic trajectory crest issued by Codeverse Command.", 40, "map"],
-  ["companion", "Starlight Owl Bot", "Autonomous white-and-gold night optics drone with silent ion thrusters.", 50, "owl"],
-  ["companion", "Solaris Fox Drone", "Agile amber-titanium surface scout equipped with a telemetry visor.", 70, "fox"],
-  ["companion", "Void Raven Probe", "Obsidian deep-void reconnaissance drone tuned for anomaly sweeps.", 90, "raven"],
+  ["companion", "Starlight Owl Bot", "Autonomous white-and-gold night optics drone with silent ion thrusters.", 50, "owl", "/assets/accessories/space/little-owl.jpg"],
+  ["companion", "Solaris Fox Drone", "Agile amber-titanium surface scout equipped with a telemetry visor.", 70, "fox", "/assets/accessories/space/explorer-fox.jpg"],
+  ["companion", "Void Raven Probe", "Obsidian deep-void reconnaissance drone tuned for anomaly sweeps.", 90, "raven", "/assets/accessories/space/tiny-raven.jpg"],
   ["frame", "Ion Pulse Frame", "Luminous cyan holographic split-corner visor with laser telemetry pips.", 85, "ion-pulse"],
   ["frame", "Bio-Grid Matrix Frame", "Neon emerald algorithmic targeting reticle with cybernetic scanner bars.", 140, "emerald-matrix"],
   ["frame", "Crimson Nova Frame", "Deep crimson overdrive armor bezel with plasma-beveled lock-on reticles.", 220, "crimson-nova"],
   ["frame", "Event Horizon Apex Frame", "Prismatic obsidian-and-gold double aura frame with quantum corner crests.", 380, "singularity"],
-  ["background", "Orbital Ring Citadel", "Colossal titanium orbital ring sweeping across deep sapphire starfields.", 95, "cyber-ring"],
-  ["background", "Cryo-Aurora Horizon", "Crystalline ice spires beneath sweeping emerald-and-cyan plasma auroras.", 160, "ion-aurora"],
-  ["background", "Supernova Nursery", "Radiant crimson-and-gold stellar shockwave filaments around a pulsar.", 260, "crimson-supernova"],
-  ["background", "Singularity Event Horizon", "Gravitational-lensed obsidian black hole ringed by a golden accretion disk.", 420, "black-hole"],
-].map(([slot, name, description, price, visual], index) => ({
+  ["background", "Orbital Ring Citadel", "Colossal titanium orbital ring sweeping across deep sapphire starfields.", 95, "cyber-ring", "/assets/accessories/space/orbital-ring.jpg"],
+  ["background", "Cryo-Aurora Horizon", "Crystalline ice spires beneath sweeping emerald-and-cyan plasma auroras.", 160, "ion-aurora", "/assets/accessories/space/cryo-aurora.jpg"],
+  ["background", "Supernova Nursery", "Radiant crimson-and-gold stellar shockwave filaments around a pulsar.", 260, "crimson-supernova", "/assets/accessories/space/supernova-nursery.jpg"],
+  ["background", "Singularity Event Horizon", "Gravitational-lensed obsidian black hole ringed by a golden accretion disk.", 420, "black-hole", "/assets/accessories/space/singularity-horizon.jpg"],
+  ["companion", "Aether Falcon Interceptor", "Supersonic cyan-and-titanium orbital falcon drone with vector wings and targeting optics.", 120, "falcon", "/assets/accessories/space/aether-falcon.svg"],
+  ["companion", "Quantum Lynx Sentinel", "Stealth obsidian-and-emerald reconnaissance cat drone with neon optical sensors.", 170, "lynx", "/assets/accessories/space/quantum-lynx.svg"],
+  ["companion", "Helios Mantis Automaton", "Gilded gold-and-amber orbital repair drone powered by a glowing solar reactor core.", 230, "mantis", "/assets/accessories/space/helios-mantis.svg"],
+  ["companion", "Nebula Phoenix Courier", "Radiant crimson-and-gold plasma-winged flagship messenger drone.", 310, "phoenix", "/assets/accessories/space/nebula-phoenix.svg"],
+  ["companion", "Singularity Manta Core", "Mythic obsidian-and-prismatic AI manta companion ringed by holographic gyroscopes.", 400, "manta", "/assets/accessories/space/singularity-manta.svg"],
+].map(([slot, name, description, price, visual, asset], index) => ({
   id: "636f646573737973686f70" + (index + 1).toString(16).padStart(2, "0"),
   slot,
   name,
   description,
   price,
   visual,
+  ...(asset ? { asset } : {}),
 }));
 
 const ACHIEVEMENTS_CATALOGUE = [
@@ -469,8 +475,14 @@ export async function handleDemoRequest(config) {
       }
       state.user.avatar.base = body.base;
     } else if (body.slot) {
-      if (body.itemId === null) delete state.user.avatar.equipped[body.slot];
-      else state.user.avatar.equipped[body.slot] = body.itemId;
+      if (body.itemId === null) {
+        delete state.user.avatar.equipped[body.slot];
+      } else {
+        if (!state.user.inventory.includes(body.itemId)) {
+          return fail(403, "ITEM_NOT_OWNED", "Buy this item before equipping it.");
+        }
+        state.user.avatar.equipped[body.slot] = body.itemId;
+      }
     }
     saveState(state);
     return ok(state.user);

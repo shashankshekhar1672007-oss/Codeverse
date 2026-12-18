@@ -58,7 +58,7 @@ export default function WorldMap() {
         <div className="flex items-center gap-3">
           <span className="telemetry-kicker text-solar-light">
             <Orbit size={14} aria-hidden="true" />
-            3D Star Map · {planet.sectorCode}
+            Star Map · {planet.sectorCode}
           </span>
           <span className="hidden sm:inline font-mono text-xs text-mist">
             // {overall.completedIslands}/{overall.totalIslands} Planets Cleared

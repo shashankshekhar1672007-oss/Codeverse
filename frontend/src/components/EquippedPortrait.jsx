@@ -21,8 +21,10 @@ export function EquippedPortrait({ avatar, equipment = {}, showcase = false }) {
 
   return (
     <div
-      className={`relative isolate mx-auto overflow-hidden rounded-xl border border-starlight/15 bg-void p-5 sm:p-7 ${
-        showcase ? "w-full max-w-md" : "w-full"
+      className={`relative isolate mx-auto w-full overflow-hidden rounded-xl border border-starlight/15 bg-void flex items-center justify-center ${
+        showcase
+          ? "min-h-[280px] sm:min-h-[310px] px-8 py-6 sm:px-14 sm:py-8"
+          : "min-h-[250px] sm:min-h-[270px] px-6 py-5 sm:px-10 sm:py-7"
       }`}
       role="group"
       aria-label={`${avatar.name} loadout`}
@@ -33,9 +35,9 @@ export function EquippedPortrait({ avatar, equipment = {}, showcase = false }) {
             src={backgroundArt}
             alt={background.name}
             onError={() => fail(backgroundArt)}
-            className="absolute inset-0 -z-20 h-full w-full object-cover opacity-80"
+            className="absolute inset-0 -z-20 h-full w-full object-cover opacity-95"
           />
-          <div className="absolute inset-0 -z-10 bg-gradient-to-t from-void/90 via-void/25 to-void/45" />
+          <div className="absolute inset-0 -z-10 bg-gradient-to-t from-void/75 via-void/10 to-void/25" />
         </>
       ) : (
         <div
@@ -63,7 +65,11 @@ export function EquippedPortrait({ avatar, equipment = {}, showcase = false }) {
         </div>
       )}
 
-      <div className="relative mx-auto w-[68%] max-w-[220px] my-1">
+      <div
+        className={`relative mx-auto ${
+          showcase ? "w-[52%] max-w-[210px]" : "w-[56%] max-w-[200px]"
+        }`}
+      >
         <PortraitFrame frame={frame} foreground={showcase}>
           <AvatarArtwork avatar={avatar} layered />
         </PortraitFrame>
@@ -75,7 +81,9 @@ export function EquippedPortrait({ avatar, equipment = {}, showcase = false }) {
           role="img"
           aria-label={companion.name}
           title={`Space Drone: ${companion.name}`}
-          className="absolute bottom-3 right-3 z-30 w-20 h-20 rounded-xl overflow-hidden border border-ion/60 bg-void/90 backdrop-blur-sm shadow-ion flex items-center justify-center"
+          className={`absolute bottom-3 right-3 z-30 rounded-xl overflow-hidden border border-ion/60 bg-void/90 backdrop-blur-sm shadow-ion flex items-center justify-center ${
+            showcase ? "w-20 h-20 sm:w-24 sm:h-24" : "w-20 h-20"
+          }`}
         >
           {usable(companionArt) ? (
             <img

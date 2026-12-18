@@ -5,8 +5,8 @@ const AVATAR_CATALOGUE = [
   { id: "explorer-04", tier: 4, name: "Kael Zenith", price: 200 },
   { id: "explorer-05", tier: 5, name: "Nyx Vance", price: 320 },
   { id: "explorer-06", tier: 6, name: "Soren Valk", price: 480 },
-  { id: "explorer-07", tier: 7, name: "Vaelis Thorne", price: 680 },
-  { id: "explorer-08", tier: 8, name: "Kora Solaris", price: 920 },
+  { id: "explorer-07", tier: 7, name: "Zara Kestrel", price: 680 },
+  { id: "explorer-08", tier: 8, name: "Draven Thorne", price: 920 },
   { id: "explorer-09", tier: 9, name: "Vespera Nova", price: 1200 },
   { id: "explorer-10", tier: 10, name: "Aetherion Prime", price: 1500 },
 ];

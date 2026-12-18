@@ -141,14 +141,14 @@ export default function Landing() {
             <span className="h-px flex-1 bg-gradient-to-l from-transparent to-starlight/35" />
           </div>
 
-          <p className="font-heading font-medium tracking-wide max-w-4xl mx-auto text-sm sm:text-base md:text-lg text-starlight/85 leading-relaxed pt-1">
-            Solve data structures and algorithms challenges across 10 interactive 3D worlds and level up your space explorer.
+          <p className="font-heading font-medium tracking-wide max-w-2xl mx-auto text-sm sm:text-base md:text-lg text-starlight/85 leading-relaxed pt-1">
+            Master data structures and algorithms across 10 worlds.
           </p>
 
           <div className="flex flex-wrap items-center justify-center gap-4 pt-3">
             <Link to={isAuthenticated ? "/map" : "/register"} className="btn-solar px-7 py-3 text-sm">
               <Orbit size={16} aria-hidden="true" />
-              <span>{isAuthenticated ? "Open 3D Star Map" : "Get Started"}</span>
+              <span>{isAuthenticated ? "Open Star Map" : "Get Started"}</span>
               <ArrowRight size={16} aria-hidden="true" />
             </Link>
             <a href="#planetary-atlas" className="btn-orbit-pill py-3 px-6 text-sm">
@@ -159,20 +159,20 @@ export default function Landing() {
         </div>
       </section>
 
-      {/* Section 01: Interactive 3D Planetary Atlas */}
+      {/* Section 01: Interactive Planetary Atlas */}
       <section id="planetary-atlas" className="max-w-[92rem] mx-auto px-4 sm:px-8 py-20 space-y-10">
         <header className="flex flex-wrap items-end justify-between gap-4 border-b border-starlight/10 pb-6">
           <div className="space-y-2 max-w-2xl">
             <p className="telemetry-kicker text-solar-light">01 // Star Map Preview</p>
             <h2 className="display-title text-4xl sm:text-6xl font-bold text-starlight">
-              Explore Ten 3D Worlds
+              Explore Ten Worlds
             </h2>
             <p className="text-mist text-base">
-              Each planet focuses on a key DSA topic. Pick a world to inspect it in 3D.
+              Each planet focuses on a key DSA topic. Pick a world to inspect its orbit.
             </p>
           </div>
           <Link to="/map" className="btn-solar">
-            <span>Open 3D Star Map</span>
+            <span>Open Star Map</span>
             <ArrowRight size={16} aria-hidden="true" />
           </Link>
         </header>

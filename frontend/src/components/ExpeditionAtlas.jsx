@@ -76,7 +76,7 @@ export function ExpeditionAtlas() {
             <Planet3D key={activePlanet.id} planet={activePlanet} fill />
           </div>
           <p className="font-mono text-[10px] text-mist/75 tracking-[0.22em] uppercase mt-1">
-            Drag to rotate planet in 3D
+            Drag to rotate planet
           </p>
         </div>
 

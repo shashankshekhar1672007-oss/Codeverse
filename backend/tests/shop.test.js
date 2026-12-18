@@ -8,11 +8,11 @@ const item = catalogue.find(entry => entry.name === "Solar Flare Frame");
 const items = { findOne: () => ({ lean: async () => item }) };
 
 test("starter catalogue validates, with stable unique inventory IDs", () => {
-  assert.equal(catalogue.length, 20);
-  assert.equal(new Set(catalogue.map(entry => entry._id)).size, 20);
+  assert.equal(catalogue.length, 25);
+  assert.equal(new Set(catalogue.map(entry => entry._id)).size, 25);
   assert.equal(catalogue.filter(entry => entry.slot === "frame").length, 7);
   assert.equal(catalogue.filter(entry => entry.slot === "background").length, 7);
-  assert.equal(catalogue.filter(entry => entry.slot === "companion").length, 3);
+  assert.equal(catalogue.filter(entry => entry.slot === "companion").length, 8);
   for (const entry of catalogue) assert.equal(new ShopItem(entry).validateSync(), undefined);
 });
 

@@ -8,7 +8,7 @@ import { ProfileInventory } from "../components/ProfileInventory.jsx";
 import { ProfileShowcase } from "../components/ProfileShowcase.jsx";
 import { resolveAvatar } from "../data/avatars.js";
 import { useAuth } from "../hooks/useAuth.js";
-import { getProfileJournal } from "../services/gameService.js";
+import { equipAvatarItem, getProfileJournal } from "../services/gameService.js";
 
 function wardrobeSignature(user) {
   return JSON.stringify([
@@ -28,6 +28,9 @@ export default function Profile() {
   const [journal, setJournal] = useState(() => journalCache.get(cacheKey) ?? null);
   const [error, setError] = useState("");
   const [attempt, setAttempt] = useState(0);
+  const [equippingItemId, setEquippingItemId] = useState("");
+  const [gearNotice, setGearNotice] = useState("");
+  const [gearError, setGearError] = useState("");
 
   useEffect(() => {
     let active = true;
@@ -107,15 +110,57 @@ export default function Profile() {
     );
   }
 
+  async function handleToggleEquip(item, currentlyEquipped) {
+    if (!item || equippingItemId) return;
+    setEquippingItemId(item.id);
+    setGearNotice("");
+    setGearError("");
+    try {
+      const updatedPlayer = await equipAvatarItem(item.slot, currentlyEquipped ? null : item.id);
+      if (localStorage.getItem("codeverse_token") !== token) return;
+      syncUser.current(updatedPlayer);
+      setJournal((prev) => {
+        if (!prev) return prev;
+        const ownedList = prev.inventory?.owned ?? [];
+        const eqMap = updatedPlayer?.avatar?.equipped ?? {};
+        const nextEquipped = Object.entries(eqMap).flatMap(([slot, id]) => {
+          const match = ownedList.find((entry) => entry.id === String(id) && entry.slot === slot);
+          return match ? [match] : [];
+        });
+        const nextJournal = {
+          ...prev,
+          player: updatedPlayer,
+          inventory: { ...prev.inventory, equipped: nextEquipped },
+        };
+        journalCache.set(cacheKey, nextJournal);
+        return nextJournal;
+      });
+      setGearNotice(
+        currentlyEquipped ? `${item.name} removed from your explorer.` : `${item.name} equipped on your explorer.`
+      );
+    } catch (failure) {
+      setGearError(failure.message || "Could not update equipped gear.");
+    } finally {
+      setEquippingItemId("");
+    }
+  }
+
   return (
     <section className="space-y-8">
       <ProfileShowcase player={player} avatar={avatar} equipment={equipment} title={journal.achievements.titles.at(-1)} />
       <ExpeditionLedger stats={journal.stats} player={player} />
-      <PlanetSectorsGrid expeditions={journal.expeditions} />
       <div className="grid lg:grid-cols-2 gap-6 items-stretch">
         <ProfileHonours achievements={journal.achievements} />
-        <ProfileInventory inventory={journal.inventory} equipment={equipment} />
+        <ProfileInventory
+          inventory={journal.inventory}
+          equipment={equipment}
+          onToggleEquip={handleToggleEquip}
+          savingItemId={equippingItemId}
+          notice={gearNotice}
+          error={gearError}
+        />
       </div>
+      <PlanetSectorsGrid expeditions={journal.expeditions} />
       <ProfileActivity activity={journal.activity} />
     </section>
   );

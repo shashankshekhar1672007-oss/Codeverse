@@ -70,13 +70,13 @@ export default function AvatarCustomizer() {
         <EquippedBackdropLayer imageClassName="opacity-35" />
         <div className="relative z-10">
           <p className="telemetry-kicker text-solar-light">
-            <Users size={14} aria-hidden="true" /> Crew & Loadout
+            <Users size={14} aria-hidden="true" /> Crew
           </p>
           <h1 className="display-title text-3xl sm:text-5xl font-bold text-starlight mt-1">
-            Space Explorer Bay
+            Explorers
           </h1>
-          <p className="text-sm text-mist mt-1 max-w-2xl">
-            Two starter explorers are open immediately. Unlock advanced tiers with Star Credits and equip gear from the Gear Shop.
+          <p className="text-sm text-mist mt-1 max-w-xl">
+            Two starter explorers are open. Unlock higher tiers with Star Credits.
           </p>
         </div>
 
@@ -101,7 +101,7 @@ export default function AvatarCustomizer() {
       )}
 
       {user && preview && (
-        <div className="grid gap-6 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.25fr)] items-start">
+        <div className="grid gap-6 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1.2fr)] items-start">
           <article className="hud-panel p-5 space-y-4">
             <div className="flex items-start justify-between gap-2">
               <div>
@@ -150,7 +150,7 @@ export default function AvatarCustomizer() {
                   Mission Badge
                 </dt>
                 <dd className={`truncate mt-0.5 ${earnedBadge ? "text-solar-light" : "text-mist/60"}`}>
-                  {earnedBadge ? earnedBadge.name : "Solve missions to earn"}
+                  {earnedBadge ? earnedBadge.name : "Solve missions"}
                 </dd>
               </div>
             </dl>
@@ -201,7 +201,7 @@ export default function AvatarCustomizer() {
 
           <fieldset className="hud-panel p-5 min-w-0 space-y-4" disabled={saving}>
             <legend className="telemetry-kicker text-solar-light px-1">
-              Available Space Explorers · 10 Hierarchical Tiers
+              All Explorers
             </legend>
             <div className="grid sm:grid-cols-2 xl:grid-cols-3 gap-3.5">
               {AVATARS.map((avatar) => {
