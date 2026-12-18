@@ -15,5 +15,6 @@ const progressSchema = new Schema({
   rewardsGranted: { type: Boolean, default: false },
 }, { timestamps: true });
 progressSchema.index({ user: 1, mission: 1 }, { unique: true });
+progressSchema.index({ user: 1, status: 1 });
 
 module.exports = model("Progress", progressSchema);

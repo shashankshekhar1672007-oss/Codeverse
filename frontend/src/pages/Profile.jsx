@@ -18,31 +18,36 @@ function wardrobeSignature(user) {
   ]);
 }
 
+const journalCache = new Map();
+
 export default function Profile() {
   const { token, user, setUser } = useAuth();
   const syncUser = useRef(setUser);
   syncUser.current = setUser;
-  const [journal, setJournal] = useState(null);
+  const cacheKey = `${token || ""}:${user?._id || ""}`;
+  const [journal, setJournal] = useState(() => journalCache.get(cacheKey) ?? null);
   const [error, setError] = useState("");
   const [attempt, setAttempt] = useState(0);
 
   useEffect(() => {
     let active = true;
-    setJournal(null);
+    const cached = journalCache.get(cacheKey) ?? null;
+    setJournal(cached);
     setError("");
     getProfileJournal()
       .then((data) => {
         if (!active || localStorage.getItem("codeverse_token") !== token) return;
+        journalCache.set(cacheKey, data);
         setJournal(data);
         syncUser.current(data.player);
       })
       .catch((failure) => {
-        if (active) setError(failure.message || "Could not load your profile.");
+        if (active && !cached) setError(failure.message || "Could not load your profile.");
       });
     return () => {
       active = false;
     };
-  }, [token, attempt]);
+  }, [token, cacheKey, attempt]);
 
   useEffect(() => {
     function refreshAfterWardrobeChange(event) {

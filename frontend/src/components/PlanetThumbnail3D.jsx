@@ -1,10 +1,14 @@
 import { useEffect, useState } from "react";
 import { PLANETS } from "../data/planets.js";
-import { getPlanetSnapshot, renderPlanetSnapshots } from "../three/planetSnapshot.js";
+import {
+  ensurePlanetSnapshots,
+  getPlanetSnapshot,
+  subscribeSnapshots,
+} from "../three/planetSnapshot.js";
 
 /**
  * Static 3D planet preview rendered from the shared Three.js planetary pipeline,
- * with a radial CSS sphere fallback if WebGL is unavailable.
+ * with a radial CSS sphere fallback while textures warm or if WebGL is unavailable.
  */
 export function PlanetThumbnail3D({ planet }) {
   const [src, setSrc] = useState(() => getPlanetSnapshot(planet.id));
@@ -13,11 +17,14 @@ export function PlanetThumbnail3D({ planet }) {
     const cached = getPlanetSnapshot(planet.id);
     if (cached) {
       setSrc(cached);
-      return;
+      return undefined;
     }
-    const cache = renderPlanetSnapshots(PLANETS);
-    const next = cache.get(planet.id);
-    if (next) setSrc(next);
+    const unsubscribe = subscribeSnapshots(() => {
+      const next = getPlanetSnapshot(planet.id);
+      if (next) setSrc(next);
+    });
+    ensurePlanetSnapshots(PLANETS);
+    return unsubscribe;
   }, [planet.id]);
 
   if (src) {

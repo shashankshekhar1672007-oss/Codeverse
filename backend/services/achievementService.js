@@ -52,10 +52,11 @@ function publicAchievement(item, earned, stats) {
     progress: item.rule.metric ? { current: unlocked ? item.rule.threshold : Math.min(stats[item.rule.metric] ?? 0, item.rule.threshold), target: item.rule.threshold } : null };
 }
 
-async function unlockEligible(userId, stats, session = null, Users = User) {
+async function unlockEligible(userId, stats, session = null, Users = User, earnedIds = null) {
   const unlocked = [];
   for (const item of catalogue) {
     if (item.unavailable || !(stats[item.rule.metric] >= item.rule.threshold)) continue;
+    if (earnedIds && earnedIds.has(item._id)) continue;
     const entry = { achievement: item._id, unlockedAt: new Date(), reward: item.reward };
     // The condition and the ledger/coin update are atomic on the same player document.
     const result = await Users.updateOne({ _id: userId, "achievements.achievement": { $ne: item._id } }, {
@@ -71,15 +72,21 @@ async function afterCompletion(userId, session) {
   return unlockEligible(userId, await readStats(userId, session), session);
 }
 
-async function listAchievements(userId, stats) {
-  stats ??= await readStats(userId);
+async function listAchievements(userId, stats, preloadedUser = null) {
+  const [resolvedStats, initialUser] = await Promise.all([
+    stats ? Promise.resolve(stats) : readStats(userId),
+    preloadedUser ? Promise.resolve(preloadedUser) : User.findById(userId).select("achievements coins").lean(),
+  ]);
+  const earnedIds = new Set((initialUser?.achievements ?? []).map(entry => String(entry.achievement)));
   // Reconcile historical completions against the same one-time reward guard.
-  await unlockEligible(userId, stats);
-  const user = await User.findById(userId).select("achievements coins").lean();
+  const newlyUnlocked = await unlockEligible(userId, resolvedStats, null, User, earnedIds);
+  const user = newlyUnlocked.length > 0
+    ? await User.findById(userId).select("achievements coins").lean()
+    : initialUser;
   const earned = new Map((user.achievements ?? []).map(entry => [String(entry.achievement), entry]));
-  const items = catalogue.map(item => publicAchievement(item, earned.get(item._id), stats));
+  const items = catalogue.map(item => publicAchievement(item, earned.get(item._id), resolvedStats));
   const unlocked = items.filter(item => item.unlocked);
-  return { items, balance: user.coins, summary: {
+  return { items, balance: user.coins, newlyUnlockedCount: newlyUnlocked.length, summary: {
     unlocked: unlocked.length, total: items.length, available: items.filter(item => item.available).length,
     percent: Math.round(100 * unlocked.length / items.length),
     coinsEarned: catalogue.reduce((sum, item) => sum + (earned.get(item._id)?.reward?.coins ?? 0), 0),

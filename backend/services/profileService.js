@@ -71,17 +71,44 @@ function buildJournal({ player, islands, missions, progress, badges, shopItems, 
   };
 }
 
-async function getProfileJournal(userId) {
-  const [islands, missions, progress, solvedPuzzles] = await Promise.all([
-    Island.find().sort({ order: 1 }).select("slug name topic").lean(),
-    Mission.find().select("island title").lean(),
+const CATALOG_TTL_MS = 60_000;
+let catalogCache = null;
+let catalogInFlight = null;
+
+async function getJournalCatalog() {
+  if (catalogCache && Date.now() < catalogCache.expiresAt) {
+    return catalogCache.data;
+  }
+  if (!catalogInFlight) {
+    catalogInFlight = Promise.all([
+      Island.find().sort({ order: 1 }).select("slug name topic").lean(),
+      Mission.find().select("island title").lean(),
+      ShopItem.find().select("name slot visual asset").lean(),
+    ])
+      .then(([islands, missions, shopItems]) => {
+        const data = { islands, missions, shopItems };
+        catalogCache = { data, expiresAt: Date.now() + CATALOG_TTL_MS };
+        return data;
+      })
+      .finally(() => {
+        catalogInFlight = null;
+      });
+  }
+  return catalogInFlight;
+}
+
+async function getProfileJournal(userId, preloadedPlayer = null) {
+  const [{ islands, missions, shopItems }, progress, solvedPuzzles, initialPlayer] = await Promise.all([
+    getJournalCatalog(),
     Progress.find({ user: userId, status: "completed" }).select("mission completedAt flawless").lean(),
     PuzzleSession.find({ user: userId, status: "completed" }).select("puzzleId completedAt coinsAwarded").lean(),
+    preloadedPlayer ? Promise.resolve(preloadedPlayer) : User.findById(userId).select("-passwordHash").lean(),
   ]);
-  const badges = await listAchievements(userId, summarizeProgress(missions, progress));
-  const player = await User.findById(userId).select("-passwordHash").lean();
-  if (!player) throw Object.assign(new Error("Explorer account not found."), { status: 404, code: "USER_NOT_FOUND" });
-  const shopItems = await ShopItem.find({ _id: { $in: player.inventory ?? [] } }).select("name slot visual asset").lean();
+  if (!initialPlayer) throw Object.assign(new Error("Explorer account not found."), { status: 404, code: "USER_NOT_FOUND" });
+  const badges = await listAchievements(userId, summarizeProgress(missions, progress), initialPlayer);
+  const player = badges.newlyUnlockedCount > 0
+    ? await User.findById(userId).select("-passwordHash").lean()
+    : initialPlayer;
   return buildJournal({ player, islands, missions, progress, badges, shopItems, solvedPuzzles });
 }
 

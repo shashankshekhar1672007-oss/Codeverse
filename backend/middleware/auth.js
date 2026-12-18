@@ -11,7 +11,7 @@ module.exports = async (req, res, next) => {
   const token = header.slice(7);
   try {
     const decoded = jwt.verify(token, jwtSecret);
-    const user = await User.findById(decoded.id);
+    const user = await User.findById(decoded.id).select("-passwordHash").lean();
     if (!user) {
       return res.status(401).json({ error: { message: "User not found", code: "UNAUTHORIZED" } });
     }

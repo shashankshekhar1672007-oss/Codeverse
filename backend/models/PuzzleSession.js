@@ -15,4 +15,5 @@ const puzzleSession = new Schema({
 
 puzzleSession.index({ user: 1, milestone: 1 }, { unique: true });
 puzzleSession.index({ user: 1, puzzleId: 1 }, { unique: true });
+puzzleSession.index({ user: 1, status: 1 });
 module.exports = model("PuzzleSession", puzzleSession);
