@@ -26,7 +26,7 @@ export function ShopItem({ item: rawItem, category, owned, equipped = false, sel
         {item.name}
       </span>
       {item.perk && (
-        <span className="inline-block px-2 py-0.5 rounded bg-ion/15 border border-ion/35 font-mono text-[10px] text-ion">
+        <span className="block font-mono text-[11px] text-ion">
           {item.perk}
         </span>
       )}

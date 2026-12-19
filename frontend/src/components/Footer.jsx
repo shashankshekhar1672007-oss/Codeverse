@@ -58,10 +58,9 @@ export function Footer({ compact = false }) {
               An interactive space-exploration game for mastering data structures and algorithms
               across ten planetary worlds.
             </p>
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded bg-hull/60 border border-starlight/10 font-mono text-[11px] text-mist">
-              <span className="w-1.5 h-1.5 rounded-sm bg-emerald" />
-              <span>10 Star Sectors · 240 Missions · 120 Puzzles</span>
-            </div>
+            <p className="font-mono text-xs text-mist">
+              10 Star Sectors · 240 Missions · 120 Puzzles
+            </p>
           </div>
 
           {/* Primary Navigation */}
@@ -109,17 +108,10 @@ export function Footer({ compact = false }) {
             <h3 className="font-mono text-[11px] uppercase tracking-[0.22em] text-starlight/90">
               Compiler Runtimes
             </h3>
-            <div className="flex flex-wrap gap-2">
-              {LANGUAGES.map((lang) => (
-                <span
-                  key={lang}
-                  className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-hull/70 border border-starlight/10 font-mono text-xs text-starlight/90"
-                >
-                  <Code2 size={12} className="text-ion" aria-hidden="true" />
-                  {lang}
-                </span>
-              ))}
-            </div>
+            <p className="font-mono text-xs text-starlight/90 flex items-center gap-2">
+              <Code2 size={13} className="text-ion shrink-0" aria-hidden="true" />
+              <span>{LANGUAGES.join(" · ")}</span>
+            </p>
             <p className="text-xs text-mist/80 leading-relaxed pt-1">
               Server-isolated Judge0 execution with hidden test suites and atomic XP rewards.
             </p>

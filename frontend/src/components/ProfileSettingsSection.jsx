@@ -67,10 +67,8 @@ export function ProfileSettingsSection({ player }) {
         ariaLabel="Confirm sign out"
       >
         <div className="space-y-4">
-          <div className="flex items-center gap-3">
-            <div className="w-11 h-11 rounded-xl bg-crimson/15 border border-crimson/40 text-crimson flex items-center justify-center shrink-0">
-              <LogOut size={20} aria-hidden="true" />
-            </div>
+          <div className="flex items-center gap-2.5">
+            <LogOut size={18} className="text-crimson shrink-0" aria-hidden="true" />
             <div>
               <p className="telemetry-kicker text-solar-light">Account Session</p>
               <h3 className="display-title text-2xl font-bold text-starlight">Sign Out?</h3>
@@ -94,7 +92,7 @@ export function ProfileSettingsSection({ player }) {
             </button>
             <button
               type="button"
-              className="inline-flex items-center gap-2 rounded-md bg-crimson/20 border border-crimson/60 text-starlight hover:bg-crimson/35 hover:border-crimson px-4 py-2 font-heading text-xs font-semibold transition-all"
+              className="btn-danger py-2 px-4 text-xs"
               onClick={() => {
                 setConfirmSignOut(false);
                 logout();
@@ -111,7 +109,7 @@ export function ProfileSettingsSection({ player }) {
         {/* Settings Panel */}
         <section className="hud-panel p-6 flex flex-col justify-between space-y-5" aria-labelledby="profile-settings-title">
           <div className="space-y-4">
-            <div className="flex items-center justify-between gap-3">
+            <div className="flex items-baseline justify-between gap-3">
               <div>
                 <p className="telemetry-kicker text-ion">
                   <SlidersHorizontal size={14} aria-hidden="true" /> Preferences
@@ -120,23 +118,19 @@ export function ProfileSettingsSection({ player }) {
                   Settings
                 </h2>
               </div>
-              <span
-                className={`px-2.5 py-1 rounded border font-mono text-[11px] uppercase tracking-wider ${
-                  effectiveMuted
-                    ? "bg-void/70 border-starlight/15 text-mist"
-                    : "bg-emerald/10 border-emerald/35 text-emerald"
-                }`}
-              >
-                {effectiveMuted ? "Muted" : `Audio ${volumePct}%`}
+              <span className="font-mono text-xs text-mist">
+                {effectiveMuted ? "Muted" : `Audio · ${volumePct}%`}
               </span>
             </div>
 
-            <div className="p-4 rounded-xl bg-void/70 border border-starlight/10 space-y-4">
+            <div className="p-4 rounded-lg bg-void/70 border border-starlight/10 space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-3">
-                <div className="flex items-center gap-2.5">
-                  <span className="w-9 h-9 rounded-lg bg-ion/15 border border-ion/35 text-ion flex items-center justify-center shrink-0">
-                    {effectiveMuted ? <VolumeX size={17} aria-hidden="true" /> : <Volume2 size={17} aria-hidden="true" />}
-                  </span>
+                <div className="flex items-center gap-3">
+                  {effectiveMuted ? (
+                    <VolumeX size={18} className="text-mist shrink-0" aria-hidden="true" />
+                  ) : (
+                    <Volume2 size={18} className="text-starlight shrink-0" aria-hidden="true" />
+                  )}
                   <div>
                     <p className="font-heading text-sm font-semibold text-starlight">Game Sound Effects</p>
                     <p className="text-xs text-mist">UI clicks, test pass chimes, coins & reward fanfare</p>
@@ -147,7 +141,7 @@ export function ProfileSettingsSection({ player }) {
                   type="button"
                   data-mute-toggle="true"
                   onClick={toggleMute}
-                  className={effectiveMuted ? "btn-airlock py-1.5 px-3.5 text-xs" : "btn-solar py-1.5 px-3.5 text-xs"}
+                  className="btn-airlock py-2 px-4 text-xs"
                   aria-pressed={!effectiveMuted}
                 >
                   {effectiveMuted ? <VolumeX size={14} aria-hidden="true" /> : <Volume2 size={14} aria-hidden="true" />}
@@ -178,7 +172,7 @@ export function ProfileSettingsSection({ player }) {
                     type="button"
                     data-mute-toggle="true"
                     onClick={testAudio}
-                    className="btn-airlock py-1 px-3 text-[11px] shrink-0"
+                    className="btn-airlock py-1.5 px-3.5 text-xs shrink-0"
                   >
                     Test
                   </button>
@@ -195,7 +189,7 @@ export function ProfileSettingsSection({ player }) {
         {/* Account Panel */}
         <section className="hud-panel p-6 flex flex-col justify-between space-y-5" aria-labelledby="profile-account-title">
           <div className="space-y-4">
-            <div className="flex items-center justify-between gap-3">
+            <div className="flex items-baseline justify-between gap-3">
               <div>
                 <p className="telemetry-kicker text-solar-light">
                   <ShieldCheck size={14} aria-hidden="true" /> Session
@@ -204,7 +198,7 @@ export function ProfileSettingsSection({ player }) {
                   Account
                 </h2>
               </div>
-              <span className="px-2.5 py-1 rounded bg-ion/10 border border-starlight/15 font-mono text-[10px] uppercase tracking-wider text-ion">
+              <span className="font-mono text-xs text-mist">
                 {isDemo ? "Demo Explorer" : "Verified"}
               </span>
             </div>
@@ -248,7 +242,7 @@ export function ProfileSettingsSection({ player }) {
             <button
               type="button"
               onClick={() => setConfirmSignOut(true)}
-              className="inline-flex items-center gap-2 rounded-md bg-crimson/15 border border-crimson/45 text-starlight hover:bg-crimson/30 hover:border-crimson px-4 py-2 font-heading text-xs font-semibold transition-all"
+              className="btn-danger py-2 px-4 text-xs"
             >
               <LogOut size={14} aria-hidden="true" />
               <span>Sign Out</span>

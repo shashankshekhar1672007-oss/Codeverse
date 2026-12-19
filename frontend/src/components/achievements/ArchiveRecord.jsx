@@ -68,10 +68,8 @@ export function ArchiveRecord({ item, chapter, recordRef, onReturn }) {
         </p>
         <ArchiveEmblem item={item} size={112} />
         <span
-          className={`inline-flex items-center gap-1.5 font-mono text-[11px] px-3 py-0.5 rounded-full border ${
-            item.unlocked
-              ? "bg-emerald/15 border-emerald/40 text-emerald"
-              : "bg-void/70 border-starlight/15 text-mist"
+          className={`inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-wider ${
+            item.unlocked ? "text-emerald" : "text-mist"
           }`}
         >
           <StateIcon size={12} aria-hidden="true" /> {statusLabel(item)}

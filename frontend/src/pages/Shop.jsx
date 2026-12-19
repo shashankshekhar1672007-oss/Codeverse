@@ -292,7 +292,7 @@ export default function Shop() {
 
                 <ShopArtwork key={selected.id} item={selected} portrait={portrait} locked={!owned} />
                 {selected.perk && (
-                  <p className="px-3 py-1.5 rounded-md bg-ion/10 border border-ion/35 font-mono text-xs text-ion">
+                  <p className="font-mono text-xs text-ion">
                     Perk: {selected.perk}
                   </p>
                 )}

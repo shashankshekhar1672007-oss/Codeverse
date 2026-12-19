@@ -55,15 +55,15 @@ function QuestStatus({ status }) {
   const Seal = catalogueSeals[status] ?? Lock;
   const tone =
     status === "completed"
-      ? "bg-emerald/15 border-emerald/40 text-emerald"
+      ? "text-emerald"
       : status === "available"
-      ? "bg-solar/15 border-solar/40 text-solar-light"
+      ? "text-solar-light"
       : status === "upcoming"
-      ? "bg-ion/15 border-ion/40 text-ion"
-      : "bg-void/70 border-starlight/15 text-mist";
+      ? "text-ion"
+      : "text-mist";
 
   return (
-    <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded border font-mono text-[10px] uppercase tracking-wider shrink-0 ${tone}`}>
+    <span className={`inline-flex items-center gap-1 font-mono text-[11px] uppercase tracking-wider shrink-0 ${tone}`}>
       <Seal size={11} aria-hidden="true" />
       {catalogueLabels[status]}
     </span>
@@ -407,7 +407,7 @@ function PuzzleLobby() {
                     Solved Puzzles
                   </h2>
                 </div>
-                <span className="font-mono text-xs px-2.5 py-1 rounded bg-emerald/15 border border-emerald/35 text-emerald">
+                <span className="font-mono text-xs text-emerald">
                   {completed.length} solved
                 </span>
               </div>

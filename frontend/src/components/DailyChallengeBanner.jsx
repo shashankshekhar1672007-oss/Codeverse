@@ -47,10 +47,8 @@ export function DailyChallengeBanner({ compact = false }) {
     return (
       <Link
         to={mission.unlocked ? `/missions/${mission.id}` : `/islands/${mission.planetId}`}
-        className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-md border font-mono text-xs no-underline transition-colors ${
-          claimedToday
-            ? "bg-emerald/10 border-emerald/35 text-emerald"
-            : "bg-hull/75 border-starlight/15 text-solar-light hover:border-solar/50"
+        className={`btn-airlock py-1.5 px-3 text-xs ${
+          claimedToday ? "text-emerald border-emerald/35" : "text-solar-light"
         }`}
         title={`Daily Challenge: ${cleanGameCopy(mission.title)}`}
       >
@@ -70,17 +68,11 @@ export function DailyChallengeBanner({ compact = false }) {
       }`}
     >
       <div className="space-y-1.5 min-w-0 flex-1">
-        <div className="flex flex-wrap items-center gap-2.5">
-          <span
-            className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded border font-mono text-[10px] uppercase tracking-wider ${
-              claimedToday
-                ? "bg-emerald/10 border-emerald/35 text-emerald"
-                : "bg-solar/10 border-solar/35 text-solar-light"
-            }`}
-          >
+        <div className="flex flex-wrap items-center gap-3">
+          <p className={`telemetry-kicker ${claimedToday ? "text-emerald" : "text-solar-light"}`}>
             <Flame size={12} aria-hidden="true" />
             Daily Challenge · {mission.planetName}
-          </span>
+          </p>
           <span className="inline-flex items-center gap-1 font-mono text-xs text-ion">
             <Sparkles size={12} aria-hidden="true" />
             {streak} Day Streak{multiplier > 1 ? ` (${multiplier}x)` : ""}
@@ -104,7 +96,7 @@ export function DailyChallengeBanner({ compact = false }) {
           <CoinDisplay coins={bonusCoins} size={16} />
         </div>
         {claimedToday ? (
-          <span className="btn-airlock py-2 px-4 text-xs text-emerald border-emerald/40">
+          <span className="inline-flex items-center gap-1.5 font-mono text-xs text-emerald px-2">
             <CheckCircle2 size={14} aria-hidden="true" /> Cleared Today
           </span>
         ) : (

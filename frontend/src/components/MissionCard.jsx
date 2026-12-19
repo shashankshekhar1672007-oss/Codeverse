@@ -50,8 +50,8 @@ export default function MissionCard({ mission, status = "locked" }) {
                 Level {mission.level}: {title}
               </h3>
               {mission.isBoss && (
-                <span className="px-2 py-0.5 rounded bg-crimson/15 border border-crimson/45 font-mono text-[10px] uppercase tracking-wider text-crimson">
-                  Boss
+                <span className="font-mono text-[10px] uppercase tracking-wider text-crimson font-semibold">
+                  · Boss
                 </span>
               )}
             </div>

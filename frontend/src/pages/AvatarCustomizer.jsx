@@ -113,15 +113,11 @@ export default function AvatarCustomizer() {
           </p>
         </div>
 
-        <div className="relative z-10 flex flex-wrap items-center gap-3">
-          <span className="px-3 py-1.5 rounded bg-void/75 border border-starlight/15 font-mono text-xs text-mist">
+        <div className="relative z-10 flex flex-wrap items-center gap-4">
+          <span className="font-mono text-xs text-mist">
             Unlocked: <strong className="text-ion">{unlockedCount}</strong> / {AVATARS.length}
           </span>
-          {user && (
-            <div className="px-3.5 py-1.5 rounded-lg bg-void/80 border border-solar/35">
-              <CoinDisplay coins={coins} size={16} className="text-sm" />
-            </div>
-          )}
+          {user && <CoinDisplay coins={coins} size={16} className="text-sm" />}
         </div>
       </header>
 
@@ -146,12 +142,12 @@ export default function AvatarCustomizer() {
                 </h2>
               </div>
               <span
-                className={`inline-flex items-center gap-1 font-mono text-[11px] px-2.5 py-0.5 rounded border ${
+                className={`inline-flex items-center gap-1 font-mono text-xs uppercase tracking-wider shrink-0 ${
                   isEquipped
-                    ? "bg-emerald/10 border-emerald/35 text-emerald"
+                    ? "text-emerald"
                     : isPreviewUnlocked
-                    ? "bg-ion/10 border-ion/35 text-ion"
-                    : "bg-solar/10 border-solar/35 text-solar-light"
+                    ? "text-ion"
+                    : "text-solar-light"
                 }`}
               >
                 {!isPreviewUnlocked && <Lock size={11} aria-hidden="true" />}

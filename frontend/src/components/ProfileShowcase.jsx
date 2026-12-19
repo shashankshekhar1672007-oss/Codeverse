@@ -38,8 +38,8 @@ export function ProfileShowcase({ player, avatar, equipment, title }) {
               {title || avatar.role || "Space Explorer"}
             </span>
             {isDemo && (
-              <span className="font-mono text-[10px] uppercase tracking-widest px-2 py-0.5 rounded bg-ion/15 border border-ion/40 text-ion">
-                Demo
+              <span className="font-mono text-xs uppercase tracking-wider text-mist">
+                · Demo
               </span>
             )}
           </div>
