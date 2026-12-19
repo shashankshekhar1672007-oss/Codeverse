@@ -148,7 +148,7 @@ export default function Landing() {
           </div>
 
           <p className="font-heading font-medium tracking-wide max-w-2xl mx-auto text-base sm:text-lg text-starlight/90 leading-relaxed pt-1">
-            Chart 10 planetary worlds through code — solve algorithms, beat boss trials, and level up your explorer.
+            Code your way across 10 worlds, beat boss levels, and upgrade your explorer.
           </p>
 
           <div className="flex flex-wrap items-center justify-center gap-4 pt-3">
