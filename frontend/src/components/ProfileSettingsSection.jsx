@@ -94,7 +94,7 @@ export function ProfileSettingsSection({ player }) {
             </button>
             <button
               type="button"
-              className="inline-flex items-center gap-2 rounded-lg bg-crimson/20 border border-crimson/60 text-starlight hover:bg-crimson/35 hover:border-crimson px-4 py-2 font-heading text-xs font-semibold transition-all"
+              className="inline-flex items-center gap-2 rounded-md bg-crimson/20 border border-crimson/60 text-starlight hover:bg-crimson/35 hover:border-crimson px-4 py-2 font-heading text-xs font-semibold transition-all"
               onClick={() => {
                 setConfirmSignOut(false);
                 logout();
@@ -248,7 +248,7 @@ export function ProfileSettingsSection({ player }) {
             <button
               type="button"
               onClick={() => setConfirmSignOut(true)}
-              className="inline-flex items-center gap-2 rounded-lg bg-crimson/15 border border-crimson/45 text-starlight hover:bg-crimson/30 hover:border-crimson px-4 py-2 font-heading text-xs font-semibold transition-all"
+              className="inline-flex items-center gap-2 rounded-md bg-crimson/15 border border-crimson/45 text-starlight hover:bg-crimson/30 hover:border-crimson px-4 py-2 font-heading text-xs font-semibold transition-all"
             >
               <LogOut size={14} aria-hidden="true" />
               <span>Sign Out</span>

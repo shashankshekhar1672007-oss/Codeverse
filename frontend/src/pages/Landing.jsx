@@ -157,7 +157,7 @@ export default function Landing() {
               <span>{isAuthenticated ? "Open Star Map" : "Get Started"}</span>
               <ArrowRight size={16} aria-hidden="true" />
             </Link>
-            <a href="#planetary-atlas" className="btn-orbit-pill py-3 px-6 text-sm">
+            <a href="#planetary-atlas" className="btn-orbit-pill px-7 py-3 text-sm">
               <span>Preview Planets</span>
               <ArrowDown size={15} aria-hidden="true" />
             </a>

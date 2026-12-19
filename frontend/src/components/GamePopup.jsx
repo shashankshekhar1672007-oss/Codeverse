@@ -67,7 +67,7 @@ export function GamePopup({
                 type="button"
                 onClick={onClose}
                 aria-label="Close popup"
-                className="absolute top-3.5 right-3.5 z-20 w-8 h-8 rounded-full bg-void/75 border border-starlight/15 text-mist hover:text-starlight hover:border-starlight/35 flex items-center justify-center transition-colors"
+                className="absolute top-3.5 right-3.5 z-20 w-8 h-8 rounded-md bg-void/75 border border-starlight/15 text-mist hover:text-starlight hover:border-starlight/35 flex items-center justify-center transition-colors"
               >
                 <X size={15} aria-hidden="true" />
               </button>

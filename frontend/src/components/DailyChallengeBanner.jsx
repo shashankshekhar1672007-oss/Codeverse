@@ -47,7 +47,7 @@ export function DailyChallengeBanner({ compact = false }) {
     return (
       <Link
         to={mission.unlocked ? `/missions/${mission.id}` : `/islands/${mission.planetId}`}
-        className={`inline-flex items-center gap-2 px-3 py-1.5 rounded border font-mono text-xs no-underline transition-colors ${
+        className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-md border font-mono text-xs no-underline transition-colors ${
           claimedToday
             ? "bg-emerald/10 border-emerald/35 text-emerald"
             : "bg-hull/75 border-starlight/15 text-solar-light hover:border-solar/50"

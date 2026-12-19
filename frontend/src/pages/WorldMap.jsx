@@ -124,7 +124,7 @@ export default function WorldMap() {
           <span className="font-heading font-semibold text-sm sm:text-base text-starlight/85 group-hover:text-solar-light transition-colors hidden sm:block">
             {prevPlanet.name}
           </span>
-          <span className="w-10 h-10 rounded-full bg-void/70 border border-starlight/25 backdrop-blur-md flex items-center justify-center text-starlight group-hover:border-solar group-hover:bg-solar/20 transition-all">
+          <span className="w-10 h-10 rounded-md bg-void/70 border border-starlight/20 backdrop-blur-md flex items-center justify-center text-starlight group-hover:border-solar group-hover:bg-hull/80 transition-colors">
             <ArrowLeft size={16} aria-hidden="true" />
           </span>
         </button>
@@ -142,7 +142,7 @@ export default function WorldMap() {
           <span className="font-heading font-semibold text-sm sm:text-base text-starlight/85 group-hover:text-solar-light transition-colors hidden sm:block">
             {nextPlanet.name}
           </span>
-          <span className="w-10 h-10 rounded-full bg-void/70 border border-starlight/25 backdrop-blur-md flex items-center justify-center text-starlight group-hover:border-solar group-hover:bg-solar/20 transition-all">
+          <span className="w-10 h-10 rounded-md bg-void/70 border border-starlight/20 backdrop-blur-md flex items-center justify-center text-starlight group-hover:border-solar group-hover:bg-hull/80 transition-colors">
             <ArrowRight size={16} aria-hidden="true" />
           </span>
         </button>
@@ -229,7 +229,7 @@ export default function WorldMap() {
                   type="button"
                   onClick={() => setActiveIndex(idx)}
                   title={`${p.name} (${p.topic})`}
-                  className={`px-2.5 py-1 rounded font-mono text-[10px] uppercase tracking-wider border transition-colors ${
+                  className={`px-2.5 py-1 rounded-md font-mono text-[10px] uppercase tracking-wider border transition-colors ${
                     isSelected
                       ? "bg-hull-light border-solar/70 text-solar-light"
                       : pProg.isCompleted
