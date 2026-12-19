@@ -15,7 +15,7 @@ Local `127.0.0.1:27017` is for development on this machine only. For cloud hosti
    cd backend
    npm run seed
    ```
-   Verify all 10 islands and 87 validated missions at any time with:
+   Verify all 10 islands and 240 validated missions at any time with:
    ```bash
    npm run seed:status
    ```
@@ -53,4 +53,4 @@ npm run judge:smoke
 - Output directory: `dist`
 - Environment variable (when frontend & backend are on separate domains):
   - `VITE_API_URL=https://api.codeverse.yourdomain.com/api`
-- Make sure SPA fallback rewrites (`/* -> /index.html`) are configured on your static host so direct navigation to `/login`, `/dashboard`, `/map`, and `/missions/:id` does not 404.
+- Make sure SPA fallback rewrites (`/* -> /index.html`) are configured on your static host so direct navigation to `/login`, `/profile`, `/map`, and `/missions/:id` does not 404.
