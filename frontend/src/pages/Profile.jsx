@@ -7,6 +7,7 @@ import { ProfileActivity } from "../components/ProfileActivity.jsx";
 import { ProfileHonours } from "../components/ProfileHonours.jsx";
 import { ProfileInventory } from "../components/ProfileInventory.jsx";
 import { ProfileShowcase } from "../components/ProfileShowcase.jsx";
+import { ProfileSettingsSection } from "../components/ProfileSettingsSection.jsx";
 import { resolveAvatar } from "../data/avatars.js";
 import { useAuth } from "../hooks/useAuth.js";
 import { equipAvatarItem, getProfileJournal } from "../services/gameService.js";
@@ -164,6 +165,7 @@ export default function Profile() {
       </div>
       <PlanetSectorsGrid expeditions={journal.expeditions} />
       <ProfileActivity activity={journal.activity} />
+      <ProfileSettingsSection player={player} />
     </section>
   );
 }

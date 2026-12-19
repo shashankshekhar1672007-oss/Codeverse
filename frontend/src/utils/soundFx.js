@@ -1,4 +1,5 @@
 const MUTE_KEY = "codeverse_sound_muted";
+const VOLUME_KEY = "codeverse_sound_volume";
 
 let audioCtx = null;
 let engineCleanup = null;
@@ -17,6 +18,21 @@ export function setSoundMuted(muted) {
   if (typeof localStorage !== "undefined") {
     localStorage.setItem(MUTE_KEY, muted ? "1" : "0");
   }
+}
+
+export function getSoundVolume() {
+  if (typeof localStorage === "undefined") return 1;
+  const raw = Number(localStorage.getItem(VOLUME_KEY));
+  if (!Number.isFinite(raw) || localStorage.getItem(VOLUME_KEY) === null) return 1;
+  return Math.max(0, Math.min(1, raw));
+}
+
+export function setSoundVolume(value) {
+  const clamped = Math.max(0, Math.min(1, Number(value) || 0));
+  if (typeof localStorage !== "undefined") {
+    localStorage.setItem(VOLUME_KEY, String(clamped));
+  }
+  return clamped;
 }
 
 function getOrCreateContext() {
@@ -43,7 +59,8 @@ export async function unlockAudio() {
 }
 
 async function playSequence(notes) {
-  if (isSoundMuted()) return;
+  const masterGain = getSoundVolume();
+  if (isSoundMuted() || masterGain <= 0) return;
   const ctx = await unlockAudio();
   if (!ctx) return;
 
@@ -59,6 +76,7 @@ async function playSequence(notes) {
         delay = 0,
       } = note;
 
+      const scaledVolume = Math.max(0.002, Math.min(0.32, volume * masterGain));
       const start = base + delay;
       const osc = ctx.createOscillator();
       const gain = ctx.createGain();
@@ -70,7 +88,7 @@ async function playSequence(notes) {
       }
 
       gain.gain.setValueAtTime(0.001, start);
-      gain.gain.linearRampToValueAtTime(volume, start + 0.012);
+      gain.gain.linearRampToValueAtTime(scaledVolume, start + 0.012);
       gain.gain.exponentialRampToValueAtTime(0.0001, start + duration);
 
       osc.connect(gain);

@@ -1,10 +1,9 @@
-import { useLayoutEffect, useRef, useState } from "react";
+import { useLayoutEffect, useRef } from "react";
 import { NavLink, Link } from "react-router-dom";
 import { motion } from "motion/react";
-import { Award, LogOut, Orbit, Radio, ShoppingBag, User, Users, Volume2, VolumeX } from "lucide-react";
+import { Award, Orbit, Radio, ShoppingBag, User, Users } from "lucide-react";
 import { useAuth } from "../hooks/useAuth.js";
 import { CodeverseBrand } from "./CodeverseBrand.jsx";
-import { isSoundMuted, setSoundMuted, soundFx } from "../utils/soundFx.js";
 
 const links = [
   { to: "/map", label: "Star Map", Icon: Orbit },
@@ -16,16 +15,8 @@ const links = [
 ];
 
 export default function Navbar() {
-  const { isAuthenticated, logout } = useAuth();
-  const [muted, setMuted] = useState(() => isSoundMuted());
+  const { isAuthenticated } = useAuth();
   const headerRef = useRef(null);
-
-  function toggleAudio() {
-    const next = !muted;
-    setMuted(next);
-    setSoundMuted(next);
-    if (!next) soundFx.coin();
-  }
 
   useLayoutEffect(() => {
     const root = document.documentElement;
@@ -84,27 +75,6 @@ export default function Navbar() {
                 )}
               </NavLink>
             ))}
-            <span className="hidden sm:block h-4 w-px bg-starlight/10 mx-1" aria-hidden="true" />
-            <button
-              type="button"
-              data-mute-toggle="true"
-              onClick={toggleAudio}
-              aria-label={muted ? "Unmute sound effects" : "Mute sound effects"}
-              title={muted ? "Unmute sound" : "Mute sound"}
-              className="inline-flex items-center justify-center px-2 py-1.5 rounded-md text-mist hover:text-ion hover:bg-hull/60 border border-transparent transition-all"
-            >
-              {muted ? <VolumeX size={15} aria-hidden="true" /> : <Volume2 size={15} aria-hidden="true" />}
-            </button>
-            <button
-              type="button"
-              onClick={logout}
-              aria-label="Sign Out"
-              title="Sign Out"
-              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md font-heading text-xs sm:text-sm text-mist hover:text-crimson hover:bg-crimson/10 border border-transparent transition-all whitespace-nowrap"
-            >
-              <LogOut size={15} aria-hidden="true" />
-              <span className="hidden xl:inline">Sign Out</span>
-            </button>
           </div>
         ) : (
           <div className="flex items-center gap-2.5">

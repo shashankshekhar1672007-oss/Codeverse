@@ -15,7 +15,7 @@ An interactive space-exploration coding game for mastering **Data Structures & A
 - **60 Logic Puzzles**: Every 2 solved coding missions unlock a bonus interactive puzzle across 6 challenge mechanics (*Logic Board*, *Order Builder*, *Cipher Decoder*, *Grid Path*, *Memory Lab*, and *Code Fix*) with saved drafts and progressive hints.
 - **10 Hierarchical Space Explorers**: Explorers `EXP-01` (`Astra Vega`) and `EXP-02` (`Orion Hale`) are unlocked by default, while `EXP-03` through `EXP-10` (`Lyra Solis` up to `Aetherion Prime`) unlock progressively using earned Star Credits (`120`–`1500` Coins).
 - **Gear Shop, Space Drone Perks & Profile Gear Locker**: Purchase **22 cosmetic items** across **Visor Frames** (7), **Orbital Backdrops** (7), and **Space Drones** (8) — equipped Space Drones grant active `+5%` to `+25%` Star Credit gameplay bonuses — with strict one-time purchase protection and live equip/remove from **Gear Shop** or **Profile → Gear Locker**.
-- **Procedural Web Audio SFX & Badges**: Built-in Web Audio API synthesizer (`click`, `pass`, `error`, `coin`, `fanfare`) with Navbar mute toggle, plus **13 badges** earned purely through gameplay milestones.
+- **Procedural Web Audio SFX & Badges**: Built-in Web Audio API synthesizer (`click`, `pass`, `error`, `coin`, `fanfare`) with audio mute/volume controls and confirmed account sign-out on **Profile → Settings & Account**, plus **13 badges** earned purely through gameplay milestones.
 - **Offline Demo Mode**: Try the full explorer experience offline (`AstraVega`), including Daily Challenges, Star Ratings, Submission History, and Drone Perks, directly from the Sign In page without backend credentials.
 
 ---
