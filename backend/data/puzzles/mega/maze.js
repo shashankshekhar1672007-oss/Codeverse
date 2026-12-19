@@ -99,7 +99,7 @@ module.exports = [
   }),
   maze({
     island: 8, id: "lexis-token-maze", title: "Lexis Cipher Corridor", tier: "Hard", tags: ["Strings", "Weighted BFS", "Checkpoints"],
-    story: "Lexis-9 guards exit X behind a heavy static field (~ = 4) and locked gate A while storing glyph token C below.",
+    story: "Lexis guards exit X behind a heavy static field (~ = 4) and locked gate A while storing glyph token C below.",
     objective: "Activate a, collect C, and reach X with minimum energy.",
     grid: ["S.a~X", ".#A#.", "C...."], switches: { a: 1 }, gates: { A: 1 }, checkpoints: { C: 2 }, required: 3, weights: { "~": 4 }, budget: 16, cost: 12,
     hints: [

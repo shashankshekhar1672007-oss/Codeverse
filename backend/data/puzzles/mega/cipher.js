@@ -115,7 +115,7 @@ module.exports = [
   }),
   cipher({
     island: 8, id: "lexis-spindle-cipher", title: "Canopy Spindle Cipher", tier: "Expert", tags: ["Strings", "Permutations", "Transposition"],
-    story: "Lexis-9 winds three-row canopies using a stride-cycle loom visiting rows 0, 2, 1 per column.",
+    story: "Lexis winds three-row canopies using a stride-cycle loom visiting rows 0, 2, 1 per column.",
     objective: "Calibrate the wheel and follow row order 0 → 2 → 1 in each column.",
     alphabet: "STRINGAP", alignment: 3, rows: ["STRI", "NGSA", "PARS"], mode: "stride-cycles", stride: 8,
     reading: "In every column from left to right, read top row, bottom row, then middle row.",

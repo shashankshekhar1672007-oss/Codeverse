@@ -349,7 +349,7 @@ print(best)`,
     {
       title: "Count Palindromic Echoes",
       treasure: "Resonance Echo Counter",
-      intro: "Every palindromic substring — even single letters and overlapping mirrors — creates an acoustic echo in Lexis-9's canopy.",
+      intro: "Every palindromic substring — even single letters and overlapping mirrors — creates an acoustic echo in Lexis's canopy.",
       statement: "Given lowercase string s, count total nonempty contiguous palindromic substrings.",
       input: "One string s.",
       output: "One integer: total palindromic substrings.",

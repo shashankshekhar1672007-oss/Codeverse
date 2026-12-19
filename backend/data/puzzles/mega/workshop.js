@@ -165,7 +165,7 @@ module.exports = [
   }),
   workshop({
     island: 8, id: "lexis-buffer-patch", title: "Token Buffer Patch", tier: "Medium", tags: ["Arrays", "String buffer", "Search"],
-    story: "Lexis-9 repairs code buffer [8, 1, 8, 5] into [1, 8, 9, 5] while tracking index shifts of code 8.",
+    story: "Lexis repairs code buffer [8, 1, 8, 5] into [1, 8, 9, 5] while tracking index shifts of code 8.",
     objective: "Match [1, 8, 9, 5] and log [0, 8, 1, -1] in 6 operations.",
     type: "array", initial: [8, 1, 8, 5], target: [1, 8, 9, 5], observations: [0, 8, 1, -1], limit: 6,
     rules: "Delete at index 0 shifts remaining indices left by 1.",

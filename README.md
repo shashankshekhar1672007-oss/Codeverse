@@ -25,7 +25,7 @@ An interactive space-exploration coding game for mastering **Data Structures & A
 | Sector | Planet | DSA Topic | Missions |
 | :--- | :--- | :--- | :--- |
 | `SEC-01` | **Indexia Prime** | Arrays | 24 Levels |
-| `SEC-02` | **Lexis-9** | Strings | 24 Levels |
+| `SEC-02` | **Lexis** | Strings | 24 Levels |
 | `SEC-03` | **Nexa Chain** | Linked Lists | 24 Levels |
 | `SEC-04` | **Chrono-Well** | Stacks & Queues | 24 Levels |
 | `SEC-05` | **Aurelia Drift** | Sorting | 24 Levels |

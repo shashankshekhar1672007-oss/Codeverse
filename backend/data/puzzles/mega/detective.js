@@ -195,7 +195,7 @@ module.exports = [
   }),
   detective({
     island: 8, id: "lexis-prefix-border", title: "KMP Prefix Border", tier: "Expert", tags: ["Strings", "KMP", "Prefix function"],
-    story: "Signal decoder Lexis-9 built the zero-based KMP prefix array pi[0..7] for pattern 'ABABACAB', where pi[i] is the length of the longest proper prefix equal to a suffix of s[0..i].",
+    story: "Signal decoder Lexis built the zero-based KMP prefix array pi[0..7] for pattern 'ABABACAB', where pi[i] is the length of the longest proper prefix equal to a suffix of s[0..i].",
     objective: "Verify the complete prefix array, the final border length pi[7], and relay.",
     columns: ["Prefix Array", "Final Border", "Relay"], suspect: "soren",
     suspects: [

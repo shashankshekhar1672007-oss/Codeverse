@@ -169,7 +169,7 @@ module.exports = [
   }),
   arrangement({
     island: 8, id: "kmp-loom-bay", title: "Lexis Pattern Bench", tier: "Medium", tags: ["Strings", "Automaton", "DAG"],
-    story: "Lexis-9 builds its pattern matcher from tokenizer, LPS builder, and stream scanner in sequence.",
+    story: "Lexis builds its pattern matcher from tokenizer, LPS builder, and stream scanner in sequence.",
     objective: "Assemble all four required decoder units in 9 energy.",
     energy: 9, value: 0,
     items: [

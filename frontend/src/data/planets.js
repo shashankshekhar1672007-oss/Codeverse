@@ -28,7 +28,7 @@ export const PLANETS = [
   {
     id: "stringwood-forest",
     sectorCode: "SEC-02",
-    name: "Lexis-9",
+    name: "Lexis",
     subtitle: "Bioluminescent Signal Moon",
     topic: "Strings",
     tagline: "Ciphered Canopy Transmissions",

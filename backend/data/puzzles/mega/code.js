@@ -148,7 +148,7 @@ module.exports = [
   }),
   code({
     island: 8, id: "rabin-karp-roll", title: "Rolling Hash Shift", tier: "Hard", tags: ["Strings", "Rolling hash", "Sliding window"],
-    story: "Lexis-9 hashes length-2 digit substrings using base 10 without recomputing from scratch: drop the leading digit multiplied by base^(m-1), shift left by base, and add incoming digit.",
+    story: "Lexis hashes length-2 digit substrings using base 10 without recomputing from scratch: drop the leading digit multiplied by base^(m-1), shift left by base, and add incoming digit.",
     objective: "Fix the rolling shift formula and trace window hashes on '3142'.",
     template: "s = [3, 1, 4, 2], base = 10, m = 2\nh = 31   // for '31'\nTo slide window from index i to i+1:\n    h = (h - [1]) * [2] + [3]\nCompute hashes for '14' and '42'.",
     choices: [

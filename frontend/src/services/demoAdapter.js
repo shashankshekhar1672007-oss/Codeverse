@@ -114,7 +114,7 @@ const DEMO_PUZZLES = [
     coins: 60,
     minutes: 6,
     milestone: 4,
-    story: "Intercepted orbital telemetry arrived in reverse packet order from Lexis-9. Calibrate the frequency ring and decode the command.",
+    story: "Intercepted orbital telemetry arrived in reverse packet order from Lexis. Calibrate the frequency ring and decode the command.",
     objective: "Rotate the dial so ⬡ aligns with D, map the glyphs, and enter the decoded phrase.",
     instructions: "Rotate the inner ring to align ⬡ → D, map each symbol, then read the packets from bottom to top.",
     tags: ["strings", "cipher"],
