@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
+import { createExplorerSatellite } from "../three/explorerSatellite.js";
 import {
   createAtmosphereHaloMaterial,
   createAtmosphereMaterial,
@@ -59,23 +60,10 @@ export function GalaxyAtlas3D({ planets, activeIndex, onSelectIndex }) {
     const haloGeo = new THREE.SphereGeometry(1.88, 44, 32);
     const moonGeo = new THREE.SphereGeometry(0.14, 18, 14);
     const moonMat = new THREE.MeshStandardMaterial({ color: 0xcbd5e1, roughness: 0.9 });
-    const shipGeo = new THREE.OctahedronGeometry(0.11, 0);
-    const shipMat = new THREE.MeshStandardMaterial({
-      color: 0xfbbf24,
-      emissive: 0xf59e0b,
-      emissiveIntensity: 0.75,
-      metalness: 0.65,
-      roughness: 0.25,
-    });
-    const shipRingGeo = new THREE.TorusGeometry(0.19, 0.015, 8, 28);
-    const shipRingMat = new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.85 });
-    const shipBeacon = new THREE.Group();
-    shipBeacon.add(new THREE.Mesh(shipGeo, shipMat));
-    const shipHalo = new THREE.Mesh(shipRingGeo, shipRingMat);
-    shipHalo.rotation.x = Math.PI / 2.4;
-    shipBeacon.add(shipHalo);
+    disposables.push(sphereGeo, limbGeo, haloGeo, moonGeo, moonMat);
+    const satellite = createExplorerSatellite(disposables);
+    const shipBeacon = satellite.root;
     scene.add(shipBeacon);
-    disposables.push(sphereGeo, limbGeo, haloGeo, moonGeo, moonMat, shipGeo, shipMat, shipRingGeo, shipRingMat);
 
     const entries = planets.map((planet, index) => {
       const root = new THREE.Group();
@@ -288,8 +276,12 @@ export function GalaxyAtlas3D({ planets, activeIndex, onSelectIndex }) {
         shipBeacon.position.x += (tx - shipBeacon.position.x) * 0.08;
         shipBeacon.position.y += (ty - shipBeacon.position.y) * 0.08;
         shipBeacon.position.z += (tz - shipBeacon.position.z) * 0.08;
-        shipBeacon.rotation.y = -orbitAngle + Math.PI / 2;
-        shipHalo.rotation.z += 0.03;
+        shipBeacon.rotation.y = -orbitAngle;
+        shipBeacon.rotation.x = Math.sin(clock * 1.4) * 0.08;
+        satellite.solarBoom.rotation.x = 0.38 + Math.sin(clock * 0.8) * 0.14;
+        const pulse = 0.85 + 0.2 * Math.sin(clock * 5.2);
+        satellite.thrusterCore.scale.setScalar(pulse);
+        satellite.beaconOrb.scale.setScalar(0.85 + 0.25 * Math.sin(clock * 3.5));
       }
 
       renderer.render(scene, camera);
