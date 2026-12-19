@@ -14,6 +14,8 @@ async function evaluate({ code, language, tests, limits, validator = "exact", ex
   const results = [];
   if (!compare || !Array.isArray(tests) || !tests.length || tests.length > 100) return { verdict: INTERNAL, passed: false, results };
   const deadline = Date.now() + 180000;
+  let maxTimeMs = null;
+  let maxMemoryKb = null;
   for (const test of tests) {
     let result, verdict;
     try {
@@ -25,6 +27,17 @@ async function evaluate({ code, language, tests, limits, validator = "exact", ex
         if (!custom && compare({ actual: result.stdout ?? "", expected: test.expectedOutput, input: test.input }) !== true) verdict = "Wrong Answer";
       }
     } catch { verdict = INTERNAL; }
+    if (verdict !== INTERNAL) {
+      const parsedTime = Number(result?.time);
+      if (Number.isFinite(parsedTime)) {
+        const ms = Math.round(parsedTime * 1000);
+        maxTimeMs = maxTimeMs === null ? ms : Math.max(maxTimeMs, ms);
+      }
+      const parsedMem = Number(result?.memory);
+      if (Number.isFinite(parsedMem)) {
+        maxMemoryKb = maxMemoryKb === null ? parsedMem : Math.max(maxMemoryKb, parsedMem);
+      }
+    }
     // Hidden output can echo secret inputs. Suppress stdout, stderr and diagnostics.
     const entry = { verdict, hidden: Boolean(test.hidden) };
     if (!test.hidden && verdict !== INTERNAL) Object.assign(entry, {
@@ -32,8 +45,8 @@ async function evaluate({ code, language, tests, limits, validator = "exact", ex
       time: result?.time ?? null, memory: result?.memory ?? null,
     });
     results.push(entry);
-    if (verdict !== "Accepted") return { verdict, passed: false, results };
+    if (verdict !== "Accepted") return { verdict, passed: false, results, maxTimeMs, maxMemoryKb };
   }
-  return { verdict: custom ? "Executed" : "Accepted", passed: !custom, results };
+  return { verdict: custom ? "Executed" : "Accepted", passed: !custom, results, maxTimeMs, maxMemoryKb };
 }
 module.exports = { evaluate, executionVerdict, INTERNAL };

@@ -9,7 +9,7 @@ router.use("/missions", require("./missionRoutes"));
 router.use("/submissions", require("./submissionRoutes"));
 router.use("/shop", require("./shopRoutes"));
 router.use("/achievements", require("./achievementRoutes"));
-
+router.use("/daily", require("./dailyRoutes"));
 router.use("/puzzles", require("./puzzleRoutes"));
 
 module.exports = router;

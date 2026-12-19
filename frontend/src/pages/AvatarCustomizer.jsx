@@ -12,6 +12,7 @@ import { getLatestEarnedBadge } from "../data/cosmicAchievements.js";
 import { EQUIPMENT_SLOTS, useAvatarItems } from "../hooks/useAvatarItems.js";
 import { useAuth } from "../hooks/useAuth.js";
 import { equipAvatar, unlockExplorer } from "../services/gameService.js";
+import { soundFx } from "../utils/soundFx.js";
 
 export default function AvatarCustomizer() {
   const { user, token, setUser, profileError } = useAuth();
@@ -59,6 +60,7 @@ export default function AvatarCustomizer() {
       if (localStorage.getItem("codeverse_token") !== token) return;
       setUser(updated);
       setUnlockedExplorer(preview);
+      soundFx.fanfare();
       setNotice(`${preview.name} unlocked and set as active explorer.`);
     } catch (failure) {
       setError(failure.message || "Could not unlock this explorer.");

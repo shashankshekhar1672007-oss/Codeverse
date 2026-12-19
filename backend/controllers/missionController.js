@@ -3,3 +3,4 @@ const service = require("../services/missionService");
 
 exports.getOne = asyncHandler(async (req, res) => res.json({ data: await service.getMission(req.user._id, req.params.id) }));
 exports.editorial = asyncHandler(async (req, res) => res.json({ data: await service.getEditorial(req.user._id, req.params.id) }));
+exports.history = asyncHandler(async (req, res) => res.json({ data: await service.getMissionHistory(req.user._id, req.params.id) }));

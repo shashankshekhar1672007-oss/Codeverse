@@ -25,6 +25,11 @@ export function ShopItem({ item: rawItem, category, owned, equipped = false, sel
       <span className="block font-heading font-semibold text-base text-starlight leading-tight">
         {item.name}
       </span>
+      {item.perk && (
+        <span className="inline-block px-2 py-0.5 rounded bg-ion/15 border border-ion/35 font-mono text-[10px] text-ion">
+          {item.perk}
+        </span>
+      )}
       <span className="block text-xs text-mist leading-snug line-clamp-2">{item.description}</span>
       <span className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-starlight/10">
         <CoinDisplay coins={item.price} size={15} />

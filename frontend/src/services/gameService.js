@@ -4,6 +4,8 @@ export const getIslands = () => api.get("/islands");
 export const getIsland = (id) => api.get(`/islands/${id}`);
 export const getMission = (id) => api.get(`/missions/${id}`);
 export const getEditorial = (id) => api.get(`/missions/${id}/editorial`);
+export const getMissionHistory = (id) => api.get(`/missions/${id}/history`);
+export const getDailyChallenge = () => api.get("/daily");
 export const runCode = ({ missionId, language, code, input }) => api.post("/submissions/run", { missionId, language, code, ...(input !== undefined ? { input } : {}) });
 export const submitCode = ({ missionId, language, code }) => api.post("/submissions", { missionId, language, code });
 export const getShopItems = () => api.get("/shop/items");

@@ -103,48 +103,56 @@ const COSMETIC_OVERRIDES = {
     description: "Autonomous white-and-gold night optics drone with silent ion thrusters.",
     asset: "/assets/accessories/space/little-owl.jpg",
     slotLabel: "Space Drone",
+    perk: "+5% Star Credits per mission",
   },
   fox: {
     name: "Solaris Fox Drone",
     description: "Agile amber-titanium surface scout equipped with a telemetry visor.",
     asset: "/assets/accessories/space/explorer-fox.jpg",
     slotLabel: "Space Drone",
+    perk: "+8% Star Credits per mission",
   },
   raven: {
     name: "Void Raven Probe",
     description: "Obsidian deep-void reconnaissance drone tuned for anomaly sweeps.",
     asset: "/assets/accessories/space/tiny-raven.jpg",
     slotLabel: "Space Drone",
+    perk: "+10% Star Credits per mission",
   },
   falcon: {
     name: "Aether Falcon Interceptor",
     description: "Supersonic cyan-and-titanium orbital falcon drone with vector wings and targeting optics.",
     asset: "/assets/accessories/space/aether-falcon.svg",
     slotLabel: "Space Drone",
+    perk: "+12% Star Credits per mission",
   },
   lynx: {
     name: "Quantum Lynx Sentinel",
     description: "Stealth obsidian-and-emerald reconnaissance cat drone with neon optical sensors.",
     asset: "/assets/accessories/space/quantum-lynx.svg",
     slotLabel: "Space Drone",
+    perk: "+15% Star Credits per mission",
   },
   mantis: {
     name: "Helios Mantis Automaton",
     description: "Gilded gold-and-amber orbital repair drone powered by a glowing solar reactor core.",
     asset: "/assets/accessories/space/helios-mantis.svg",
     slotLabel: "Space Drone",
+    perk: "+18% Star Credits per mission",
   },
   phoenix: {
     name: "Nebula Phoenix Courier",
     description: "Radiant crimson-and-gold plasma-winged flagship messenger drone.",
     asset: "/assets/accessories/space/nebula-phoenix.svg",
     slotLabel: "Space Drone",
+    perk: "+22% Star Credits per mission",
   },
   manta: {
     name: "Singularity Manta Core",
     description: "Mythic obsidian-and-prismatic AI manta companion ringed by holographic gyroscopes.",
     asset: "/assets/accessories/space/singularity-manta.svg",
     slotLabel: "Space Drone",
+    perk: "+25% Star Credits per mission",
   },
 };
 
@@ -176,6 +184,7 @@ export function presentCosmetic(item) {
     description: override.description,
     cosmicAsset: override.asset ?? item.asset ?? null,
     slotLabel: override.slotLabel,
+    ...(override.perk ? { perk: override.perk } : {}),
   };
 }
 

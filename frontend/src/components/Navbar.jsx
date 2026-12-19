@@ -1,9 +1,10 @@
-import { useLayoutEffect, useRef } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import { NavLink, Link } from "react-router-dom";
 import { motion } from "motion/react";
-import { Award, LogOut, Orbit, Radio, ShoppingBag, User, Users } from "lucide-react";
+import { Award, LogOut, Orbit, Radio, ShoppingBag, User, Users, Volume2, VolumeX } from "lucide-react";
 import { useAuth } from "../hooks/useAuth.js";
 import { CodeverseBrand } from "./CodeverseBrand.jsx";
+import { isSoundMuted, setSoundMuted, soundFx } from "../utils/soundFx.js";
 
 const links = [
   { to: "/map", label: "Star Map", Icon: Orbit },
@@ -16,7 +17,15 @@ const links = [
 
 export default function Navbar() {
   const { isAuthenticated, logout } = useAuth();
+  const [muted, setMuted] = useState(() => isSoundMuted());
   const headerRef = useRef(null);
+
+  function toggleAudio() {
+    const next = !muted;
+    setMuted(next);
+    setSoundMuted(next);
+    if (!next) soundFx.click();
+  }
 
   useLayoutEffect(() => {
     const root = document.documentElement;
@@ -76,6 +85,15 @@ export default function Navbar() {
               </NavLink>
             ))}
             <span className="hidden sm:block h-4 w-px bg-starlight/10 mx-1" aria-hidden="true" />
+            <button
+              type="button"
+              onClick={toggleAudio}
+              aria-label={muted ? "Unmute sound effects" : "Mute sound effects"}
+              title={muted ? "Unmute sound" : "Mute sound"}
+              className="inline-flex items-center justify-center px-2 py-1.5 rounded-md text-mist hover:text-ion hover:bg-hull/60 border border-transparent transition-all"
+            >
+              {muted ? <VolumeX size={15} aria-hidden="true" /> : <Volume2 size={15} aria-hidden="true" />}
+            </button>
             <button
               type="button"
               onClick={logout}

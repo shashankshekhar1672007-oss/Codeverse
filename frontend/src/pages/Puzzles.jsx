@@ -18,6 +18,7 @@ import { GamePopup } from "../components/GamePopup.jsx";
 import CoinDisplay from "../components/CoinDisplay.jsx";
 import { cleanGameCopy } from "../data/cosmicMissions.js";
 import { presentAchievement } from "../data/cosmicAchievements.js";
+import { soundFx } from "../utils/soundFx.js";
 
 const modes = {
   detective: ["Logic Board", "Clue Comparison", DetectiveBoard],
@@ -474,6 +475,7 @@ function PuzzleRoom({ id }) {
 
   useEffect(() => {
     if (row?.status === "completed" && row?.awarded > 0) {
+      soundFx.fanfare();
       setSolvedPopupOpen(true);
     }
   }, [row?.status, row?.awarded]);

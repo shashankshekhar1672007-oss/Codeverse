@@ -1,16 +1,18 @@
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { AnimatePresence, motion } from "motion/react";
-import { ArrowLeft, ArrowRight, CheckCircle2, Layers, Lock, Orbit, Rocket, X } from "lucide-react";
+import { ArrowLeft, ArrowRight, CheckCircle2, Layers, Lock, Orbit, Rocket, Shuffle, X } from "lucide-react";
 import { GalaxyAtlas3D } from "../components/GalaxyAtlas3D.jsx";
 import { PLANETS } from "../data/planets.js";
 import { getActivePlanet } from "../game/explorerPosition.js";
 import { getIslandProgress, useProgression } from "../game/progression.js";
-import { getIsland } from "../services/gameService.js";
+import { getIsland, getIslands } from "../services/gameService.js";
 import CoinDisplay from "../components/CoinDisplay.jsx";
+import { DailyChallengeBanner } from "../components/DailyChallengeBanner.jsx";
 import { cleanGameCopy } from "../data/cosmicMissions.js";
 
 export default function WorldMap() {
+  const navigate = useNavigate();
   const overall = useProgression();
   const initialPlanet = getActivePlanet(PLANETS, getIslandProgress);
   const [activeIndex, setActiveIndex] = useState(() =>
@@ -18,6 +20,26 @@ export default function WorldMap() {
   );
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [sectorData, setSectorData] = useState(null);
+  const [warping, setWarping] = useState(false);
+
+  async function warpRandomLevel() {
+    if (warping) return;
+    setWarping(true);
+    try {
+      const islands = await getIslands();
+      const allLevels = islands.flatMap((isl) => isl.levels || []);
+      const uncompletedUnlocked = allLevels.filter((lvl) => lvl.status === "unlocked");
+      const pool = uncompletedUnlocked.length ? uncompletedUnlocked : allLevels.filter((lvl) => lvl.status !== "locked");
+      if (pool.length) {
+        const chosen = pool[Math.floor(Math.random() * pool.length)];
+        navigate(`/missions/${chosen.id}`);
+      }
+    } catch {
+      // ignore fallback
+    } finally {
+      setWarping(false);
+    }
+  }
 
   const count = PLANETS.length;
   const prevIndex = (activeIndex - 1 + count) % count;
@@ -66,14 +88,28 @@ export default function WorldMap() {
           </span>
         </div>
 
-        <button
-          type="button"
-          onClick={() => setDrawerOpen((v) => !v)}
-          className="btn-airlock py-1.5 px-3 text-xs"
-        >
-          <Layers size={14} aria-hidden="true" />
-          <span>View Missions</span>
-        </button>
+        <div className="flex items-center gap-2 flex-wrap">
+          <DailyChallengeBanner compact />
+          <button
+            type="button"
+            onClick={warpRandomLevel}
+            disabled={warping}
+            className="btn-airlock py-1.5 px-3 text-xs"
+            title="Jump to a random open level"
+          >
+            <Shuffle size={14} aria-hidden="true" />
+            <span>{warping ? "Warping..." : "Random Level"}</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => setDrawerOpen((v) => !v)}
+            className="btn-airlock py-1.5 px-3 text-xs"
+            aria-expanded={drawerOpen}
+          >
+            <Layers size={14} aria-hidden="true" />
+            <span>View Missions</span>
+          </button>
+        </div>
       </div>
 
       {/* Center 3D Planetary Stage */}

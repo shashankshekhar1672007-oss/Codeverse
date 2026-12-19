@@ -11,6 +11,9 @@ const progressSchema = new Schema({
   flawless: Boolean,
   languageUsed: { type: String, enum: ["c", "cpp", "python", "java"] },
   completedAt: Date,
+  stars: { type: Number, default: 0, min: 0, max: 3 },
+  bestTimeMs: { type: Number, default: null },
+  bestMemoryKb: { type: Number, default: null },
   objectFound: { type: Boolean, default: false },
   rewardsGranted: { type: Boolean, default: false },
 }, { timestamps: true });

@@ -1,7 +1,8 @@
 import { Link } from "react-router-dom";
-import { ArrowRight, CheckCircle2, Lock, Rocket } from "lucide-react";
+import { ArrowRight, CheckCircle2, Crown, Lock, Rocket } from "lucide-react";
 import DifficultyIndicator from "./DifficultyIndicator.jsx";
 import CoinDisplay from "./CoinDisplay.jsx";
+import { StarRating } from "./StarRating.jsx";
 import { cleanGameCopy } from "../data/cosmicMissions.js";
 
 export default function MissionCard({ mission, status = "locked" }) {
@@ -11,11 +12,13 @@ export default function MissionCard({ mission, status = "locked" }) {
 
   return (
     <div
-      className={`hud-panel p-4 sm:p-5 transition-all ${
+      className={`hud-panel p-4 sm:p-5 transition-all hover:-translate-y-0.5 ${
         isCompleted
           ? "border-emerald/40 bg-emerald/[0.04]"
           : isUnlocked
-          ? "border-solar/45 hover:border-solar shadow-hud"
+          ? mission.isBoss
+            ? "border-crimson/55 hover:border-solar shadow-hud"
+            : "border-solar/45 hover:border-solar shadow-hud"
           : "opacity-55 border-starlight/10"
       }`}
     >
@@ -26,8 +29,14 @@ export default function MissionCard({ mission, status = "locked" }) {
               <CheckCircle2 size={18} aria-hidden="true" />
             </span>
           ) : isUnlocked ? (
-            <span className="w-9 h-9 rounded-full bg-solar/15 border border-solar/60 text-solar-light flex items-center justify-center shrink-0 shadow-[0_0_12px_rgba(245,158,11,0.25)]">
-              <Rocket size={17} aria-hidden="true" />
+            <span
+              className={`w-9 h-9 rounded-full flex items-center justify-center shrink-0 border ${
+                mission.isBoss
+                  ? "bg-crimson/15 border-crimson/60 text-crimson shadow-[0_0_12px_rgba(239,68,68,0.28)]"
+                  : "bg-solar/15 border-solar/60 text-solar-light shadow-[0_0_12px_rgba(245,158,11,0.25)]"
+              }`}
+            >
+              {mission.isBoss ? <Crown size={17} aria-hidden="true" /> : <Rocket size={17} aria-hidden="true" />}
             </span>
           ) : (
             <span className="w-9 h-9 rounded-full bg-void/80 border border-starlight/15 text-mist flex items-center justify-center shrink-0">
@@ -36,16 +45,28 @@ export default function MissionCard({ mission, status = "locked" }) {
           )}
 
           <div className="min-w-0">
-            <h3 className="font-heading font-semibold text-base sm:text-lg text-starlight leading-snug">
-              Level {mission.level}: {title}
-            </h3>
+            <div className="flex flex-wrap items-center gap-2">
+              <h3 className="font-heading font-semibold text-base sm:text-lg text-starlight leading-snug">
+                Level {mission.level}: {title}
+              </h3>
+              {mission.isBoss && (
+                <span className="px-2 py-0.5 rounded bg-crimson/15 border border-crimson/45 font-mono text-[10px] uppercase tracking-wider text-crimson">
+                  Boss
+                </span>
+              )}
+            </div>
             <div className="flex flex-wrap items-center gap-3 mt-1">
               <DifficultyIndicator difficulty={mission.difficulty} />
+              {isCompleted && mission.stars > 0 && <StarRating stars={mission.stars} size={12} />}
               <span className="font-mono text-[11px] text-mist">
                 {isCompleted
-                  ? "Cleared"
+                  ? mission.bestTimeMs != null
+                    ? `Cleared · ${mission.bestTimeMs}ms`
+                    : "Cleared"
                   : isUnlocked
-                  ? "Open"
+                  ? mission.isBoss
+                    ? "Timed Boss Level"
+                    : "Open"
                   : `Clear Level ${mission.level - 1} first`}
               </span>
             </div>

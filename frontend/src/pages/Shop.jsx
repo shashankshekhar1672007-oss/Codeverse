@@ -10,6 +10,7 @@ import { resolveAvatar } from "../data/avatars.js";
 import { presentCosmetic } from "../data/equipmentArtwork.js";
 import { useAuth } from "../hooks/useAuth.js";
 import { equipAvatarItem, getProfile, getShopItems, purchaseItem } from "../services/gameService.js";
+import { soundFx } from "../utils/soundFx.js";
 
 const categories = [
   { id: "frame", label: "Visor Frames", Icon: Frame },
@@ -110,6 +111,7 @@ export default function Shop() {
         prev ? prev.map((entry) => (entry.id === selected.id ? { ...entry, owned: true } : entry)) : prev
       );
       setUnlockedItem(selected);
+      soundFx.coin();
       setNotice(`${selected.name} unlocked and added to your Gear Locker.`);
     } catch (error) {
       setPurchaseError(error.message || "Transaction could not be completed.");
@@ -289,6 +291,11 @@ export default function Shop() {
                 </div>
 
                 <ShopArtwork key={selected.id} item={selected} portrait={portrait} locked={!owned} />
+                {selected.perk && (
+                  <p className="px-3 py-1.5 rounded-md bg-ion/10 border border-ion/35 font-mono text-xs text-ion">
+                    Perk: {selected.perk}
+                  </p>
+                )}
                 <p className="text-sm text-mist leading-relaxed">{selected.description}</p>
 
                 <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-starlight/10">

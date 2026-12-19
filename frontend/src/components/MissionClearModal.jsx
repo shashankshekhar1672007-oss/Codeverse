@@ -1,10 +1,12 @@
 import { useEffect, useState } from "react";
 import { motion } from "motion/react";
-import { ArrowRight, Award, CheckCircle2, Radio, Sparkles, Trophy } from "lucide-react";
+import { ArrowRight, Award, CheckCircle2, Flame, Radio, Sparkles, Trophy } from "lucide-react";
 import { Link } from "react-router-dom";
 import CoinDisplay from "./CoinDisplay.jsx";
 import { GamePopup } from "./GamePopup.jsx";
+import { StarRating } from "./StarRating.jsx";
 import { presentAchievement } from "../data/cosmicAchievements.js";
+import { soundFx } from "../utils/soundFx.js";
 
 const BURST_ANGLES = [0, 45, 90, 135, 180, 225, 270, 315];
 
@@ -39,6 +41,10 @@ function AnimatedCount({ value, prefix = "" }) {
 }
 
 export function MissionClearModal({ open, onClose, mission, planet, rewards }) {
+  useEffect(() => {
+    if (open && rewards) soundFx.fanfare();
+  }, [open, rewards]);
+
   if (!rewards) return null;
 
   return (
@@ -94,39 +100,71 @@ export function MissionClearModal({ open, onClose, mission, planet, rewards }) {
           <p className="text-sm text-mist">
             {planet.name} · Level {mission.level}
           </p>
+          {rewards.stars > 0 && (
+            <div className="pt-1 flex justify-center">
+              <StarRating stars={rewards.stars} size={22} />
+            </div>
+          )}
         </div>
 
         {/* Reward Summary with animated roll-up */}
         {rewards.firstCompletion ? (
-          <div className="grid grid-cols-2 gap-3">
-            <motion.div
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.08 }}
-              className="p-3.5 rounded-xl bg-void/75 border border-ion/35 space-y-1"
-            >
-              <span className="font-mono text-[10px] uppercase tracking-widest text-mist block">Experience</span>
-              <span className="inline-flex items-center gap-1.5 font-mono text-xl font-bold text-ion">
-                <Sparkles size={17} aria-hidden="true" /> <AnimatedCount value={rewards.xp} prefix="+" /> XP
-              </span>
-            </motion.div>
-            <motion.div
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.14 }}
-              className="p-3.5 rounded-xl bg-void/75 border border-solar/40 space-y-1"
-            >
-              <span className="font-mono text-[10px] uppercase tracking-widest text-mist block">Star Credits</span>
-              <div className="flex justify-center">
-                <CoinDisplay coins={rewards.coins} size={19} className="text-xl" />
-              </div>
-            </motion.div>
+          <div className="space-y-2.5">
+            <div className="grid grid-cols-2 gap-3">
+              <motion.div
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.08 }}
+                className="p-3.5 rounded-xl bg-void/75 border border-ion/35 space-y-1"
+              >
+                <span className="font-mono text-[10px] uppercase tracking-widest text-mist block">Experience</span>
+                <span className="inline-flex items-center gap-1.5 font-mono text-xl font-bold text-ion">
+                  <Sparkles size={17} aria-hidden="true" /> <AnimatedCount value={rewards.xp} prefix="+" /> XP
+                </span>
+              </motion.div>
+              <motion.div
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.14 }}
+                className="p-3.5 rounded-xl bg-void/75 border border-solar/40 space-y-1"
+              >
+                <span className="font-mono text-[10px] uppercase tracking-widest text-mist block">Star Credits</span>
+                <div className="flex justify-center">
+                  <CoinDisplay coins={rewards.coins} size={19} className="text-xl" />
+                </div>
+              </motion.div>
+            </div>
+            {rewards.droneBonus > 0 && (
+              <p className="font-mono text-[11px] text-ion">
+                Includes +{rewards.droneBonus} Star Credits from your equipped Space Drone!
+              </p>
+            )}
           </div>
         ) : (
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald/15 border border-emerald/40 font-mono text-xs text-emerald">
             <CheckCircle2 size={14} aria-hidden="true" />
             <span>Replay Complete</span>
           </div>
+        )}
+
+        {/* Daily Streak Bonus */}
+        {rewards.dailyBonus && (
+          <motion.div
+            initial={{ opacity: 0, scale: 0.95 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ delay: 0.18 }}
+            className="p-3.5 rounded-xl bg-ion/10 border border-ion/40 text-left flex items-center justify-between gap-3"
+          >
+            <div>
+              <p className="font-mono text-[10px] uppercase tracking-widest text-ion flex items-center gap-1">
+                <Flame size={12} aria-hidden="true" /> Daily Challenge Bonus!
+              </p>
+              <p className="font-heading font-semibold text-sm text-starlight">
+                {rewards.dailyBonus.streak} Day Streak ({rewards.dailyBonus.multiplier}x)
+              </p>
+            </div>
+            <CoinDisplay coins={rewards.dailyBonus.bonusCoins} size={16} />
+          </motion.div>
         )}
 
         {/* Sector Bonus Banner */}

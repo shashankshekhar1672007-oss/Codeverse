@@ -22,8 +22,24 @@ function checkedLimits(limits = DEFAULT_LIMITS) {
 }
 
 function createJudgeClient({ url, key, rapidApiHost, languageIds = DEFAULT_IDS,
-  fetchImpl = globalThis.fetch, pause = sleep, pollLimit = 60, maxRetries = 3 } = {}) {
+  fetchImpl = globalThis.fetch, pause = sleep, pollLimit = 60, maxRetries = 3, maxConcurrent = 3 } = {}) {
   let languages;
+  let activeExecutions = 0;
+  const waiters = [];
+
+  async function withConcurrencySlot(fn) {
+    if (activeExecutions >= maxConcurrent) {
+      await new Promise((resolve) => waiters.push(resolve));
+    }
+    activeExecutions++;
+    try {
+      return await fn();
+    } finally {
+      activeExecutions--;
+      const next = waiters.shift();
+      if (next) next();
+    }
+  }
 
   async function requestOnce(path, body, deadline) {
     if (!url) throw new Error("Judge0 is not configured");
@@ -91,29 +107,31 @@ function createJudgeClient({ url, key, rapidApiHost, languageIds = DEFAULT_IDS,
     if (!Object.hasOwn(languageIds, language)) throw new Error("Unsupported language");
     if (typeof input !== "string" || Buffer.byteLength(input) > 1024 * 1024) throw new Error("Input too large");
     const bounded = checkedLimits(limits);
-    await verifyLanguages(deadline);
-    const tokenResult = await request("/submissions?base64_encoded=true&wait=false", {
-      source_code: Buffer.from(code).toString("base64"), stdin: Buffer.from(input).toString("base64"), language_id: languageIds[language],
-      ...(language === "cpp" ? { compiler_options: "-std=c++17" } : {}),
-      cpu_time_limit: bounded.cpu, cpu_extra_time: 0.5, wall_time_limit: bounded.wall,
-      memory_limit: bounded.memory, max_file_size: 256, number_of_runs: 1,
-      enable_network: false, redirect_stderr_to_stdout: false,
-    }, deadline);
-    if (typeof tokenResult.token !== "string" || !/^[a-zA-Z0-9-]{1,100}$/.test(tokenResult.token)) throw new Error("Invalid judge token");
-    for (let attempt = 0; attempt < pollLimit; attempt++) {
-      const result = await request(`/submissions/${tokenResult.token}?base64_encoded=true&fields=status,stdout,stderr,compile_output,time,memory,exit_code,exit_signal`, undefined, deadline);
-      if ([1, 2].includes(result?.status?.id)) { await pause(650); continue; }
-      for (const field of ["stdout", "stderr", "compile_output"]) {
-        const encoded = result[field];
-        if (encoded == null) { result[field] = null; continue; }
-        if (typeof encoded !== "string") throw new Error("Invalid encoded output");
-        const clean = encoded.replace(/[\r\n]+/g, "");
-        if (!/^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$/.test(clean)) throw new Error("Invalid encoded output");
-        result[field] = new TextDecoder("utf-8", { fatal: true }).decode(Buffer.from(clean, "base64"));
+    return withConcurrencySlot(async () => {
+      await verifyLanguages(deadline);
+      const tokenResult = await request("/submissions?base64_encoded=true&wait=false", {
+        source_code: Buffer.from(code).toString("base64"), stdin: Buffer.from(input).toString("base64"), language_id: languageIds[language],
+        ...(language === "cpp" ? { compiler_options: "-std=c++17" } : {}),
+        cpu_time_limit: bounded.cpu, cpu_extra_time: 0.5, wall_time_limit: bounded.wall,
+        memory_limit: bounded.memory, max_file_size: 256, number_of_runs: 1,
+        enable_network: false, redirect_stderr_to_stdout: false,
+      }, deadline);
+      if (typeof tokenResult.token !== "string" || !/^[a-zA-Z0-9-]{1,100}$/.test(tokenResult.token)) throw new Error("Invalid judge token");
+      for (let attempt = 0; attempt < pollLimit; attempt++) {
+        const result = await request(`/submissions/${tokenResult.token}?base64_encoded=true&fields=status,stdout,stderr,compile_output,time,memory,exit_code,exit_signal`, undefined, deadline);
+        if ([1, 2].includes(result?.status?.id)) { await pause(650); continue; }
+        for (const field of ["stdout", "stderr", "compile_output"]) {
+          const encoded = result[field];
+          if (encoded == null) { result[field] = null; continue; }
+          if (typeof encoded !== "string") throw new Error("Invalid encoded output");
+          const clean = encoded.replace(/[\r\n]+/g, "");
+          if (!/^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$/.test(clean)) throw new Error("Invalid encoded output");
+          result[field] = new TextDecoder("utf-8", { fatal: true }).decode(Buffer.from(clean, "base64"));
+        }
+        return result;
       }
-      return result;
-    }
-    throw new Error("Judge polling timed out");
+      throw new Error("Judge polling timed out");
+    });
   }
   return { execute, verifyLanguages };
 }

@@ -59,7 +59,23 @@ export function GalaxyAtlas3D({ planets, activeIndex, onSelectIndex }) {
     const haloGeo = new THREE.SphereGeometry(1.88, 44, 32);
     const moonGeo = new THREE.SphereGeometry(0.14, 18, 14);
     const moonMat = new THREE.MeshStandardMaterial({ color: 0xcbd5e1, roughness: 0.9 });
-    disposables.push(sphereGeo, limbGeo, haloGeo, moonGeo, moonMat);
+    const shipGeo = new THREE.OctahedronGeometry(0.11, 0);
+    const shipMat = new THREE.MeshStandardMaterial({
+      color: 0xfbbf24,
+      emissive: 0xf59e0b,
+      emissiveIntensity: 0.75,
+      metalness: 0.65,
+      roughness: 0.25,
+    });
+    const shipRingGeo = new THREE.TorusGeometry(0.19, 0.015, 8, 28);
+    const shipRingMat = new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.85 });
+    const shipBeacon = new THREE.Group();
+    shipBeacon.add(new THREE.Mesh(shipGeo, shipMat));
+    const shipHalo = new THREE.Mesh(shipRingGeo, shipRingMat);
+    shipHalo.rotation.x = Math.PI / 2.4;
+    shipBeacon.add(shipHalo);
+    scene.add(shipBeacon);
+    disposables.push(sphereGeo, limbGeo, haloGeo, moonGeo, moonMat, shipGeo, shipMat, shipRingGeo, shipRingMat);
 
     const entries = planets.map((planet, index) => {
       const root = new THREE.Group();
@@ -255,6 +271,20 @@ export function GalaxyAtlas3D({ planets, activeIndex, onSelectIndex }) {
         }
       }
       spinVel *= 0.92;
+
+      const activeEntry = entries[center];
+      if (activeEntry && !reducedMotion) {
+        const orbitAngle = clock * 0.7;
+        const orbitR = activeEntry.planet.visual.hasRings ? 2.55 : 2.15;
+        const tx = activeEntry.root.position.x + Math.cos(orbitAngle) * orbitR;
+        const ty = activeEntry.root.position.y + 0.52 + Math.sin(clock * 1.4) * 0.16;
+        const tz = activeEntry.root.position.z + Math.sin(orbitAngle) * 1.35 + 0.45;
+        shipBeacon.position.x += (tx - shipBeacon.position.x) * 0.08;
+        shipBeacon.position.y += (ty - shipBeacon.position.y) * 0.08;
+        shipBeacon.position.z += (tz - shipBeacon.position.z) * 0.08;
+        shipBeacon.rotation.y = -orbitAngle + Math.PI / 2;
+        shipHalo.rotation.z += 0.03;
+      }
 
       renderer.render(scene, camera);
       if (!reducedMotion) rafId = requestAnimationFrame(animate);

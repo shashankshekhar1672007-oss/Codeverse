@@ -146,12 +146,18 @@ function defaultState() {
       unlockedAvatars: ["explorer-01", "explorer-02"],
       inventory: [],
       inventoryPurchases: [],
+      streak: { count: 1, lastClaimDate: null },
       achievements: [{ achievement: "first-expedition", unlockedAt: now, reward: { coins: 30 } }],
     },
     completedMissions: {
       "array-archipelago-1": now,
       "stringwood-forest-1": now,
     },
+    missionMetrics: {
+      "array-archipelago-1": { stars: 3, bestTimeMs: 18 },
+      "stringwood-forest-1": { stars: 3, bestTimeMs: 22 },
+    },
+    submissionHistory: {},
     puzzleSessions: {
       "demo-session-1": {
         id: "demo-session-1",
@@ -215,6 +221,28 @@ function parseMissionId(id) {
   return { planet, level: Number(match[2]) };
 }
 
+const DRONE_BONUS_BY_ID = {
+  "636f646573737973686f700a": 0.05,
+  "636f646573737973686f700b": 0.08,
+  "636f646573737973686f700c": 0.1,
+  "636f646573737973686f7015": 0.12,
+  "636f646573737973686f7016": 0.15,
+  "636f646573737973686f7017": 0.18,
+  "636f646573737973686f7018": 0.22,
+  "636f646573737973686f7019": 0.25,
+};
+
+function getDemoDailyTarget() {
+  const dayKey = new Date().toISOString().slice(0, 10);
+  let hash = 2166136261;
+  for (let i = 0; i < dayKey.length; i++) {
+    hash ^= dayKey.charCodeAt(i);
+    hash = Math.imul(hash, 16777619);
+  }
+  const planet = PLANETS[(hash >>> 0) % PLANETS.length];
+  return { dayKey, planet, level: 1, missionId: missionIdFor(planet.id, 1) };
+}
+
 function buildIslandDto(planet, state) {
   const levels = Array.from({ length: planet.totalLevels }, (_, idx) => {
     const level = idx + 1;
@@ -223,13 +251,17 @@ function buildIslandDto(planet, state) {
     const done = Boolean(state.completedMissions[id]);
     const unlocked = level === 1 || Boolean(state.completedMissions[prevId]);
     const difficulty = level <= 2 ? "apprentice" : level <= 4 ? "journeyman" : "master";
+    const metrics = state.missionMetrics?.[id];
     return {
       id,
       level,
-      title: `${planet.name} Orbit ${String(level).padStart(2, "0")}`,
+      title: `${planet.name} Level ${level}`,
       difficulty,
+      isBoss: level === planet.totalLevels,
       xp: 40 + level * 15,
       coins: 15 + level * 7,
+      stars: done ? metrics?.stars ?? 3 : 0,
+      bestTimeMs: metrics?.bestTimeMs ?? null,
       status: done ? "completed" : unlocked ? "unlocked" : "locked",
     };
   });
@@ -258,15 +290,17 @@ function buildMissionDto(id, state) {
   const difficulty = level <= 2 ? "apprentice" : level <= 4 ? "journeyman" : "master";
   const nextId = level < planet.totalLevels ? missionIdFor(planet.id, level + 1) : null;
 
+  const metrics = state.missionMetrics?.[missionIdFor(planet.id, level)];
   return {
     id: missionIdFor(planet.id, level),
     slug: missionIdFor(planet.id, level),
     level,
-    title: `${planet.name} Orbit ${String(level).padStart(2, "0")}`,
+    title: `${planet.name} Level ${level}`,
     islandId: planet.id,
     islandName: planet.name,
     totalLevels: planet.totalLevels,
     difficulty,
+    isBoss: level === planet.totalLevels,
     stage: level <= 2 ? "Cadet" : level <= 4 ? "Navigator" : "Commander",
     introduction: `Telemetry anomaly detected in ${planet.name} orbital sector ${level} (${planet.topic}).`,
     description: `Given an array of N orbital sensor readings on ${planet.name}, compute and print the sum of all active telemetry readings.\n\n(Demo Sandbox Mission — connect MongoDB Atlas to load all 87 full algorithmic problems and live Judge0 evaluation.)`,
@@ -290,6 +324,8 @@ function buildMissionDto(id, state) {
     xpReward: 40 + level * 15,
     coinReward: 15 + level * 7,
     completed: Boolean(state.completedMissions[missionIdFor(planet.id, level)]),
+    stars: state.completedMissions[missionIdFor(planet.id, level)] ? metrics?.stars ?? 3 : 0,
+    bestTimeMs: metrics?.bestTimeMs ?? null,
     nextMissionId: nextId,
   };
 }
@@ -520,6 +556,12 @@ export async function handleDemoRequest(config) {
     return ok(buildIslandDto(planet, state));
   }
 
+  const historyMatch = /^\/missions\/([^/]+)\/history$/.exec(path);
+  if (method === "get" && historyMatch) {
+    const id = historyMatch[1];
+    return ok(state.submissionHistory?.[id] ?? []);
+  }
+
   const editorialMatch = /^\/missions\/([^/]+)\/editorial$/.exec(path);
   if (method === "get" && editorialMatch) {
     return ok({
@@ -534,16 +576,72 @@ export async function handleDemoRequest(config) {
     return ok(buildMissionDto(missionMatch[1], state));
   }
 
+  if (method === "get" && path === "/daily") {
+    const { dayKey, planet, level, missionId } = getDemoDailyTarget();
+    const lastClaim = state.user.streak?.lastClaimDate ? state.user.streak.lastClaimDate.slice(0, 10) : null;
+    const yesterdayKey = new Date(Date.now() - 86_400_000).toISOString().slice(0, 10);
+    const activeStreak = lastClaim === dayKey || lastClaim === yesterdayKey ? state.user.streak?.count ?? 1 : 0;
+    const claimedToday = lastClaim === dayKey;
+    const nextStreak = claimedToday ? activeStreak : activeStreak + 1;
+    const multiplier = nextStreak >= 7 ? 2 : nextStreak >= 3 ? 1.5 : 1;
+    const now = new Date();
+    const resetsInMs = Math.max(0, Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() + 1) - now.getTime());
+    return ok({
+      dayKey,
+      available: true,
+      claimedToday,
+      streak: activeStreak,
+      nextStreak,
+      multiplier,
+      bonusCoins: Math.round(40 * multiplier),
+      resetsInMs,
+      mission: {
+        id: missionId,
+        slug: missionId,
+        level,
+        title: `${planet.name} Level ${level}`,
+        difficulty: "apprentice",
+        xpReward: 40 + level * 15,
+        coinReward: 15 + level * 7,
+        unlocked: true,
+        planetId: planet.id,
+        planetName: planet.name,
+        topic: planet.topic,
+      },
+    });
+  }
+
   if (method === "post" && (path === "/submissions/run" || path === "/submissions")) {
     const isRun = path === "/submissions/run";
     if (!body.code || !body.code.trim()) {
       return fail(400, "INVALID_SUBMISSION", "Code cannot be empty.");
     }
 
+    const dto = buildMissionDto(body.missionId, state);
+    state.submissionHistory ??= {};
+    state.submissionHistory[dto.id] = [
+      {
+        id: `demo-sub-${Date.now()}`,
+        language: body.language || "cpp",
+        code: body.code,
+        mode: isRun ? "Run" : "Submit",
+        verdict: isRun && body.input !== undefined ? "Executed" : "Accepted",
+        passed: !(isRun && body.input !== undefined) && !isRun,
+        stars: isRun ? 0 : 3,
+        maxTimeMs: 12,
+        maxMemoryKb: 2048,
+        createdAt: new Date().toISOString(),
+      },
+      ...(state.submissionHistory[dto.id] ?? []),
+    ].slice(0, 15);
+    saveState(state);
+
     if (isRun) {
       return ok({
         verdict: body.input !== undefined ? "Executed" : "Accepted",
         passed: body.input === undefined,
+        maxTimeMs: 12,
+        maxMemoryKb: 2048,
         message: "Demo Sandbox execution (connect backend + Judge0 for live compiler output).",
         results: [
           {
@@ -560,13 +658,21 @@ export async function handleDemoRequest(config) {
       });
     }
 
-    const dto = buildMissionDto(body.missionId, state);
     const firstCompletion = !state.completedMissions[dto.id];
     let sectorBonus = null;
+    let droneBonus = 0;
+    let dailyBonus = null;
+    state.missionMetrics ??= {};
+    state.missionMetrics[dto.id] = { stars: 3, bestTimeMs: 12 };
+
     if (firstCompletion) {
+      const droneId = state.user.avatar?.equipped?.companion;
+      const dronePct = droneId ? DRONE_BONUS_BY_ID[droneId] || 0 : 0;
+      if (dronePct > 0) droneBonus = Math.max(1, Math.round(dto.coinReward * dronePct));
+
       state.completedMissions[dto.id] = new Date().toISOString();
       state.user.xp += dto.xpReward;
-      state.user.coins += dto.coinReward;
+      state.user.coins += dto.coinReward + droneBonus;
 
       const planet = PLANETS.find((p) => p.id === dto.islandId);
       if (planet && !state.user.completedIslands?.includes(planet.id)) {
@@ -586,14 +692,29 @@ export async function handleDemoRequest(config) {
           };
         }
       }
-
       state.user.level = Math.floor(state.user.xp / 100) + 1;
-      saveState(state);
     }
+
+    const daily = getDemoDailyTarget();
+    const todayKey = daily.dayKey;
+    const lastKey = state.user.streak?.lastClaimDate ? state.user.streak.lastClaimDate.slice(0, 10) : null;
+    if (daily.missionId === dto.id && lastKey !== todayKey) {
+      const yesterdayKey = new Date(Date.now() - 86_400_000).toISOString().slice(0, 10);
+      const nextStreak = lastKey === yesterdayKey ? (state.user.streak?.count ?? 0) + 1 : 1;
+      const mult = nextStreak >= 7 ? 2 : nextStreak >= 3 ? 1.5 : 1;
+      const bonus = Math.round(40 * mult);
+      state.user.streak = { count: nextStreak, lastClaimDate: new Date().toISOString() };
+      state.user.coins += bonus;
+      dailyBonus = { dayKey: todayKey, streak: nextStreak, multiplier: mult, bonusCoins: bonus };
+    }
+
+    saveState(state);
 
     return ok({
       verdict: "Accepted",
       passed: true,
+      maxTimeMs: 12,
+      maxMemoryKb: 2048,
       message: "Demo Sandbox verification passed.",
       results: [
         { verdict: "Accepted", hidden: false, stdout: "100", time: "0.01", memory: 2048 },
@@ -602,11 +723,15 @@ export async function handleDemoRequest(config) {
       ],
       rewards: {
         xp: firstCompletion ? dto.xpReward : 0,
-        coins: firstCompletion ? dto.coinReward : 0,
+        coins: firstCompletion ? dto.coinReward + droneBonus : 0,
+        ...(droneBonus > 0 ? { droneBonus } : {}),
+        stars: 3,
+        bestStars: 3,
         firstCompletion,
         ...(sectorBonus ? { sectorBonus } : {}),
+        ...(dailyBonus ? { dailyBonus } : {}),
       },
-      clue: `Clue unlocked: Next level coordinates decrypted for ${dto.islandName}.`,
+      clue: `Sector coordinates synced for ${dto.islandName}.`,
     });
   }
 
