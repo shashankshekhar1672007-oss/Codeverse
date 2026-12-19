@@ -1,54 +1,88 @@
 <div align="center">
 
+<img alt="Codeverse Logo" src="frontend/public/favicon.svg" width="84" />
+
 # Codeverse — Universe of Coding
 
-**An interactive 3D space-exploration game for mastering Data Structures & Algorithms.**
+**3D Space-Exploration Coding Game for Mastering Data Structures & Algorithms**
 
-Code your way across **10 cosmic worlds**, clear **240 algorithmic missions** (`24` levels per sector) evaluated server-side in **C, C++17, Python 3, or Java**, solve **120 logic puzzles**, defeat timed **Boss Levels**, and upgrade **10 Space Explorers** with perk-granting gear.
+Code your way across **10 cosmic worlds**, clear **240 algorithmic missions** (`24` levels per sector) evaluated server-side in **C, C++17, Python 3, or Java** through **Judge0 CE**, solve **120 interactive logic puzzles**, beat timed **Boss Levels**, and upgrade **10 Space Explorers** with perk-granting gear.
 
-[![Node.js](https://img.shields.io/badge/Node.js-20%2B-339933?style=flat-square&logo=nodedotjs&logoColor=white)](https://nodejs.org/)
-[![React](https://img.shields.io/badge/React-18-61DAFB?style=flat-square&logo=react&logoColor=black)](https://react.dev/)
-[![Three.js](https://img.shields.io/badge/Three.js-3D%20Star%20Map-000000?style=flat-square&logo=threedotjs&logoColor=white)](https://threejs.org/)
-[![MongoDB Atlas](https://img.shields.io/badge/MongoDB%20Atlas-Replica%20Set-47A248?style=flat-square&logo=mongodb&logoColor=white)](https://www.mongodb.com/atlas)
-[![Judge0 CE](https://img.shields.io/badge/Sandbox-Judge0%20CE-f59e0b?style=flat-square)](https://ce.judge0.com/)
+[![Live Demo](https://img.shields.io/badge/Live_Demo-Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white)](https://codeverse-three-psi.vercel.app/)
+[![Backend API](https://img.shields.io/badge/API_Server-Render-46E3B7?style=for-the-badge&logo=render&logoColor=0f1124)](https://codeverse-xmx7.onrender.com/api/health)
+[![GitHub Repo](https://img.shields.io/badge/Source_Code-GitHub-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/shashankshekhar1672007-oss/Codeverse)
+[![Last Commit](https://img.shields.io/github/last-commit/shashankshekhar1672007-oss/Codeverse?style=for-the-badge&color=f59e0b)](https://github.com/shashankshekhar1672007-oss/Codeverse/commits/main)
+
+![React](https://img.shields.io/badge/React-18.3-61DAFB?style=flat-square&logo=react&logoColor=0f1124)
+![Vite](https://img.shields.io/badge/Vite-5.4-646CFF?style=flat-square&logo=vite&logoColor=white)
+![Three.js](https://img.shields.io/badge/Three.js-0.187-000000?style=flat-square&logo=threedotjs&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-3.4-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)
+![React Router](https://img.shields.io/badge/React_Router-6.28-CA4245?style=flat-square&logo=reactrouter&logoColor=white)
+![Monaco Editor](https://img.shields.io/badge/Monaco_Editor-0.57-007ACC?style=flat-square&logo=visualstudiocode&logoColor=white)
+![Express](https://img.shields.io/badge/Express-4.21-000000?style=flat-square&logo=express&logoColor=white)
+![MongoDB](https://img.shields.io/badge/MongoDB-Mongoose_8.9-47A248?style=flat-square&logo=mongodb&logoColor=white)
+![Judge0 CE](https://img.shields.io/badge/Judge0_CE-Sandbox-f59e0b?style=flat-square)
+
+[**Explore Live Site**](https://codeverse-three-psi.vercel.app/) · [**Star Map**](https://codeverse-three-psi.vercel.app/map) · [**Logic Puzzles**](https://codeverse-three-psi.vercel.app/puzzles) · [**API Contract**](./API_CONTRACT.md) · [**Report Issue**](https://github.com/shashankshekhar1672007-oss/Codeverse/issues)
 
 </div>
 
 ---
 
-## Architecture Overview
+## Quick Links
 
-```mermaid
-flowchart LR
-    U["Browser Client<br/>React 18 + Three.js + Monaco"] -->|HTTPS + JWT<br/>VITE_API_URL/api| API["Express API<br/>Rate Limit + Helmet + CORS"]
-    API -->|Mongoose Transactions<br/>Progress, XP, Shop, Puzzles| DB[("MongoDB Atlas<br/>codeverse")]
-    API -->|Queue maxConcurrent=3<br/>Base64 I/O| J0["Judge0 CE Sandbox<br/>C · C++17 · Python 3 · Java"]
-    U -.->|Optional Offline Mode<br/>VITE_ENABLE_DEMO=true| DEMO["Local Demo Adapter<br/>AstraVega Browser State"]
-```
-
-- **Frontend (`frontend/`)**: Static React SPA bundled with Vite (`vendor-react`, `vendor-three`, `vendor-motion`, and selective `monaco-editor` ESM supporting strictly `C`, `C++17`, `Python 3`, and `Java`).
-- **Backend (`backend/`)**: Stateless Express REST API enforcing sequential level unlocks, hidden test isolation, Judge0 execution queueing, `60s` catalog caching, and atomic MongoDB transactions for rewards.
+| Resource | URL |
+| --- | --- |
+| **Live Production App (Vercel)** | [codeverse-three-psi.vercel.app](https://codeverse-three-psi.vercel.app/) |
+| **Backend API Health Check (Render)** | [codeverse-xmx7.onrender.com/api/health](https://codeverse-xmx7.onrender.com/api/health) |
+| **GitHub Repository** | [github.com/shashankshekhar1672007-oss/Codeverse](https://github.com/shashankshekhar1672007-oss/Codeverse) |
+| **REST API Contract** | [API_CONTRACT.md](./API_CONTRACT.md) |
+| **Deployment & Judge0 Guides** | [deploy/README.md](./deploy/README.md) · [deploy/judge0/README.md](./deploy/judge0/README.md) |
+| **Issues & Feedback** | [GitHub Issues](https://github.com/shashankshekhar1672007-oss/Codeverse/issues) |
 
 ---
 
-## Key Features
+## Features
 
-- **3D Horizon & Interactive Star Map (`Three.js`)**: Spectral starfield canvas, dedicated **Horizon Prime** hero planet with drifting cloud layers and Cassini/Encke rings, interactive 10-planet carousel with a multi-part orbiting **Explorer Satellite**, off-screen/hidden WebGL auto-pause, keyboard arrow controls, and live completion telemetry.
-- **240 Algorithmic Missions across 10 Worlds**: Built-in **Monaco Editor** workspace with adjustable font size (`12px`–`16px`), expandable editor pane, per-language draft persistence, **Submission History** snapshot restore, sample tests, custom `stdin` runs, progressive hints, **Algorithm Visualizer** (`Play / Pause / Step / Reset`), and editorials.
-- **1–3 Star Ratings & Timed Boss Levels**: Every cleared mission awards `1–3` stars based on verified runtime and memory metrics. Level `24` of every world is a timed **Boss Level** featuring a 15-minute challenge countdown and an optional Practice Mode toggle.
-- **Daily Coding Challenge & Streak Multipliers**: Deterministic UTC daily mission highlight across **Profile** and **Star Map** with live reset countdown, consecutive-day streaks, and `1x / 1.5x / 2x` bonus Star Credits and XP.
-- **120 Logic Puzzles**: Solving every `2` coding missions unlocks an interactive logic challenge across `6` mechanics (*Logic Board*, *Order Builder*, *Cipher Decoder*, *Grid Path*, *Memory Lab*, and *Code Fix*) with persistent drafts and progressive hints.
-- **10 Explorers, Gear Shop & Drone Perks**: `EXP-01` (`Astra Vega`) and `EXP-02` (`Orion Hale`) start unlocked, while `EXP-03`–`EXP-10` unlock progressively (`120`–`1500` Coins). Equip **Visor Frames**, **Orbital Backdrops**, and **Space Drones** (`+5%` to `+25%` Star Credit bonuses) via **Gear Shop** or **Profile → Gear Locker**.
-- **Web Audio SFX & Badges**: Built-in Web Audio API synthesizer (`click`, `pass`, `error`, `coin`, `fanfare`) with mute and master volume sliders plus confirmed sign-out under **Profile → Settings & Account**, alongside **13 gameplay-earned badges**.
-- **Offline Demo Mode (`AstraVega`)**: Test navigation, missions, daily challenges, drones, and explorer progression locally in the browser without backend credentials.
+- **Cosmic Horizon Design System**
+  - Custom CSS variables and unified action buttons (`.btn-solar`, `.btn-airlock`, `.btn-danger`), *Barlow Condensed*, *Space Grotesk*, *Inter*, and *JetBrains Mono* typography, plus a custom orbital SVG favicon ([`favicon.svg`](frontend/public/favicon.svg)).
+  - Multi-tier animated deep-space starfield canvas (`SpaceBackground`) with spectral diffraction flare stars, throttled redraws (`24fps` cap), and automatic pause when tabs are hidden.
+  - Optimized public artwork (`2.24 MB` total across portraits, backdrops, drones, and hero scenes) with asynchronous/lazy image decoding.
+
+- **3D Horizon & Interactive Star Map (`/`, `/map`)**
+  - Full-viewport hero showcasing the **Horizon Prime** 3D planet with procedural swirling storm bands, drifting upper cloud shell, Cassini/Encke multi-gap rings, inclined moons, and layered cosmic nebula arcs.
+  - Interactive 10-world 3D carousel (`GalaxyAtlas3D`) featuring a multi-part **Explorer Satellite** (gold Kapton bus, titanium collar, high-gain comms dish, dual solar arrays, and pulsing ion thruster) orbiting the focused world.
+  - Supports drag-to-spin, mouse parallax, click-to-focus, keyboard arrow navigation, bottom sector jump bar, and automatic off-screen `IntersectionObserver` WebGL pause.
+
+- **240 Algorithmic Missions & Selective Monaco IDE (`/islands/:islandId`, `/missions/:missionId`)**
+  - `24` curated algorithmic problems per sector across all 10 DSA worlds—**Level 1** unlocked from the start on every planet, unlocking sequentially through the Level `24` **Boss Level**.
+  - Built-in **Monaco Editor** workspace bundled selectively for `C`, `C++17`, `Python 3`, and `Java` (`ts`/`css`/`html`/`json` workers stripped for fast loading) with adjustable font size (`12px`–`16px`), expandable editor height, and per-language local draft persistence.
+  - Run against visible sample tests, test custom `stdin`, restore code snapshots from **Submission History**, inspect **Algorithm Visualizer** step-by-step animations, unlock progressive hints, and read detailed editorials.
+
+- **Star Ratings, Boss Timers & Daily Challenges**
+  - Verified solutions earn `1–3` performance stars based on Judge0 execution speed and memory.
+  - Level `24` of every sector launches a timed **15-minute Boss Level** challenge with an optional Practice Mode toggle.
+  - Deterministic UTC **Daily Coding Challenge** across **Profile** and **Star Map** with live reset countdown, consecutive-day streak counter, and `1x / 1.5x / 2x` bonus Star Credits and XP.
+
+- **120 Interactive Logic Puzzles (`/puzzles`)**
+  - Every `2` solved coding missions unlock a bonus interactive puzzle across `6` mechanics: *Logic Board*, *Order Builder*, *Cipher Decoder*, *Grid Path*, *Memory Lab*, and *Code Fix*.
+  - Persistent per-session drafts, progressive hints, and detailed explanations upon completion.
+
+- **10 Space Explorers, Gear Shop & Profile Locker (`/avatar`, `/shop`, `/achievements`, `/profile`)**
+  - `EXP-01` (`Astra Vega`) and `EXP-02` (`Orion Hale`) start unlocked; `EXP-03` through `EXP-10` (`Lyra Solis` up to `Aetherion Prime`) unlock using earned Star Credits (`120`–`1500` Coins).
+  - **25 Gear Items**: Unlock and equip **Visor Frames**, **Orbital Backdrops**, **Mission Badges**, and **Space Drones** (`+5%` to `+25%` Star Credit mission bonuses) with one-time purchase protection and live preview/remove from **Gear Shop** or **Profile → Gear Locker**.
+  - **13 Gameplay Badges** earned strictly by clearing missions, streaks, planets, and puzzles.
+  - Built-in procedural Web Audio SFX (`click`, `pass`, `error`, `coin`, `fanfare`), mute & master volume slider, and confirmed sign-out under **Profile → Settings & Account**.
+
+- **Server-Authoritative Backend & Offline Demo Mode**
+  - Every live mission evaluation runs server-side through **Judge0 CE** behind a concurrency queue (`maxConcurrent = 3`), keeping hidden tests and editorial keys private and crediting XP, coins, unlocks, and **Sector Bonuses** atomically inside MongoDB transactions.
+  - Offline Demo Mode (`AstraVega`) mirrors progression, Daily Challenges, star ratings, drone perks, and sample puzzle sessions directly in browser storage when `VITE_ENABLE_DEMO=true` (or locally in dev).
 
 ---
 
 ## Planetary Sectors & DSA Roadmap
 
-Every world starts with **Level 1 unlocked** so players can jump into any topic right away and progress sequentially through Level `24`.
-
-| Sector | Planet | DSA Topic | Missions | Boss Level | Sector Clear Reward |
+| Sector | Planet | DSA Topic | Missions | Boss Level | Sector Bonus |
 | :--- | :--- | :--- | :---: | :---: | :--- |
 | `SEC-01` | **Indexia Prime** | Arrays | 24 | Level 24 | `+300 XP · +150 Coins` |
 | `SEC-02` | **Lexis** | Strings | 24 | Level 24 | `+400 XP · +200 Coins` |
@@ -63,65 +97,111 @@ Every world starts with **Level 1 unlocked** so players can jump into any topic 
 
 ---
 
+## Application Routes
+
+| Route | View | Access | Purpose |
+| --- | --- | --- | --- |
+| `/` | Landing | Public | 3D Horizon Prime hero, Planetary Atlas preview, Flight Loop & Rank Tiers |
+| `/login` | Sign In | Public | Account login & optional Offline Demo preview (`AstraVega`) |
+| `/register` | Register | Public | Create explorer account |
+| `/map` | Star Map | Protected | Interactive 10-planet 3D carousel with Explorer Satellite & mission drawer |
+| `/islands/:islandId` | Sector Briefing | Protected | View all 24 sequential levels, difficulty, stars, and Boss Level |
+| `/missions/:missionId` | Code Workspace | Protected | Monaco editor (`C`, `C++17`, `Python 3`, `Java`), Run/Submit, Visualizer & History |
+| `/puzzles` | Logic Puzzles | Protected | 120 puzzles across 6 interactive puzzle mechanics |
+| `/avatar` | Explorers | Protected | Unlock and equip `EXP-01`–`EXP-10` space explorers |
+| `/shop` | Gear Shop | Protected | Purchase & equip Visor Frames, Orbital Backdrops, Badges & Space Drones |
+| `/achievements` | Badges | Protected | Browse all 13 milestone badges |
+| `/profile` | Profile | Protected | Explorer showcase, stats, Gear Locker, Settings (Audio) & Account (Sign Out) |
+| `*` | Not Found | Public | 404 fallback page with quick navigation back to Star Map |
+
+---
+
+## Architecture
+
+```mermaid
+flowchart LR
+  User["Browser Client"] --> Vercel["Vercel SPA (React 18 + Three.js + Monaco)"]
+  Vercel -->|"HTTPS + JWT<br/>VITE_API_URL"| API["Render Express API (Node 20)"]
+  API -->|"Mongoose Transactions<br/>Progress, XP, Shop, Puzzles"| DB[("MongoDB Atlas<br/>codeverse")]
+  API -->|"Bounded Queue (max=3)<br/>Base64 I/O"| J0["Judge0 CE Sandbox<br/>C · C++17 · Python 3 · Java"]
+  Vercel -.->|"Optional Offline Preview<br/>VITE_ENABLE_DEMO=true"| Demo["Local Demo Adapter"]
+```
+
+---
+
 ## Tech Stack
 
 | Layer | Technologies |
-| :--- | :--- |
-| **Frontend** | React 18, Vite 5, Tailwind CSS 3, Three.js, React Router 6, Monaco Editor (`@monaco-editor/react`), Motion, Axios, Lucide Icons |
-| **Backend** | Node.js 20+, Express 4, MongoDB Atlas (Mongoose 8 transactions), JWT, bcryptjs, Helmet, CORS, Express Rate Limit |
-| **Sandbox** | Judge0 CE (server-to-server execution with bounded concurrency, retry/backoff, and base64 encoding) |
+| --- | --- |
+| **Frontend** | React 18.3, Vite 5.4, Tailwind CSS 3.4, Three.js 0.187, React Router 6.28, Monaco Editor 0.57 (`@monaco-editor/react` 4.6), Motion 11.15, Axios 1.7, Lucide Icons |
+| **Backend** | Node.js 20+, Express 4.21, MongoDB Atlas & Mongoose 8.9 (multi-document transactions), JWT (`jsonwebtoken`), `bcryptjs`, `helmet`, `cors`, `express-rate-limit` |
+| **Code Sandbox** | Judge0 CE (server-to-server execution with retry/backoff, language verification & base64 I/O) |
+| **Deployment** | Vercel (Frontend SPA + `vercel.json` rewrites), Render (Backend Web Service), MongoDB Atlas (Database), Judge0 CE |
 
 ---
 
 ## Project Structure
 
 ```text
-.
-├── backend/
-│   ├── config/          # Environment loader & MongoDB Atlas connection
-│   ├── controllers/     # Express route controllers
-│   ├── data/            # 240 missions (core + hard + mega), 120 puzzles, 25 gear items, 13 achievements
-│   ├── middleware/      # JWT auth guard & error formatter
-│   ├── models/          # Mongoose schemas (User, Island, Mission, Progress, ShopItem, PuzzleSession, etc.)
-│   ├── routes/          # /api/* Express routers
-│   ├── services/        # Judge0 CE client, evaluation engine, cryptographic validation, atomic rewards
-│   ├── tests/           # Node native unit tests (183 tests)
-│   ├── utils/           # seedAll, seedMegaMissions, judgeSmoke, mission validators
-│   └── server.js        # Express startup & idempotent Shop/Achievement seeding
-├── frontend/
-│   ├── public/          # Optimized explorer portraits, backdrop/drone artwork, favicon, _redirects
+Codeverse/
+├── backend/                            # Node.js 20 + Express 4 REST API
+│   ├── config/                         # Environment config & MongoDB Atlas connection
+│   ├── controllers/                    # Auth, User, Island, Mission, Submission, Shop, Achievement, Daily, Puzzle handlers
+│   ├── data/                           # 240 missions (core + hard + mega), 120 puzzles, 25 gear items, 13 achievements
+│   ├── middleware/                     # JWT auth middleware & centralized error handler
+│   ├── models/                         # User, Island, Mission, Progress, ShopItem, PuzzleSession, SubmissionHistory, Lease
+│   ├── routes/                         # /api/* Express routers & /api/health
+│   ├── services/                       # Judge0 CE client, evaluation engine, cryptographic validation, atomic rewards
+│   ├── tests/                          # Node native unit test suite (183 tests)
+│   ├── utils/                          # seedAll, seedMegaMissions, judgeSmoke, validators
+│   ├── .env.example                    # Backend environment template
+│   ├── package.json
+│   └── server.js                       # Express entrypoint & Shop/Achievement initialization
+│
+├── frontend/                           # React 18 + Vite 5 client application
+│   ├── public/                         # Favicon (favicon.svg), compressed avatars/drones/backdrops, _redirects
+│   │   ├── _redirects                  # SPA fallback rule (Netlify / Cloudflare Pages)
+│   │   ├── favicon.svg                 # Codeverse orbital icon SVG
+│   │   └── assets/                     # Optimized explorer, backdrop, drone & scene artwork
 │   ├── src/
-│   │   ├── components/  # Navbar, Footer, GalaxyAtlas3D, Planet3D, CodeEditorWrapper, Gear Locker, Settings
-│   │   ├── context/     # AuthContext & session state
-│   │   ├── data/        # 10 planets, 10 explorer tiers, equipment overrides, badge definitions
-│   │   ├── game/        # Rank calculations, language keys, progression helpers
-│   │   ├── hooks/       # API data hooks & equipped gear state
-│   │   ├── layouts/     # PublicLayout & MainLayout
-│   │   ├── pages/       # /, /login, /register, /map, /islands/:id, /missions/:id, /puzzles, /avatar, /shop, /achievements, /profile
-│   │   ├── services/    # Axios client (VITE_API_URL) & offline demoAdapter
-│   │   ├── styles/      # Cosmic Horizon tokens & unified buttons (.btn-solar, .btn-airlock, .btn-danger)
-│   │   └── three/       # Procedural planet shaders, clouds, rings & Explorer Satellite geometry
-│   ├── vercel.json      # SPA fallback rewrite for Vercel
-│   └── vite.config.js   # Manual Rollup chunks & /api dev proxy
-├── deploy/              # Extended production deployment & Judge0 CE Docker guides
-├── API_CONTRACT.md      # Full REST API specification
-└── package.json         # Root monorepo scripts
+│   │   ├── components/                 # Navbar, Footer, GalaxyAtlas3D, Planet3D, SpaceBackground, CodeEditorWrapper, Puzzles, Settings
+│   │   ├── context/                    # AuthContext & Demo session bootstrap
+│   │   ├── data/                       # 10 planets, 10 explorer tiers, equipment overrides, badge metadata
+│   │   ├── game/                       # Rank calculations, language keys, progression helpers
+│   │   ├── hooks/                      # Data fetching, daily challenge & equipped gear hooks
+│   │   ├── layouts/                    # PublicLayout & MainLayout
+│   │   ├── pages/                      # Landing, Login, Register, WorldMap, IslandDetails, Mission, Puzzles, Avatar, Shop, Achievements, Profile
+│   │   ├── services/                   # Axios client (VITE_API_URL) & offline demoAdapter
+│   │   ├── styles/                     # Cosmic Horizon tokens & unified buttons (.btn-solar, .btn-airlock, .btn-danger)
+│   │   └── three/                      # Procedural planet textures, clouds, rings & Explorer Satellite mesh
+│   ├── index.html                      # Metadata, SVG favicon link & Google Fonts
+│   ├── package.json
+│   ├── vercel.json                     # Vercel SPA rewrite rules
+│   └── vite.config.js                  # Selective chunking & local /api proxy
+│
+├── deploy/                             # Production hosting & self-hosted Judge0 CE Docker guides
+├── API_CONTRACT.md                     # Full REST API documentation
+├── package.json                        # Root helper scripts
+└── README.md
 ```
 
 ---
 
-## Local Development
+## Getting Started
 
 ### Prerequisites
 
 - **Node.js 20+** (required for built-in `fetch`, `AbortSignal.timeout`, and `node --test`)
+- **Git**
 - **MongoDB Atlas** cluster (or a local MongoDB replica set—required for multi-document transactions)
 - **Judge0 CE** instance (optional for Offline Demo Mode; required for live code execution)
-- Local `g++`, `javac`/`java`, and `python3` (only needed if running `npm run seed:mega` to re-validate expansion missions)
+- Local `g++`, `javac`/`java`, and `python3` *(optional — only needed if running `npm run seed:mega` locally)*
 
-### 1. Install Dependencies
+### 1. Clone & Install Dependencies
 
 ```bash
+git clone https://github.com/shashankshekhar1672007-oss/Codeverse.git
+cd Codeverse
 npm run install:all
 ```
 
@@ -150,7 +230,7 @@ JUDGE0_LANGUAGE_JAVA=62
 JUDGE0_LANGUAGE_PYTHON=71
 ```
 
-> **Dev Proxy:** Vite forwards `/api` requests from `http://localhost:5173` to `http://127.0.0.1:5001` automatically (`VITE_API_PROXY` override supported in `frontend/vite.config.js`).
+> **Local Dev Proxy:** Vite automatically forwards `/api` requests from `http://localhost:5173` to `http://127.0.0.1:5001` (`VITE_API_PROXY` override supported in [`frontend/vite.config.js`](frontend/vite.config.js)).
 
 ### 3. Seed & Verify the Database
 
@@ -160,7 +240,7 @@ npm run seed          # Seeds all 10 planets, 240 validated missions, 25 gear en
 npm run seed:status   # Verifies Islands: 10/10 | Missions: 240/240 (240 validated)
 ```
 
-### 4. Start Locally
+### 4. Run Locally
 
 Open two terminals from the repository root:
 
@@ -168,111 +248,102 @@ Open two terminals from the repository root:
 # Terminal 1 — Backend API (http://localhost:5001)
 npm run dev:backend
 
-# Terminal 2 — Frontend Vite Dev Server (http://localhost:5173)
+# Terminal 2 — Frontend Vite Server (http://localhost:5173)
 npm run dev:frontend
 ```
 
+| Script | Scope | Description |
+| --- | --- | --- |
+| `npm run install:all` | Root | Install dependencies in both `frontend` and `backend` |
+| `npm run dev:backend` | Root | Start Express API with `node --watch` on port `5001` |
+| `npm run dev:frontend` | Root | Start Vite dev server on port `5173` |
+| `npm test` | `backend/` | Run all `183` Node native unit tests |
+| `npm run seed` | `backend/` | Seed core, hard, and mega banks (`240` missions, `10` worlds) |
+| `npm run seed:mega` | `backend/` | Validate & publish the `153` expansion missions across all 10 worlds |
+| `npm run seed:status` | `backend/` | Print live Atlas document and reference-validation counts |
+| `npm run judge:smoke` | `backend/` | Test `C`, `C++17`, `Java`, `Python 3` and error verdicts on Judge0 CE |
+| `npm run build` | `frontend/` | Build production bundle into `frontend/dist/` |
+
 ---
 
-## Production Deployment
+## API Overview
 
-Codeverse deploys cleanly as two independent services: **Frontend SPA (`frontend/`)** + **Backend API (`backend/`)**, backed by **MongoDB Atlas** and **Judge0 CE**.
+Base URL (production): `https://codeverse-xmx7.onrender.com/api` · Full schema & payloads in [**API_CONTRACT.md**](./API_CONTRACT.md)
 
-### Step 1: Database — MongoDB Atlas
+| Group | Endpoints | Purpose |
+| --- | --- | --- |
+| **Health** | `GET /api/health` | Service readiness & status |
+| **Auth** | `POST /api/auth/register`, `POST /api/auth/login`, `GET /api/auth/me` | Explorer registration, JWT sign-in & profile hydration |
+| **Users & Gear** | `GET /api/users/profile`, `PUT /api/users/avatar`, `PUT /api/users/equipment`, `DELETE /api/users/equipment/:slot` | Profile telemetry, explorer selection & gear equipping |
+| **Worlds & Missions** | `GET /api/islands`, `GET /api/islands/:id`, `GET /api/missions/:id`, `GET /api/missions/:id/editorial`, `GET /api/missions/:id/history` | Sector progression, unlocked levels, editorials & past submissions |
+| **Code Execution** | `POST /api/submissions/run`, `POST /api/submissions/submit` | Sample/custom test execution & hidden authoritative grading |
+| **Daily & Puzzles** | `GET /api/daily`, `GET /api/puzzles`, `POST /api/puzzles/:id/:action` | Daily challenge streak & 120 interactive logic puzzles |
+| **Shop & Badges** | `GET /api/shop`, `POST /api/shop/purchase`, `GET /api/achievements` | Gear store purchases & milestone badge ledger |
 
-1. Provision an **M0** (or higher) cluster on [MongoDB Atlas](https://www.mongodb.com/atlas) (runs as a replica set by default).
-2. Create a database user with `readWrite` privileges on the `codeverse` database.
-3. Under **Network Access**, allow your backend host's egress IP(s) (or `0.0.0.0/0` for dynamic PaaS IPs).
-4. Seed the cluster once from `backend/` using your production `MONGODB_URI`:
-   ```bash
-   cd backend
-   npm run seed
-   npm run seed:status
-   ```
+---
 
-### Step 2: Code Sandbox — Judge0 CE
+## Deployment
 
-Use a RapidAPI Judge0 CE endpoint or self-host Judge0 CE (`v1.13.1`) on a Linux VM with [deploy/judge0/README.md](./deploy/judge0/README.md). Test connectivity from `backend/`:
+### Frontend SPA (Vercel)
 
-```bash
-cd backend && npm run judge:smoke
-```
-
-### Step 3: Backend API — Render / Railway / Fly.io
-
-- **Root Directory:** `backend`
-- **Build Command:** `npm ci`
-- **Start Command:** `npm start`
-- **Health Check Path:** `GET /api/health` → `200 OK` (`{ "data": { "status": "ok", "service": "codeverse-api" } }`)
-
-#### Required Backend Environment Variables
-
-| Variable | Value / Example | Notes |
-| :--- | :--- | :--- |
-| `NODE_ENV` | `production` | Enables `trust proxy` for accurate IP rate limiting behind PaaS proxies |
-| `PORT` | `5001` (or host-assigned) | Render injects `PORT` automatically |
-| `MONGODB_URI` | `mongodb+srv://.../codeverse?retryWrites=true&w=majority` | Must include replica-set access for transactions |
-| `JWT_SECRET` | 32+ character random string | Keep strictly secret on the server |
-| `CLIENT_ORIGIN` | `https://your-app.vercel.app` | **Exact frontend origin with no trailing `/`**. Comma-separate multiple origins (e.g. local + prod) |
-| `JUDGE0_API_URL` | `https://judge0.yourdomain.com` | Required for live code execution |
-| `JUDGE0_API_KEY` | `<token>` | `X-Auth-Token` or RapidAPI key (if required by your Judge0 instance) |
-| `JUDGE0_RAPIDAPI_HOST` | *(empty for self-hosted)* | Set only if using RapidAPI |
-| `JUDGE0_LANGUAGE_C` | `50` | Validated against Judge0 `/languages` |
-| `JUDGE0_LANGUAGE_CPP` | `54` | Validated against Judge0 `/languages` |
-| `JUDGE0_LANGUAGE_JAVA` | `62` | Validated against Judge0 `/languages` |
-| `JUDGE0_LANGUAGE_PYTHON` | `71` | Validated against Judge0 `/languages` |
-
-### Step 4: Frontend SPA — Vercel / Netlify / Cloudflare Pages
-
+- **Live URL:** [https://codeverse-three-psi.vercel.app/](https://codeverse-three-psi.vercel.app/)
 - **Root Directory:** `frontend`
 - **Build Command:** `npm ci && npm run build`
 - **Output Directory:** `dist`
-- **SPA Routing:** Configured automatically via [frontend/vercel.json](./frontend/vercel.json) (Vercel) and [frontend/public/_redirects](./frontend/public/_redirects) (Netlify / Cloudflare Pages).
+- **SPA Routing:** Configured in [`frontend/vercel.json`](frontend/vercel.json) (`/(.*) -> /index.html`).
 
-#### Frontend Environment Variables
+| Vercel Variable | Required | Value | Notes |
+| --- | :---: | --- | --- |
+| `VITE_API_URL` | Yes | `https://codeverse-xmx7.onrender.com/api` | **Must end with `/api`** (`backend/app.js` mounts routes under `/api`) |
+| `VITE_ENABLE_DEMO` | Opt | `true` | Optional — shows **Preview as AstraVega (Offline Demo)** on `/login` & `/register` |
 
-| Variable | Required | Value / Example | Notes |
-| :--- | :---: | :--- | :--- |
-| `VITE_API_URL` | Yes | `https://your-backend.onrender.com/api` | **Must include `/api` at the end** (`backend/app.js` mounts routes under `/api`) |
-| `VITE_ENABLE_DEMO` | Opt | `true` | Optional — shows **Preview as AstraVega (Offline Demo)** on production `/login` & `/register` |
+> **Important:** Vite inlines `VITE_*` variables at build time—trigger a **Redeploy** on Vercel after any environment variable change.
 
-> **Important:** Vite inlines `VITE_*` variables at build time. After adding or editing any env variable on Vercel/Netlify, always trigger a **Redeploy**.
+### Backend API (Render)
 
----
+- **Service Health:** [https://codeverse-xmx7.onrender.com/api/health](https://codeverse-xmx7.onrender.com/api/health)
+- **Root Directory:** `backend`
+- **Build Command:** `npm ci`
+- **Start Command:** `npm start`
 
-## Scripts & Verification
+| Render Variable | Value / Example | Notes |
+| --- | --- | --- |
+| `NODE_ENV` | `production` | Enables Express `trust proxy` for accurate IP rate limiting |
+| `PORT` | `5001` | Render assigns `PORT` automatically |
+| `MONGODB_URI` | `mongodb+srv://.../codeverse?retryWrites=true&w=majority` | MongoDB Atlas replica-set URI |
+| `JWT_SECRET` | 32+ character random string | Keep strictly server-side |
+| `CLIENT_ORIGIN` | `https://codeverse-three-psi.vercel.app` | Exact frontend origin (**no trailing `/`**; comma-separate multiple origins) |
+| `JUDGE0_API_URL` | `https://judge0.yourdomain.com` | Configured Judge0 CE endpoint |
+| `JUDGE0_API_KEY` | `<token>` | Judge0 `X-Auth-Token` or RapidAPI key (if used) |
+| `JUDGE0_RAPIDAPI_HOST` | *(empty for self-hosted)* | Only required for RapidAPI Judge0 |
+| `JUDGE0_LANGUAGE_C` / `CPP` / `JAVA` / `PYTHON` | `50` / `54` / `62` / `71` | Verified against Judge0 `/languages` |
 
-```bash
-# Run all 183 backend unit tests
-cd backend && npm test
+### Troubleshooting
 
-# Inspect seeded Atlas collection & validation totals
-cd backend && npm run seed:status
-
-# Seed / re-validate only the 153 mega-expansion missions locally
-cd backend && npm run seed:mega
-
-# Smoke-test Judge0 CE runtimes (C, C++17, Java, Python 3 + verdicts)
-cd backend && npm run judge:smoke
-
-# Production frontend build check
-cd frontend && npm run build
-```
-
-### Troubleshooting Deployments
-
-| Symptom | Cause & Fix |
-| :--- | :--- |
-| Sign In / Register fails or receives HTML on Vercel | `VITE_API_URL` is unset or missing the `/api` suffix. Set `VITE_API_URL=https://<backend-host>/api` and **Redeploy** Vercel. |
-| Browser reports CORS error against Render/Railway | Set `CLIENT_ORIGIN` on the backend to your exact Vercel URL (`https://your-app.vercel.app`, **no trailing `/`**). |
-| First login/request hangs for ~30–50s on Render free tier | Free-tier Web Services spin down when idle; ping `https://<backend-host>/api/health` to confirm cold wake. |
-| **Offline Demo** button is missing on Vercel | Production builds hide Demo Mode by default; set `VITE_ENABLE_DEMO=true` in Vercel and redeploy. |
-| Code submission returns `Internal Judge Error` | Verify `JUDGE0_API_URL`, `JUDGE0_API_KEY`, and language IDs (`50/54/62/71`) with `cd backend && npm run judge:smoke`. |
+| Symptom | Fix |
+| --- | --- |
+| Sign In / Register receives HTML or `404` on Vercel | Ensure `VITE_API_URL` ends with `/api` (`https://codeverse-xmx7.onrender.com/api`) and **Redeploy** Vercel. |
+| CORS blocked from Vercel browser tab | Set `CLIENT_ORIGIN` on Render to your exact Vercel URL with **no trailing `/`**. |
+| First API request takes ~30–50s on Render | Render free tier wakes from idle spin-down; hit `/api/health` to wake the service. |
+| Offline Demo button hidden on `/login` | Set `VITE_ENABLE_DEMO=true` in Vercel Environment Variables and redeploy. |
 
 ---
 
-## Additional Documentation
+## Author
 
-- **Full REST API Specification:** [API_CONTRACT.md](./API_CONTRACT.md)
-- **Extended Production Guide:** [deploy/README.md](./deploy/README.md)
-- **Self-Hosted Judge0 CE Guide:** [deploy/judge0/README.md](./deploy/judge0/README.md)
+**Shashank Shekhar Singh**  
+B.Tech in Computer Science & Engineering (2025–2029) · National Institute of Technology Patna
+
+[![Portfolio](https://img.shields.io/badge/Portfolio-Vercel-000000?style=flat-square&logo=vercel&logoColor=white)](https://portfolio-omega-sepia-38.vercel.app/)
+[![GitHub](https://img.shields.io/badge/GitHub-shashankshekhar1672007--oss-181717?style=flat-square&logo=github&logoColor=white)](https://github.com/shashankshekhar1672007-oss)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-shashank--shekhar--singh--nitp-0A66C2?style=flat-square&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/shashank-shekhar-singh-nitp/)
+[![LeetCode](https://img.shields.io/badge/LeetCode-shashank__16707-FFA116?style=flat-square&logo=leetcode&logoColor=black)](https://leetcode.com/u/shashank_16707/)
+[![Codeforces](https://img.shields.io/badge/Codeforces-baby__singh__07-1F8ACB?style=flat-square&logo=codeforces&logoColor=white)](https://codeforces.com/profile/baby_singh_07)
+[![CodeChef](https://img.shields.io/badge/CodeChef-baby__singh__07-5B4638?style=flat-square&logo=codechef&logoColor=white)](https://www.codechef.com/users/baby_singh_07)
+[![Email](https://img.shields.io/badge/Email-Contact-EA4335?style=flat-square&logo=gmail&logoColor=white)](mailto:shashank.shekhar.1672007@gmail.com)
+
+---
+
+<div align="center">
+  <sub>Built with React 18, Three.js, Monaco Editor, Express 4 & MongoDB Atlas · Deployed on Vercel & Render</sub>
+</div>
