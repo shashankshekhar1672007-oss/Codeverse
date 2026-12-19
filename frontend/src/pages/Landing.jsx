@@ -12,14 +12,14 @@ const HERO_PLANET = {
   name: "Horizon Prime",
   order: 77,
   visual: {
-    palette: ["#1e1b4b", "#090d16", "#f43f5e", "#2dd4bf"],
-    atmosphere: "#2dd4bf",
-    style: "aurora",
+    palette: ["#1e3a8a", "#070b1a", "#38bdf8", "#fbbf24"],
+    atmosphere: "#38bdf8",
+    style: "horizon",
     hasRings: true,
-    ringColor: "#fda4af",
-    tilt: 0.38,
+    ringColor: "#fde68a",
+    tilt: 0.34,
     moons: 2,
-    axialSpeed: 0.0018,
+    axialSpeed: 0.0021,
   },
 };
 
@@ -93,22 +93,38 @@ export default function Landing() {
             : "min-h-[100svh] pt-24 pb-16"
         }`}
       >
-        {/* Ambient cosmic backdrop glow */}
+        {/* Deep-Space Layered Nebula Backdrop (transparent so SpaceBackground stars shine cleanly) */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 z-0"
           style={{
-            background:
-              "radial-gradient(circle at 50% 48%, rgba(45, 212, 191, 0.14) 0%, rgba(244, 63, 94, 0.08) 36%, rgba(5, 7, 13, 0.96) 76%)",
+            background: [
+              "radial-gradient(ellipse 68% 58% at 50% 48%, rgba(56, 189, 248, 0.17) 0%, rgba(30, 58, 138, 0.14) 36%, transparent 72%)",
+              "radial-gradient(ellipse 46% 36% at 22% 26%, rgba(251, 191, 36, 0.11) 0%, transparent 68%)",
+              "radial-gradient(ellipse 52% 42% at 80% 74%, rgba(99, 102, 241, 0.15) 0%, transparent 70%)",
+              "linear-gradient(128deg, rgba(5, 7, 13, 0.22) 0%, rgba(12, 20, 42, 0.28) 48%, rgba(5, 7, 13, 0.35) 100%)",
+            ].join(", "),
           }}
         />
+
+        {/* Subtle Astrometric Orbital Arcs */}
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 1200 800"
+          preserveAspectRatio="xMidYMid slice"
+          className="pointer-events-none absolute inset-0 z-0 w-full h-full opacity-[0.14]"
+        >
+          <circle cx="600" cy="400" r="310" fill="none" stroke="rgba(148, 163, 184, 0.45)" strokeWidth="0.8" strokeDasharray="4 10" />
+          <circle cx="600" cy="400" r="440" fill="none" stroke="rgba(56, 189, 248, 0.35)" strokeWidth="0.7" />
+          <line x1="80" y1="400" x2="1120" y2="400" stroke="rgba(148, 163, 184, 0.2)" strokeWidth="0.6" />
+        </svg>
 
         {/* Revolving 3D Planet full-bleed behind the Hero Typography (zero box clipping) */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center"
         >
-          <div className="w-full h-full opacity-90">
+          <div className="w-full h-full opacity-100">
             <Planet3D
               planet={HERO_PLANET}
               fill
@@ -121,7 +137,7 @@ export default function Landing() {
             className="absolute inset-0"
             style={{
               background:
-                "radial-gradient(circle at 50% 50%, rgba(5,7,13,0.12) 0%, rgba(5,7,13,0.5) 58%, rgba(5,7,13,0.92) 100%)",
+                "radial-gradient(circle at 50% 50%, rgba(5,7,13,0.04) 0%, rgba(5,7,13,0.22) 58%, rgba(5,7,13,0.42) 100%)",
             }}
           />
         </div>

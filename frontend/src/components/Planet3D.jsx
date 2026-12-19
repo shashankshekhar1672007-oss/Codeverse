@@ -3,6 +3,7 @@ import * as THREE from "three";
 import {
   createAtmosphereHaloMaterial,
   createAtmosphereMaterial,
+  getCloudTexture,
   getPlanetTextures,
   getRingTexture,
 } from "../three/planetTextures.js";
@@ -58,15 +59,15 @@ export function Planet3D({
     let baseZ = computeCameraDistance(fov, aspect, planet.visual.hasRings, showMoons);
     camera.position.set(0, 0.1, baseZ);
 
-    const ambient = new THREE.AmbientLight(0x64748b, 0.58);
+    const ambient = new THREE.AmbientLight(0x475569, highRes ? 0.42 : 0.58);
     scene.add(ambient);
 
-    const keyLight = new THREE.DirectionalLight(0xfffbeb, 2.35);
-    keyLight.position.set(4.5, 2.5, 3.8);
+    const keyLight = new THREE.DirectionalLight(0xfff7ed, highRes ? 2.85 : 2.35);
+    keyLight.position.set(5.2, 2.8, 3.6);
     scene.add(keyLight);
 
-    const rimLight = new THREE.DirectionalLight(new THREE.Color(planet.visual.atmosphere), 1.0);
-    rimLight.position.set(-4.5, -1.8, -2.5);
+    const rimLight = new THREE.DirectionalLight(new THREE.Color(planet.visual.atmosphere), highRes ? 1.35 : 1.0);
+    rimLight.position.set(-4.8, -2.0, -2.8);
     scene.add(rimLight);
 
     const group = new THREE.Group();
@@ -74,25 +75,41 @@ export function Planet3D({
     scene.add(group);
 
     const { map, bumpMap } = getPlanetTextures(planet, highRes);
-    const sphereGeo = new THREE.SphereGeometry(1, 56, 40);
+    const sphereGeo = new THREE.SphereGeometry(1, highRes ? 64 : 56, highRes ? 48 : 40);
     const sphereMat = new THREE.MeshStandardMaterial({
       map,
       bumpMap,
-      bumpScale: 0.045,
-      roughness: 0.72,
-      metalness: 0.1,
+      bumpScale: highRes ? 0.055 : 0.045,
+      roughness: highRes ? 0.65 : 0.72,
+      metalness: 0.12,
     });
     const sphere = new THREE.Mesh(sphereGeo, sphereMat);
     group.add(sphere);
 
+    let cloudGeo = null;
+    let cloudMat = null;
+    let clouds = null;
+    if (highRes) {
+      cloudGeo = new THREE.SphereGeometry(1.016, 48, 36);
+      cloudMat = new THREE.MeshStandardMaterial({
+        map: getCloudTexture(),
+        transparent: true,
+        opacity: 0.58,
+        roughness: 0.9,
+        depthWrite: false,
+      });
+      clouds = new THREE.Mesh(cloudGeo, cloudMat);
+      group.add(clouds);
+    }
+
     // Subtle front-surface atmospheric limb
-    const limbGeo = new THREE.SphereGeometry(1.006, 44, 32);
-    const limbMat = createAtmosphereMaterial(planet.visual.atmosphere, 0.42);
+    const limbGeo = new THREE.SphereGeometry(highRes ? 1.022 : 1.006, 44, 32);
+    const limbMat = createAtmosphereMaterial(planet.visual.atmosphere, highRes ? 0.56 : 0.42);
     group.add(new THREE.Mesh(limbGeo, limbMat));
 
     // Smooth outer halo fading completely to zero before its boundary
-    const haloGeo = new THREE.SphereGeometry(1.22, 44, 32);
-    const haloMat = createAtmosphereHaloMaterial(planet.visual.atmosphere, 1.15);
+    const haloGeo = new THREE.SphereGeometry(highRes ? 1.24 : 1.22, 44, 32);
+    const haloMat = createAtmosphereHaloMaterial(planet.visual.atmosphere, highRes ? 1.25 : 1.15);
     group.add(new THREE.Mesh(haloGeo, haloMat));
 
     let ringGeo = null;
@@ -123,8 +140,12 @@ export function Planet3D({
     let moonGeo = null;
     let moonMat = null;
     if (showMoons && (planet.visual.moons || 0) > 0) {
-      moonGeo = new THREE.SphereGeometry(0.08, 20, 14);
-      moonMat = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.85 });
+      moonGeo = new THREE.SphereGeometry(0.068, 20, 14);
+      moonMat = new THREE.MeshStandardMaterial({
+        color: 0xe2e8f0,
+        roughness: 0.78,
+        metalness: 0.15,
+      });
       const count = Math.min(2, planet.visual.moons);
       for (let i = 0; i < count; i++) {
         const mesh = new THREE.Mesh(moonGeo, moonMat);
@@ -132,8 +153,9 @@ export function Planet3D({
         moons.push({
           mesh,
           radius: (planet.visual.hasRings ? 2.25 : 1.55) + i * 0.28,
-          speed: 0.28 + i * 0.16,
+          speed: 0.26 + i * 0.14,
           phase: i * 2.4,
+          inclination: i === 0 ? 0.24 : -0.2,
         });
       }
     }
@@ -200,6 +222,7 @@ export function Planet3D({
       t += 0.016;
       if (!reducedMotion && !dragging) {
         sphere.rotation.y += (planet.visual.axialSpeed || 0.0022) + dragVel;
+        if (clouds) clouds.rotation.y += ((planet.visual.axialSpeed || 0.0022) * 1.45) + dragVel * 0.7;
         dragVel *= 0.92;
       }
       if (fill && !reducedMotion) {
@@ -209,7 +232,11 @@ export function Planet3D({
       }
       for (const m of moons) {
         const a = t * m.speed + m.phase;
-        m.mesh.position.set(Math.cos(a) * m.radius, Math.sin(a * 0.8) * 0.22, Math.sin(a) * m.radius);
+        m.mesh.position.set(
+          Math.cos(a) * m.radius,
+          Math.sin(a * 0.9) * (m.inclination ?? 0.22),
+          Math.sin(a) * m.radius
+        );
       }
       renderer.render(scene, camera);
     }
@@ -258,6 +285,8 @@ export function Planet3D({
       }
       sphereGeo.dispose();
       sphereMat.dispose();
+      cloudGeo?.dispose();
+      cloudMat?.dispose();
       limbGeo.dispose();
       limbMat.dispose();
       haloGeo.dispose();
