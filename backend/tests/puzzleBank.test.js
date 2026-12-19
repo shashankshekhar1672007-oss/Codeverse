@@ -3,26 +3,29 @@ const assert = require("node:assert/strict");
 const { bank, byId, playable } = require("../data/puzzles");
 const expansion = require("../data/puzzles/expansion");
 const arrayExpansion = require("../data/puzzles/arrayArchipelago");
+const mega = require("../data/puzzles/mega");
 const { WEIGHTS, selectPuzzle, assignments, milestoneReached } = require("../services/puzzleSelectionService");
 const { validate, shortestRoute, workshopStep, detectiveCandidates } = require("../services/puzzleValidationService");
 const { checkedDraft } = require("../services/puzzleService");
 
-test("60 complete records include six puzzles per island and never serialize solution data", () => {
-  assert.equal(bank.length, 60);
-  assert.equal(byId.size, 60);
+test("120 complete records include twelve puzzles per island and never serialize solution data", () => {
+  assert.equal(bank.length, 120);
+  assert.equal(byId.size, 120);
   assert.equal(expansion.length, 27);
   assert.equal(arrayExpansion.length, 3);
+  assert.equal(mega.length, 60);
   const count = key => bank.reduce((m,p)=>m.set(p[key],(m.get(p[key])||0)+1),new Map());
   const islands = count("island");
   assert.equal(islands.size, 10);
   for (const [island, total] of islands) {
-    assert.equal(total, 6);
+    assert.equal(total, 12);
     assert.deepEqual([...expansion, ...arrayExpansion].filter(p => p.island === island).map(p => p.difficulty).sort(), ["Expert", "Hard", "Medium"]);
+    assert.equal(mega.filter(p => p.island === island).length, 6);
   }
   assert.equal(count("mechanic").size, 6);
   assert.equal(new Set(bank.filter(p => p.island === "array-archipelago").map(p => p.mechanic)).size, 6);
-  assert.equal(new Set(bank.map(p => p.title)).size, 60);
-  assert.ok([...expansion, ...arrayExpansion].every(p => p.tags.length >= 2 && new Set(p.tags).size === p.tags.length));
+  assert.equal(new Set(bank.map(p => p.title)).size, 120);
+  assert.ok([...expansion, ...arrayExpansion, ...mega].every(p => p.tags.length >= 2 && new Set(p.tags).size === p.tags.length));
   for (const p of bank) {
     for (const key of ["title","story","objective","instructions","explanation"]) assert.ok(p[key].length >= 12,p.id);
     assert.equal(new Set(p.hints).size,3,p.id);
@@ -47,8 +50,8 @@ test("difficulty uses 5/20/55/20 with all tiers available; weights renormalize a
 });
 
 test("assignments avoid repeats until the pool is exhausted and repeat a mechanic only when necessary", () => {
-  const rows=assignments("a",120,[],()=>0.52);
-  assert.equal(rows.length,60);
+  const rows=assignments("a",240,[],()=>0.52);
+  assert.equal(rows.length,120);
   assert.deepEqual(new Set(rows.map(row=>row.puzzleId)),new Set(byId.keys()));
   for (const [i,row] of rows.entries()) {
     assert.equal(row.milestone,(i+1)*2);
@@ -58,13 +61,14 @@ test("assignments avoid repeats until the pool is exhausted and repeat a mechani
       assert.ok(rows.slice(i).every(other=>byId.get(other.puzzleId).mechanic===previous));
     }
   }
-  assert.deepEqual(assignments("a",122,rows),[]);
+  assert.deepEqual(assignments("a",242,rows),[]);
   assert.equal(assignments("a",87,[],()=>0.52).length,43);
+  assert.equal(assignments("a",240,[],()=>0.52).length,120);
   assert.equal(milestoneReached(62),true);
   assert.equal(milestoneReached(86),true);
   assert.equal(milestoneReached(87),false);
-  assert.equal(milestoneReached(120),true);
-  assert.equal(milestoneReached(122),false);
+  assert.equal(milestoneReached(240),true);
+  assert.equal(milestoneReached(242),false);
   assert.deepEqual(assignments("a",3,[rows[0]]),[]);
   assert.equal(assignments("a",1,[]).length,0);
   assert.equal(assignments("a",2,[]).length,1);
@@ -137,6 +141,16 @@ const logic = {
     };
     return reach("A","E") && reach("C","D") && !reach("D","C") && shift === "Night";
   },
+  "sector-checksum": ([tot,win,rel]) => Number(tot)===[2,5,-1,4].reduce((a,b)=>a+b,0) && Number(win)===[5,-1,4].reduce((a,b)=>a+b,0) && rel==="Alpha",
+  "broken-tether": ([hd,nxt,dk]) => hd==="40" && nxt==="10" && dk==="North",
+  "chute-overflow": ([pops,top,deck]) => pops==="8, 2" && top==="5" && deck==="Port",
+  "drift-comparator": ([ord,cmp,bea]) => ord==="N4 N2 N3 N1" && cmp==="4" && bea==="Amber",
+  "cryo-upper-bound": ([fst,ret,prb]) => fst==="[4, 6)" && ret==="5" && prb==="3",
+  "yggdra-bst-gap": ([post,dp,vlt]) => post==="2 7 4 15 10" && dp==="2" && vlt==="East",
+  "vortex-bipartite": ([bip,ed,wng]) => bip==="No" && ed==="B-D" && wng==="West",
+  "fractal-call-count": ([ret,cls,cor]) => ret==="5" && cls==="9" && cor==="Beta",
+  "lexis-prefix-border": ([arr,bd,rel]) => arr==="0,0,1,2,3,0,1,2" && bd==="2" && rel==="Gamma",
+  "rift-coin-dp": ([d10,d11,gt]) => d10==="2" && d11==="3" && gt==="Omega",
 };
 for (const puzzle of bank.filter(p=>p.mechanic==="detective")) test(puzzle.id+": unique conclusion and required evidence",()=>{
   const suspects=puzzle.data.suspects.filter(s=>logic[puzzle.id](s.values)).map(s=>s.id);
@@ -170,6 +184,11 @@ const transmissions={
   "archivists-cipher":"BRINGTHEMAP","scrambled-scroll":"THEVAULTOPEN",
   "bisection-strip":"BOUNDATNINTH","mirror-dispatch":"RETURNATROOT","diagonal-vines":"PREFIXEND",
   "castaway-spindle":"HIDETHECHART",
+  "index-scan-cipher":"OXCASCAINDEX","tether-hop-cipher":"LIKNOTHOTPRE",
+  "chute-zigzag-cipher":"CHUTEOSPATUP","aurelia-pivot-cipher":"SOTRNAGEL",
+  "cryo-bounds-cipher":"BDENLOOSTUPB","yggdra-mirror-cipher":"TEEEDOOORTNR",
+  "vortex-rail-cipher":"WENADIRGDPEA","fractal-rotate-cipher":"RSIVORECRECU",
+  "lexis-spindle-cipher":"SPNTAGRRSISA","rift-reverse-cipher":"ATESEDPOSTAT",
 };
 for (const puzzle of bank.filter(p=>p.mechanic==="cipher")) test(puzzle.id+": calibrated key and independent transposition",()=>{
   const { data }=puzzle;
@@ -341,7 +360,18 @@ function traceBrokenLedger() {
 const traces={"sandstorm-sort":traceMerge,"recursion-mirror":()=>traceWrap(3),"tower-of-echoes":traceHanoi,
   "unwinding-spell":traceTotals,"palindrome-gate":tracePalindrome,"two-handed-ferryman":traceFerryman,
   "bell-between-towers":traceBells,"equal-key-tribunal":traceTribunal,"rerooted-lanterns":traceLanterns,"forked-echo":traceFork,
-  "broken-tide-ledger":traceBrokenLedger};
+  "broken-tide-ledger":traceBrokenLedger,
+  "sliding-flux-window":()=>["9,13","13"],
+  "cycle-fast-slow":()=>["1-2,2-1","3","3"],
+  "two-stack-queue":()=>["7,4","4,7"],
+  "lomuto-partition-trace":()=>["2","2,3,5,6,8"],
+  "rotated-array-search":()=>["3","4,6","4"],
+  "bst-delete-successor":()=>["12,10","10","11"],
+  "dijkstra-relax-step":()=>["ABCD","0,2,5,6"],
+  "power-fast-trace":()=>["1,2,4,32","4"],
+  "rabin-karp-roll":()=>["14,42","1"],
+  "knapsack-reverse-loop":()=>["0,0,3,3,3,3","0,0,3,4,4,7"],
+};
 for (const puzzle of bank.filter(p=>p.mechanic==="code")) test(puzzle.id+": independently simulated execution and wrong repair",()=>{
   const trace=traces[puzzle.id]();
   assert.deepEqual(trace,puzzle.solution.trace);

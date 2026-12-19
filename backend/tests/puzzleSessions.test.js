@@ -6,6 +6,7 @@ const { createRewardService } = require("../services/rewardService");
 const { bank, byId } = require("../data/puzzles");
 const expansion = require("../data/puzzles/expansion");
 const arrayExpansion = require("../data/puzzles/arrayArchipelago");
+const mega = require("../data/puzzles/mega");
 const { shortestRoute } = require("../services/puzzleValidationService");
 const { buildJournal } = require("../services/profileService");
 const { unlockEligible } = require("../services/achievementService");
@@ -96,7 +97,7 @@ test("catalogue exposes all islands and only public previews before any assignme
   const { service, add, db } = fixture();
   const initial = await service.lobby("a");
   assert.equal(initial.missionsToNext, 2);
-  assert.equal(initial.catalogue.length, 60);
+  assert.equal(initial.catalogue.length, 120);
   const islandCounts = new Map();
   for (const row of initial.catalogue) {
     islandCounts.set(row.islandId, (islandCounts.get(row.islandId) ?? 0) + 1);
@@ -107,7 +108,7 @@ test("catalogue exposes all islands and only public previews before any assignme
     assert.equal(row.status, "locked");
   }
   assert.equal(islandCounts.size, 10);
-  assert.ok([...islandCounts.values()].every(count => count === 6));
+  assert.ok([...islandCounts.values()].every(count => count === 12));
   assert.equal(initial.catalogue.find(row => row.islandId === "tree-of-secrets").islandName, "Tree of Secrets");
   assert.equal(initial.catalogue.find(row => row.islandId === "stack-queue-depths").islandName, "Stack & Queue Depths");
   add("a", "mission-one");
@@ -127,7 +128,7 @@ test("catalogue statuses track only the player's assignments, skip, and complete
   assert.equal(selected(initial).status, "available");
   assert.equal(selected(initial).sessionId, row.id);
   assert.equal(initial.missionsToNext, 2);
-  assert.equal(initial.catalogue.filter(entry => entry.status === "locked").length, 59);
+  assert.equal(initial.catalogue.filter(entry => entry.status === "locked").length, 119);
 
   row = await doAct(f.service, "a", row, "start");
   assert.equal(selected(await f.service.lobby("a")).sessionStatus, "active");
@@ -148,8 +149,8 @@ test("catalogue statuses track only the player's assignments, skip, and complete
   f.add("a", "mission-three");
   const approaching = await f.service.lobby("a");
   assert.equal(approaching.missionsToNext, 1);
-  assert.equal(approaching.catalogue.filter(entry => entry.status === "upcoming").length, 50);
-  assert.equal(approaching.catalogue.filter(entry => entry.status === "locked").length, 9);
+  assert.equal(approaching.catalogue.filter(entry => entry.status === "upcoming").length, 100);
+  assert.equal(approaching.catalogue.filter(entry => entry.status === "locked").length, 19);
   f.add("a", "mission-four");
   const refreshed = await createPuzzleService(f.options).lobby("a");
   assert.equal(refreshed.history.length, 2);
@@ -158,7 +159,7 @@ test("catalogue statuses track only the player's assignments, skip, and complete
   assert.equal(selected(refreshed).sessionId, row.id);
 });
 
-test("legacy sessions survive and 87 missions earn only 43 of the 60 catalogue entries", async () => {
+test("legacy sessions survive and 87 missions earn only 43 of the 120 catalogue entries", async () => {
   const f = fixture();
   const original = bank.filter(puzzle => !puzzle.tags);
   const existing = await f.options.Sessions.insertMany(original.map((puzzle, i) =>
@@ -183,21 +184,21 @@ test("legacy sessions survive and 87 missions earn only 43 of the 60 catalogue e
   assert.equal(final.missionsTotal, 87);
   assert.equal(final.nextReachable, false);
   assert.equal(final.exhausted, false);
-  assert.equal(final.catalogue.filter(row => row.status === "locked").length, 17);
+  assert.equal(final.catalogue.filter(row => row.status === "locked").length, 77);
   for (const row of existing) assert.equal(final.history.find(session => session.puzzleId === row.puzzleId).id, row._id);
   assert.deepEqual(f.db.rows.slice(0, existing.length), storedHistory);
   assert.equal(f.db.coins.get("a"), credited);
   assert.deepEqual(await f.service.lobby("a"), final);
 });
 
-test("all 30 expansion puzzles accept their playable interactions, release hints and explanations, and award coins once", async () => {
-  const f = fixture(120);
-  for (let i=1; i<=120; i++) f.add("a", "mission-"+i);
+test("all 90 expansion & mega puzzles accept their playable interactions, release hints and explanations, and award coins once", async () => {
+  const f = fixture(240);
+  for (let i=1; i<=240; i++) f.add("a", "mission-"+i);
   const lobby = await f.service.lobby("a");
-  assert.equal(lobby.history.length,60);
+  assert.equal(lobby.history.length,120);
   assert.equal(lobby.exhausted,true);
   let balance = 0;
-  for (const puzzle of [...expansion, ...arrayExpansion]) {
+  for (const puzzle of [...expansion, ...arrayExpansion, ...mega]) {
     const id = lobby.history.find(row => row.puzzleId === puzzle.id).id;
     let row = await f.service.open("a", id);
     assert.deepEqual(row.puzzle.tags,puzzle.tags);

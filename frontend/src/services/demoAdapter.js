@@ -250,7 +250,7 @@ function buildIslandDto(planet, state) {
     const prevId = missionIdFor(planet.id, level - 1);
     const done = Boolean(state.completedMissions[id]);
     const unlocked = level === 1 || Boolean(state.completedMissions[prevId]);
-    const difficulty = level <= 2 ? "apprentice" : level <= 4 ? "journeyman" : "master";
+    const difficulty = level <= 6 ? "apprentice" : level <= 14 ? "journeyman" : "master";
     const metrics = state.missionMetrics?.[id];
     return {
       id,
@@ -287,7 +287,7 @@ function buildIslandDto(planet, state) {
 function buildMissionDto(id, state) {
   const parsed = parseMissionId(id) ?? { planet: PLANETS[0], level: 1 };
   const { planet, level } = parsed;
-  const difficulty = level <= 2 ? "apprentice" : level <= 4 ? "journeyman" : "master";
+  const difficulty = level <= 6 ? "apprentice" : level <= 14 ? "journeyman" : "master";
   const nextId = level < planet.totalLevels ? missionIdFor(planet.id, level + 1) : null;
 
   const metrics = state.missionMetrics?.[missionIdFor(planet.id, level)];
@@ -301,9 +301,9 @@ function buildMissionDto(id, state) {
     totalLevels: planet.totalLevels,
     difficulty,
     isBoss: level === planet.totalLevels,
-    stage: level <= 2 ? "Cadet" : level <= 4 ? "Navigator" : "Commander",
+    stage: level <= 8 ? "Cadet" : level <= 16 ? "Navigator" : "Commander",
     introduction: `Telemetry anomaly detected in ${planet.name} orbital sector ${level} (${planet.topic}).`,
-    description: `Given an array of N orbital sensor readings on ${planet.name}, compute and print the sum of all active telemetry readings.\n\n(Demo Sandbox Mission — connect MongoDB Atlas to load all 87 full algorithmic problems and live Judge0 evaluation.)`,
+    description: `Given an array of N orbital sensor readings on ${planet.name}, compute and print the sum of all active telemetry readings.\n\n(Demo Sandbox Mission — connect MongoDB Atlas to load all 240 full algorithmic problems and live Judge0 evaluation.)`,
     inputFormat: "First line: integer N (1 ≤ N ≤ 1000). Second line: N space-separated integers.",
     outputFormat: "Print a single integer representing the aggregated telemetry signal.",
     constraints: "1 ≤ N ≤ 1000 · -10^6 ≤ reading[i] ≤ 10^6",
@@ -781,7 +781,7 @@ export async function handleDemoRequest(config) {
       current,
       history,
       missionsCompleted: Object.keys(state.completedMissions).length,
-      missionsTotal: 60,
+      missionsTotal: 240,
       missionsToNext: 2 - (Object.keys(state.completedMissions).length % 2),
       nextReachable: true,
       exhausted: false,

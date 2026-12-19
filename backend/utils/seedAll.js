@@ -54,7 +54,7 @@ async function printStatus() {
 
   console.log(`Database: ${mongoose.connection.db.databaseName}`);
   console.log(
-    `Totals -> Islands: ${islands.length}/10 | Missions: ${missions.length}/87 (${totalValidated} validated) | ShopItems: ${shopCount} | Achievements: ${achievementCount} | Users: ${userCount}`
+    `Totals -> Islands: ${islands.length}/10 | Missions: ${missions.length}/240 (${totalValidated} validated) | ShopItems: ${shopCount} | Achievements: ${achievementCount} | Users: ${userCount}`
   );
   for (const island of islands) {
     const stats = byIsland.get(String(island._id)) || { total: 0, validated: 0 };
@@ -115,6 +115,9 @@ async function main() {
 
   console.log("[seed] Seeding 27 Hard expansion missions...");
   await runWithRetries("seedHardMissions.js", ["--publish"]);
+
+  console.log("[seed] Seeding 153 Mega expansion missions...");
+  await runWithRetries("seedMegaMissions.js", ["--publish"]);
 
   await mongoose.connect(process.env.MONGODB_URI);
   await printStatus();

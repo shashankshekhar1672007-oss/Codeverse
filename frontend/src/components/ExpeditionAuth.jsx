@@ -28,7 +28,7 @@ export function ExpeditionAuth({ variant, title, introduction, error, children, 
             {isNew ? "Start Your Journey" : "Resume Your Progress"}
           </strong>
           <span className="font-mono text-xs text-mist">
-            {isNew ? "10 WORLDS · 87 CODING MISSIONS" : "CODEVERSE · UNIVERSE OF CODING"}
+            {isNew ? "10 WORLDS · 240 CODING MISSIONS" : "CODEVERSE · UNIVERSE OF CODING"}
           </span>
         </figcaption>
       </figure>

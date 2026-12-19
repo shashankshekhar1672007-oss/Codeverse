@@ -7,12 +7,12 @@ An interactive space-exploration coding game for mastering **Data Structures & A
 ## Key Features
 
 - **Interactive Star Map (`Three.js`)**: Rotating starfield, 10 procedural planets with orbital rings, atmospheric glows, an orbiting Explorer Beacon tracking your active world, keyboard/arrow navigation, and live sector progress tracking.
-- **87 Algorithmic Missions across 10 DSA Topics**: Built-in **Monaco Editor** code workspace with adjustable font size (`12px`–`16px`), expandable editor pane, per-language draft persistence (`C++17`, `Python 3`, `Java`, `C`), **Submission History** snapshot restore, sample execution, custom `stdin` testing, hidden server-side evaluation, hints, interactive **Algorithm Visualizer** (`Play / Pause / Step / Reset`), and editorials.
+- **240 Algorithmic Missions across 10 DSA Topics**: Built-in **Monaco Editor** code workspace with adjustable font size (`12px`–`16px`), expandable editor pane, per-language draft persistence (`C++17`, `Python 3`, `Java`, `C`), **Submission History** snapshot restore, sample execution, custom `stdin` testing, hidden server-side evaluation, hints, interactive **Algorithm Visualizer** (`Play / Pause / Step / Reset`), and editorials.
 - **1–3 Star Ratings & Timed Boss Levels**: Every cleared mission awards 1–3 performance stars based on execution speed and memory (`Progress` tracking), and each planet's final level is a timed **Boss Level** with a 15-minute challenge countdown and optional Practice Mode toggle.
 - **Daily Coding Challenge & Streak Multipliers**: Deterministic UTC daily mission rotation on **Profile** and **Star Map** with live countdown timer, consecutive-day streak tracking, and `1x / 1.5x / 2x` Star Credit / XP bonus rewards.
 - **Server-Authoritative Judge0 Evaluation & Queueing**: User submissions run exclusively inside isolated **Judge0 CE** sandboxes guarded by a server-side concurrency queue (`maxConcurrent = 3`) and 60s backend catalog caching. Hidden test inputs/outputs are never exposed to the client, and completions credit XP, coins, achievements, puzzle milestones, and **Sector Bonuses** atomically via MongoDB transactions.
 - **Level & Sector Progression**: Level 1 of every planet is unlocked from the start so players can pick any DSA topic right away; subsequent levels unlock sequentially upon verified completion, and clearing every mission on a planet grants a one-time **Sector Bonus**.
-- **60 Logic Puzzles**: Every 2 solved coding missions unlock a bonus interactive puzzle across 6 challenge mechanics (*Logic Board*, *Order Builder*, *Cipher Decoder*, *Grid Path*, *Memory Lab*, and *Code Fix*) with saved drafts and progressive hints.
+- **120 Logic Puzzles**: Every 2 solved coding missions unlock a bonus interactive puzzle across 6 challenge mechanics (*Logic Board*, *Order Builder*, *Cipher Decoder*, *Grid Path*, *Memory Lab*, and *Code Fix*) with saved drafts and progressive hints.
 - **10 Hierarchical Space Explorers**: Explorers `EXP-01` (`Astra Vega`) and `EXP-02` (`Orion Hale`) are unlocked by default, while `EXP-03` through `EXP-10` (`Lyra Solis` up to `Aetherion Prime`) unlock progressively using earned Star Credits (`120`–`1500` Coins).
 - **Gear Shop, Space Drone Perks & Profile Gear Locker**: Purchase **22 cosmetic items** across **Visor Frames** (7), **Orbital Backdrops** (7), and **Space Drones** (8) — equipped Space Drones grant active `+5%` to `+25%` Star Credit gameplay bonuses — with strict one-time purchase protection and live equip/remove from **Gear Shop** or **Profile → Gear Locker**.
 - **Procedural Web Audio SFX & Badges**: Built-in Web Audio API synthesizer (`click`, `pass`, `error`, `coin`, `fanfare`) with audio mute/volume controls and confirmed account sign-out on **Profile → Settings & Account**, plus **13 badges** earned purely through gameplay milestones.
@@ -24,16 +24,16 @@ An interactive space-exploration coding game for mastering **Data Structures & A
 
 | Sector | Planet | DSA Topic | Missions |
 | :--- | :--- | :--- | :--- |
-| `SEC-01` | **Indexia Prime** | Arrays | 15 Levels |
-| `SEC-02` | **Lexis-9** | Strings | 8 Levels |
-| `SEC-03` | **Nexa Chain** | Linked Lists | 8 Levels |
-| `SEC-04` | **Chrono-Well** | Stacks & Queues | 8 Levels |
-| `SEC-05` | **Aurelia Drift** | Sorting | 8 Levels |
-| `SEC-06` | **Kryo-Apex** | Searching | 8 Levels |
-| `SEC-07` | **Fractalis** | Recursion | 8 Levels |
-| `SEC-08` | **Yggdra-Core** | Trees & BST | 8 Levels |
-| `SEC-09` | **Vortex Relay** | Graphs | 8 Levels |
-| `SEC-10` | **Chrono-Rift X** | Dynamic Programming | 8 Levels |
+| `SEC-01` | **Indexia Prime** | Arrays | 24 Levels |
+| `SEC-02` | **Lexis-9** | Strings | 24 Levels |
+| `SEC-03` | **Nexa Chain** | Linked Lists | 24 Levels |
+| `SEC-04` | **Chrono-Well** | Stacks & Queues | 24 Levels |
+| `SEC-05` | **Aurelia Drift** | Sorting | 24 Levels |
+| `SEC-06` | **Kryo-Apex** | Searching | 24 Levels |
+| `SEC-07` | **Fractalis** | Recursion | 24 Levels |
+| `SEC-08` | **Yggdra-Core** | Trees & BST | 24 Levels |
+| `SEC-09` | **Vortex Relay** | Graphs | 24 Levels |
+| `SEC-10` | **Chrono-Rift X** | Dynamic Programming | 24 Levels |
 
 ---
 
@@ -52,7 +52,7 @@ An interactive space-exploration coding game for mastering **Data Structures & A
 ├── backend/
 │   ├── config/          # Environment & MongoDB connection
 │   ├── controllers/     # Express HTTP handlers
-│   ├── data/            # 87 missions, 60 puzzles, 25 inventory definitions, 13 achievements, 10 explorers
+│   ├── data/            # 240 missions, 120 puzzles, 25 inventory definitions, 13 achievements, 10 explorers
 │   ├── middleware/      # JWT auth & error handling
 │   ├── models/          # Mongoose schemas (User, Island, Mission, Progress, ShopItem, etc.)
 │   ├── routes/          # /api/* Express routers
@@ -124,7 +124,7 @@ JUDGE0_LANGUAGE_PYTHON=71
 
 ```bash
 cd backend
-npm run seed          # Seeds all 10 planets, 87 missions, 25 gear entries & 13 badges
+npm run seed          # Seeds all 10 planets, 240 missions, 25 gear entries & 13 badges
 npm run seed:status   # Verifies seeded document & reference-validation counts
 ```
 

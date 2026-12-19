@@ -39,7 +39,7 @@ export function Footer({ compact = false }) {
       <footer className="border-t border-starlight/10 bg-void/90 py-3.5 px-4 sm:px-8">
         <div className="max-w-[92rem] mx-auto flex flex-wrap items-center justify-between gap-3 font-mono text-[11px] uppercase tracking-[0.18em] text-mist/75">
           <span>Codeverse · Universe of Coding</span>
-          <span className="text-mist/60">10 Sectors · 87 Missions · 60 Puzzles</span>
+          <span className="text-mist/60">10 Sectors · 240 Missions · 120 Puzzles</span>
         </div>
       </footer>
     );
@@ -60,7 +60,7 @@ export function Footer({ compact = false }) {
             </p>
             <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded bg-hull/60 border border-starlight/10 font-mono text-[11px] text-mist">
               <span className="w-1.5 h-1.5 rounded-sm bg-emerald" />
-              <span>10 Star Sectors · 87 Missions · 60 Puzzles</span>
+              <span>10 Star Sectors · 240 Missions · 120 Puzzles</span>
             </div>
           </div>
 

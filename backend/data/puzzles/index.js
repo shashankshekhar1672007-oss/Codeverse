@@ -1,5 +1,5 @@
 const original = ["detective", "arrangement", "cipher", "maze", "workshop", "code"].flatMap(file => require("./" + file));
-const bank = [...original, ...require("./expansion"), ...require("./arrayArchipelago")];
+const bank = [...original, ...require("./expansion"), ...require("./arrayArchipelago"), ...require("./mega")];
 const byId = new Map(bank.map(puzzle => [puzzle.id, puzzle]));
 function playable(puzzle) {
   const { solution, hints, explanation, data, ...info } = puzzle;

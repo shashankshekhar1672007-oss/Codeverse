@@ -11,7 +11,7 @@ export const PLANETS = [
     description:
       "A banded sapphire-and-gold ringed planet whose equatorial telemetry rings store contiguous data blocks from sector zero to the outer horizon.",
     order: 1,
-    totalLevels: 15,
+    totalLevels: 24,
     routes: ["linked-isles", "sorting-sands", "recursion-realm"],
     completionReward: { coins: 150, xp: 300, artifact: "Chronometer Core of Index Zero" },
     visual: {
@@ -35,7 +35,7 @@ export const PLANETS = [
     description:
       "An emerald exo-moon wrapped in glowing bioluminescent flora that pulses encoded character sequences across its twilight terminator.",
     order: 2,
-    totalLevels: 8,
+    totalLevels: 24,
     routes: ["array-archipelago", "linked-isles", "tree-of-secrets"],
     completionReward: { coins: 200, xp: 400, artifact: "Quantum Cipher Stylus" },
     visual: {
@@ -58,7 +58,7 @@ export const PLANETS = [
     description:
       "A constellation of magnetized planetoids bound only by high-energy plasma tethers. Each node holds coordinates solely to the next hull in line.",
     order: 3,
-    totalLevels: 8,
+    totalLevels: 24,
     routes: ["array-archipelago", "stringwood-forest", "stack-queue-depths", "tree-of-secrets"],
     completionReward: { coins: 250, xp: 500, artifact: "Mag-Lock Vector Tether" },
     visual: {
@@ -82,7 +82,7 @@ export const PLANETS = [
     description:
       "A deep oceanic super-Earth crossed by vertical orbital elevators—some operating strictly last-in-first-out, others dispatching cargo in arrival order.",
     order: 4,
-    totalLevels: 8,
+    totalLevels: 24,
     routes: ["linked-isles", "sorting-sands"],
     completionReward: { coins: 300, xp: 600, artifact: "LIFO Gravity Plumb-Core" },
     visual: {
@@ -105,7 +105,7 @@ export const PLANETS = [
     description:
       "A sun-scorched amber world swept by supersonic silicate bands that naturally stratify dust grains by density—a cosmic proving ground for order.",
     order: 5,
-    totalLevels: 8,
+    totalLevels: 24,
     routes: ["array-archipelago", "stack-queue-depths"],
     completionReward: { coins: 350, xp: 700, artifact: "Solar Partition Sieve" },
     visual: {
@@ -129,7 +129,7 @@ export const PLANETS = [
     description:
       "An ultra-bright cryogenic world jagged with methane glaciers. Navigation beacons embedded in its ice require logarithmic halving to pinpoint.",
     order: 6,
-    totalLevels: 8,
+    totalLevels: 24,
     routes: ["tree-of-secrets", "graphbound-kingdom", "dynamic-programming-dimension"],
     completionReward: { coins: 400, xp: 800, artifact: "Cryo-Bisection Sextant" },
     visual: {
@@ -153,7 +153,7 @@ export const PLANETS = [
     description:
       "A geometric exo-world encased in concentric Dyson shells. Every aperture opens onto a smaller twin chamber until you strike the base-case core.",
     order: 7,
-    totalLevels: 8,
+    totalLevels: 24,
     routes: ["array-archipelago", "stringwood-forest"],
     completionReward: { coins: 450, xp: 900, artifact: "Nested Gyro-Astrolabe" },
     visual: {
@@ -177,7 +177,7 @@ export const PLANETS = [
     description:
       "A colossal world-tree station spanning planetary orbit, whose branching transit conduits fork deterministically into lesser and greater sectors.",
     order: 8,
-    totalLevels: 8,
+    totalLevels: 24,
     routes: ["stringwood-forest", "linked-isles", "searching-peaks", "graphbound-kingdom"],
     completionReward: { coins: 500, xp: 1000, artifact: "Crown of Balanced Nodes" },
     visual: {
@@ -200,7 +200,7 @@ export const PLANETS = [
     description:
       "A volcanic-iron megastructure laced with glowing hyperspace relays. Mastering shortest-toll trajectories and topological clearances is survival.",
     order: 9,
-    totalLevels: 8,
+    totalLevels: 24,
     routes: ["searching-peaks", "tree-of-secrets", "dynamic-programming-dimension"],
     completionReward: { coins: 600, xp: 1200, artifact: "Dijkstra Warp Core" },
     visual: {
@@ -223,7 +223,7 @@ export const PLANETS = [
     description:
       "An anomalous horizon pulsing beside an accretion disk. Recording each solved sub-state into quantum memory lets navigators traverse folded spacetime.",
     order: 10,
-    totalLevels: 8,
+    totalLevels: 24,
     routes: ["searching-peaks", "graphbound-kingdom"],
     completionReward: { coins: 750, xp: 1500, artifact: "Chrono-Memoization Singularity Prism" },
     visual: {

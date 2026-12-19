@@ -10,6 +10,7 @@
     "validate:mission": "node utils/validateMission.js",
     "judge:smoke": "node utils/judgeSmoke.js",
     "seed": "node utils/seedAll.js",
+    "seed:mega": "node utils/seedMegaMissions.js --publish",
     "seed:status": "node utils/seedAll.js --status"
   },
   "dependencies": {
