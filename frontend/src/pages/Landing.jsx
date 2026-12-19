@@ -239,7 +239,7 @@ export default function Landing() {
                   Built-in Code Compiler
                 </p>
                 <p className="font-heading text-lg sm:text-xl font-semibold text-starlight">
-                  Run and test real code across 10 planets, 87 missions, and 60 logic puzzles.
+                  Run and test real code across 10 planets, 240 missions, and 120 logic puzzles.
                 </p>
               </div>
               <Link to="/map" className="btn-orbit-pill py-2 px-5 text-xs shrink-0">
