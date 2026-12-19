@@ -147,8 +147,8 @@ export default function Landing() {
             <span className="h-px flex-1 bg-gradient-to-l from-transparent to-starlight/35" />
           </div>
 
-          <p className="font-heading font-medium tracking-wide max-w-2xl mx-auto text-sm sm:text-base md:text-lg text-starlight/85 leading-relaxed pt-1">
-            Master data structures and algorithms across 10 worlds.
+          <p className="font-heading font-medium tracking-wide max-w-2xl mx-auto text-base sm:text-lg text-starlight/90 leading-relaxed pt-1">
+            Chart 10 planetary worlds through code — solve algorithms, beat boss trials, and level up your explorer.
           </p>
 
           <div className="flex flex-wrap items-center justify-center gap-4 pt-3">
