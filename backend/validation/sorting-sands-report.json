@@ -3,7 +3,7 @@
   "missions": [
     {
       "level": 1,
-      "id": "6b24d715367e4271f9f63112",
+      "id": "6b260b444ff369a486107fa1",
       "title": "The Scattered Survey Stakes",
       "status": "passed",
       "languages": [
@@ -15,7 +15,7 @@
     },
     {
       "level": 2,
-      "id": "6b24d715367e4271f9f63113",
+      "id": "6b260b484ff369a486107fa2",
       "title": "The Customs Priority Roll",
       "status": "passed",
       "languages": [
@@ -27,7 +27,7 @@
     },
     {
       "level": 3,
-      "id": "6b24d715367e4271f9f63114",
+      "id": "6b260b604ff369a486107fa3",
       "title": "The Unified Dune Claims",
       "status": "passed",
       "languages": [
@@ -39,7 +39,7 @@
     },
     {
       "level": 4,
-      "id": "6b24d715367e4271f9f63115",
+      "id": "6b260b674ff369a486107fa4",
       "title": "The Balanced Camel Loads",
       "status": "passed",
       "languages": [
@@ -51,7 +51,7 @@
     },
     {
       "level": 5,
-      "id": "6b24d715367e4271f9f63116",
+      "id": "6b260b6e4ff369a486107fa6",
       "title": "The Closing Bazaar",
       "status": "passed",
       "languages": [

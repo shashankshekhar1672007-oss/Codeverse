@@ -218,27 +218,36 @@ export default function Shop() {
 
       {catalogue && (
         <>
-          <nav aria-label="Outfitter categories" className="flex flex-wrap gap-2">
-            {categories.map((entry) => (
-              <button
-                key={entry.id}
-                type="button"
-                aria-pressed={category.id === entry.id}
-                disabled={buying}
-                className={category.id === entry.id ? "btn-solar py-2 px-4 text-xs" : "btn-airlock py-2 px-4 text-xs"}
-                onClick={() => {
-                  setCategory(entry);
-                  setSearchParams({ slot: entry.id }, { replace: true });
-                  setSelectedId(null);
-                  setNotice("");
-                  setPurchaseError("");
-                }}
-              >
-                <entry.Icon size={15} aria-hidden="true" />
-                <span>{entry.label}</span>
-              </button>
-            ))}
-          </nav>
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <nav aria-label="Gear Shop categories" className="flex flex-wrap gap-2">
+              {categories.map((entry) => {
+                const slotCount = catalogue.filter((item) => item.slot === entry.id).length;
+                return (
+                  <button
+                    key={entry.id}
+                    type="button"
+                    aria-pressed={category.id === entry.id}
+                    disabled={buying}
+                    className={category.id === entry.id ? "btn-solar py-2 px-4 text-xs" : "btn-airlock py-2 px-4 text-xs"}
+                    onClick={() => {
+                      setCategory(entry);
+                      setSearchParams({ slot: entry.id }, { replace: true });
+                      setSelectedId(null);
+                      setNotice("");
+                      setPurchaseError("");
+                    }}
+                  >
+                    <entry.Icon size={15} aria-hidden="true" />
+                    <span>{entry.label}</span>
+                    <span className="font-mono text-[10px] opacity-75">({slotCount})</span>
+                  </button>
+                );
+              })}
+            </nav>
+            <span className="font-mono text-xs text-mist">
+              <strong className="text-ion">{items.filter(isOwned).length}</strong> / {items.length} owned
+            </span>
+          </div>
 
           <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1.55fr)_minmax(0,1fr)]">
             <section aria-label={category.label} className="min-w-0">

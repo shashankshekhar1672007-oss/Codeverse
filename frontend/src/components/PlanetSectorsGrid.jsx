@@ -1,3 +1,4 @@
+import { motion } from "motion/react";
 import { CheckCircle2, Orbit } from "lucide-react";
 import { Link } from "react-router-dom";
 import { PLANETS } from "../data/planets.js";
@@ -35,9 +36,11 @@ export function PlanetSectorsGrid({ expeditions = [] }) {
           const isCleared = total > 0 && completed >= total;
 
           return (
-            <article
+            <motion.article
               key={planet.id}
-              className={`hud-panel p-4 flex flex-col justify-between gap-4 transition-all hover:border-solar/45 ${
+              whileHover={{ y: -3 }}
+              transition={{ duration: 0.18 }}
+              className={`hud-panel p-4 flex flex-col justify-between gap-4 transition-colors hover:border-solar/45 ${
                 isCleared ? "border-emerald/40" : ""
               }`}
             >
@@ -86,10 +89,10 @@ export function PlanetSectorsGrid({ expeditions = [] }) {
                   to={`/islands/${planet.id}`}
                   className={isCleared ? "btn-airlock w-full py-1.5 text-xs" : "btn-solar w-full py-1.5 text-xs"}
                 >
-                  {isCleared ? "Revisit Planet" : "Launch Orbit"}
+                  {isCleared ? "Replay" : "Play"}
                 </Link>
               </div>
-            </article>
+            </motion.article>
           );
         })}
       </div>

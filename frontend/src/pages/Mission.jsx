@@ -8,6 +8,7 @@ import OutputConsole from "../components/OutputConsole.jsx";
 import TestCaseResults from "../components/TestCaseResults.jsx";
 import AchievementBadge from "../components/AchievementBadge.jsx";
 import CoinDisplay from "../components/CoinDisplay.jsx";
+import { GameToast } from "../components/GameToast.jsx";
 import { MissionClearModal } from "../components/MissionClearModal.jsx";
 import { getPlanetDisplay } from "../data/planets.js";
 import { presentMission } from "../data/cosmicMissions.js";
@@ -35,6 +36,7 @@ export default function Mission() {
   const [useCustom, setUseCustom] = useState(false);
   const [input, setInput] = useState("");
   const [clearModalOpen, setClearModalOpen] = useState(false);
+  const [toast, setToast] = useState(null);
   const generation = useRef(0);
 
   useEffect(() => {
@@ -103,6 +105,28 @@ export default function Mission() {
           : await submitCode(payload);
       if (current !== generation.current) return;
       setResult({ ...response, mode });
+      if (mode === "Run" && response.verdict === "Accepted") {
+        setToast({
+          id: Date.now(),
+          tone: "emerald",
+          title: "Examples passed!",
+          detail: "Click Submit to unlock the next level.",
+        });
+      } else if (mode === "Run" && response.verdict === "Executed") {
+        setToast({
+          id: Date.now(),
+          tone: "solar",
+          title: "Custom input executed",
+          detail: "Inspect your program output below.",
+        });
+      } else if (!response.passed) {
+        setToast({
+          id: Date.now(),
+          tone: "crimson",
+          title: response.verdict || "Check failed",
+          detail: "Review test results and output below.",
+        });
+      }
       if (mode === "Submit" && response.passed) {
         setClearModalOpen(true);
         setMission((previous) => ({ ...previous, completed: true }));
@@ -128,6 +152,17 @@ export default function Mission() {
       if (current === generation.current) setError(err.message);
     }
   }
+
+  useEffect(() => {
+    function onShortcut(event) {
+      if (!(event.metaKey || event.ctrlKey) || event.key !== "Enter") return;
+      event.preventDefault();
+      if (busy || !mission) return;
+      execute(event.shiftKey ? "Submit" : "Run");
+    }
+    window.addEventListener("keydown", onShortcut);
+    return () => window.removeEventListener("keydown", onShortcut);
+  });
 
   if (!mission) {
     return (
@@ -155,6 +190,7 @@ export default function Mission() {
 
   return (
     <div className="max-w-[96rem] mx-auto px-4 sm:px-6 py-5 space-y-4">
+      <GameToast toast={toast} onDismiss={() => setToast(null)} />
       <MissionClearModal
         open={clearModalOpen}
         onClose={() => setClearModalOpen(false)}
@@ -365,7 +401,7 @@ export default function Mission() {
                 <span>Custom Input</span>
               </label>
               <span className="font-mono text-[11px] text-mist">
-                Run tests examples · Submit unlocks next level
+                Ctrl/⌘ + Enter to Run · Shift + Enter to Submit
               </span>
             </div>
 

@@ -1,5 +1,6 @@
 import { useLayoutEffect, useRef } from "react";
 import { NavLink, Link } from "react-router-dom";
+import { motion } from "motion/react";
 import { Award, LogOut, Orbit, Radio, ShoppingBag, User, Users } from "lucide-react";
 import { useAuth } from "../hooks/useAuth.js";
 import { CodeverseBrand } from "./CodeverseBrand.jsx";
@@ -51,15 +52,27 @@ export default function Navbar() {
                 aria-label={label}
                 to={to}
                 className={({ isActive }) =>
-                  `inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-md font-heading text-xs sm:text-sm no-underline whitespace-nowrap transition-all ${
+                  `relative inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-md font-heading text-xs sm:text-sm no-underline whitespace-nowrap transition-colors ${
                     isActive
-                      ? "bg-solar/15 text-solar-light border border-solar/45 shadow-[0_0_16px_-4px_rgba(245,158,11,0.4)]"
-                      : "text-mist hover:text-starlight hover:bg-hull/60 border border-transparent"
+                      ? "text-solar-light"
+                      : "text-mist hover:text-starlight hover:bg-hull/60"
                   }`
                 }
               >
-                <Icon size={15} aria-hidden="true" />
-                <span className="hidden lg:inline">{label}</span>
+                {({ isActive }) => (
+                  <>
+                    {isActive && (
+                      <motion.span
+                        layoutId="navbar-active-pill"
+                        transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                        className="absolute inset-0 rounded-md bg-solar/15 border border-solar/45 shadow-[0_0_16px_-4px_rgba(245,158,11,0.4)] -z-10"
+                        aria-hidden="true"
+                      />
+                    )}
+                    <Icon size={15} aria-hidden="true" />
+                    <span className="hidden lg:inline">{label}</span>
+                  </>
+                )}
               </NavLink>
             ))}
             <span className="hidden sm:block h-4 w-px bg-starlight/10 mx-1" aria-hidden="true" />

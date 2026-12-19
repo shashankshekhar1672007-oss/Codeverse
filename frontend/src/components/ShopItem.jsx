@@ -1,3 +1,4 @@
+import { motion } from "motion/react";
 import { Lock } from "lucide-react";
 import CoinDisplay from "./CoinDisplay.jsx";
 import { ShopArtwork } from "./ShopArtwork.jsx";
@@ -8,12 +9,14 @@ export function ShopItem({ item: rawItem, category, owned, equipped = false, sel
   const locked = !owned;
 
   return (
-    <button
+    <motion.button
       type="button"
       onClick={onSelect}
+      whileHover={{ y: -2 }}
+      transition={{ duration: 0.16 }}
       aria-pressed={selected}
       aria-label={`Preview ${item.name}`}
-      className={`hud-panel h-full min-w-0 space-y-2.5 p-3.5 text-left transition-all ${
+      className={`hud-panel h-full min-w-0 space-y-2.5 p-3.5 text-left transition-colors ${
         selected ? "border-solar shadow-solar" : equipped ? "border-emerald/45" : "hover:border-starlight/30"
       }`}
     >
@@ -31,9 +34,9 @@ export function ShopItem({ item: rawItem, category, owned, equipped = false, sel
           }`}
         >
           {locked && <Lock size={11} aria-hidden="true" />}
-          {equipped ? "Equipped" : owned ? "In Hangar" : selected ? "Selected" : "Locked"}
+          {equipped ? "Equipped" : owned ? "Owned" : selected ? "Selected" : "Locked"}
         </span>
       </span>
-    </button>
+    </motion.button>
   );
 }

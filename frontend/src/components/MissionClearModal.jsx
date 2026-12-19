@@ -1,9 +1,42 @@
+import { useEffect, useState } from "react";
 import { motion } from "motion/react";
 import { ArrowRight, Award, CheckCircle2, Radio, Sparkles, Trophy } from "lucide-react";
 import { Link } from "react-router-dom";
 import CoinDisplay from "./CoinDisplay.jsx";
 import { GamePopup } from "./GamePopup.jsx";
 import { presentAchievement } from "../data/cosmicAchievements.js";
+
+const BURST_ANGLES = [0, 45, 90, 135, 180, 225, 270, 315];
+
+function AnimatedCount({ value, prefix = "" }) {
+  const [display, setDisplay] = useState(0);
+
+  useEffect(() => {
+    const target = Number(value) || 0;
+    if (target <= 0) {
+      setDisplay(0);
+      return undefined;
+    }
+    let frameId;
+    const duration = 650;
+    const start = performance.now();
+    function tick(now) {
+      const progress = Math.min(1, (now - start) / duration);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      setDisplay(Math.round(target * eased));
+      if (progress < 1) frameId = requestAnimationFrame(tick);
+    }
+    frameId = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(frameId);
+  }, [value]);
+
+  return (
+    <span>
+      {prefix}
+      {display}
+    </span>
+  );
+}
 
 export function MissionClearModal({ open, onClose, mission, planet, rewards }) {
   if (!rewards) return null;
@@ -17,13 +50,28 @@ export function MissionClearModal({ open, onClose, mission, planet, rewards }) {
       ariaLabel="Level cleared"
     >
       <div className="text-center space-y-5">
-        {/* Animated Halo Trophy */}
-        <div className="relative mx-auto w-20 h-20 flex items-center justify-center">
+        {/* Animated Halo Trophy & Starlight Particle Burst */}
+        <div className="relative mx-auto w-24 h-24 flex items-center justify-center">
+          {BURST_ANGLES.map((deg, idx) => {
+            const rad = (deg * Math.PI) / 180;
+            const tx = Math.round(Math.cos(rad) * 44);
+            const ty = Math.round(Math.sin(rad) * 44);
+            return (
+              <motion.span
+                key={deg}
+                initial={{ x: 0, y: 0, scale: 0, opacity: 0.95 }}
+                animate={{ x: tx, y: ty, scale: [0, 1.2, 0], opacity: [0.95, 1, 0] }}
+                transition={{ duration: 0.85, delay: 0.06 + idx * 0.02, ease: "easeOut" }}
+                className={`absolute w-1.5 h-1.5 rounded-full ${idx % 2 === 0 ? "bg-emerald" : "bg-solar-light"}`}
+                aria-hidden="true"
+              />
+            );
+          })}
           <motion.span
             initial={{ scale: 0.6, opacity: 0.7 }}
             animate={{ scale: [1, 1.35, 1], opacity: [0.55, 0, 0.55] }}
             transition={{ duration: 2.2, repeat: Infinity, ease: "easeInOut" }}
-            className="absolute inset-0 rounded-full border border-emerald/60"
+            className="absolute inset-2 rounded-full border border-emerald/60"
             aria-hidden="true"
           />
           <motion.div
@@ -48,7 +96,7 @@ export function MissionClearModal({ open, onClose, mission, planet, rewards }) {
           </p>
         </div>
 
-        {/* Reward Summary */}
+        {/* Reward Summary with animated roll-up */}
         {rewards.firstCompletion ? (
           <div className="grid grid-cols-2 gap-3">
             <motion.div
@@ -59,7 +107,7 @@ export function MissionClearModal({ open, onClose, mission, planet, rewards }) {
             >
               <span className="font-mono text-[10px] uppercase tracking-widest text-mist block">Experience</span>
               <span className="inline-flex items-center gap-1.5 font-mono text-xl font-bold text-ion">
-                <Sparkles size={17} aria-hidden="true" /> +{rewards.xp} XP
+                <Sparkles size={17} aria-hidden="true" /> <AnimatedCount value={rewards.xp} prefix="+" /> XP
               </span>
             </motion.div>
             <motion.div

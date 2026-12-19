@@ -189,7 +189,7 @@ export default function WorldMap() {
               <div className="mt-1 flex items-center gap-1.5 text-[10px] font-mono text-mist">
                 <CoinDisplay coins={planet.completionReward.coins} size={12} />
                 <span className={progress.isCompleted ? "text-emerald" : ""}>
-                  {progress.isCompleted ? "Claimed" : "on sector clear"}
+                  {progress.isCompleted ? "Claimed" : "planet clear bonus"}
                 </span>
               </div>
             </div>
@@ -240,86 +240,104 @@ export default function WorldMap() {
         </div>
       </div>
 
-      {/* Slide-over Sector Missions Drawer */}
-      {drawerOpen && (
-        <aside
-          aria-label="Orbital Missions"
-          className="fixed top-[var(--navigation-height,72px)] right-0 bottom-0 w-full max-w-md z-40 hud-panel rounded-none border-l border-starlight/15 p-5 flex flex-col gap-4 overflow-y-auto cosmic-scroll"
-        >
-          <div className="flex items-start justify-between gap-3 border-b border-starlight/10 pb-3">
-            <div>
-              <span className="telemetry-kicker text-ion">{planet.sectorCode} // {planet.topic}</span>
-              <h2 className="display-title text-2xl font-bold text-starlight mt-1">{planet.name}</h2>
-            </div>
-            <button
-              type="button"
-              onClick={() => setDrawerOpen(false)}
-              className="btn-airlock p-1.5"
-              aria-label="Close sector drawer"
+      {/* Animated Slide-over Sector Missions Drawer */}
+      <AnimatePresence>
+        {drawerOpen && (
+          <motion.div
+            key="sector-drawer-overlay"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.18 }}
+            onClick={() => setDrawerOpen(false)}
+            className="fixed inset-0 top-[var(--navigation-height,72px)] z-40 bg-void/50 backdrop-blur-[2px] flex justify-end"
+          >
+            <motion.aside
+              key="sector-drawer-panel"
+              initial={{ x: "100%" }}
+              animate={{ x: 0 }}
+              exit={{ x: "100%" }}
+              transition={{ type: "spring", stiffness: 360, damping: 32 }}
+              onClick={(event) => event.stopPropagation()}
+              aria-label="Orbital Missions"
+              className="w-full max-w-md h-full hud-panel rounded-none border-l border-starlight/15 p-5 flex flex-col gap-4 overflow-y-auto cosmic-scroll"
             >
-              <X size={16} />
-            </button>
-          </div>
+              <div className="flex items-start justify-between gap-3 border-b border-starlight/10 pb-3">
+                <div>
+                  <span className="telemetry-kicker text-ion">{planet.sectorCode} // {planet.topic}</span>
+                  <h2 className="display-title text-2xl font-bold text-starlight mt-1">{planet.name}</h2>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setDrawerOpen(false)}
+                  className="btn-airlock p-1.5"
+                  aria-label="Close sector drawer"
+                >
+                  <X size={16} />
+                </button>
+              </div>
 
-          <p className="text-sm text-mist">{planet.description}</p>
+              <p className="text-sm text-mist">{planet.description}</p>
 
-          <div className="space-y-2.5 flex-1">
-            {!sectorData ? (
-              <p className="font-mono text-xs text-mist" role="status">
-                Loading planet missions...
-              </p>
-            ) : (
-              sectorData.levels?.map((lvl) => {
-                const done = lvl.status === "completed";
-                const unlocked = lvl.status !== "locked";
-                return (
-                  <div
-                    key={lvl.id}
-                    className={`p-3 rounded-md border flex items-center justify-between gap-3 ${
-                      done
-                        ? "bg-emerald/10 border-emerald/30"
-                        : unlocked
-                        ? "bg-hull/80 border-solar/40"
-                        : "bg-void/50 border-starlight/10 opacity-55"
-                    }`}
-                  >
-                    <div className="flex items-center gap-2.5 min-w-0">
-                      {done ? (
-                        <CheckCircle2 size={16} className="text-emerald shrink-0" />
-                      ) : unlocked ? (
-                        <Rocket size={16} className="text-solar-light shrink-0" />
-                      ) : (
-                        <Lock size={15} className="text-mist shrink-0" />
-                      )}
-                      <div className="min-w-0">
-                        <p className="font-heading text-sm font-medium text-starlight truncate">
-                          Level {lvl.level}: {cleanGameCopy(lvl.title)}
-                        </p>
-                        <p className="font-mono text-[11px] text-mist">
-                          +{lvl.xp} XP · {lvl.coins} Coins
-                        </p>
-                      </div>
-                    </div>
-                    {unlocked && (
-                      <Link
-                        to={`/missions/${lvl.id}`}
-                        className="btn-solar py-1 px-3 text-xs shrink-0"
+              <div className="space-y-2.5 flex-1">
+                {!sectorData ? (
+                  <p className="font-mono text-xs text-mist" role="status">
+                    Loading planet missions...
+                  </p>
+                ) : (
+                  sectorData.levels?.map((lvl) => {
+                    const done = lvl.status === "completed";
+                    const unlocked = lvl.status !== "locked";
+                    return (
+                      <div
+                        key={lvl.id}
+                        className={`p-3 rounded-md border flex items-center justify-between gap-3 ${
+                          done
+                            ? "bg-emerald/10 border-emerald/30"
+                            : unlocked
+                            ? "bg-hull/80 border-solar/40"
+                            : "bg-void/50 border-starlight/10 opacity-55"
+                        }`}
                       >
-                        {done ? "Replay" : "Play"}
-                      </Link>
-                    )}
-                  </div>
-                );
-              })
-            )}
-          </div>
+                        <div className="flex items-center gap-2.5 min-w-0">
+                          {done ? (
+                            <CheckCircle2 size={16} className="text-emerald shrink-0" />
+                          ) : unlocked ? (
+                            <Rocket size={16} className="text-solar-light shrink-0" />
+                          ) : (
+                            <Lock size={15} className="text-mist shrink-0" />
+                          )}
+                          <div className="min-w-0">
+                            <p className="font-heading text-sm font-medium text-starlight truncate">
+                              Level {lvl.level}: {cleanGameCopy(lvl.title)}
+                            </p>
+                            <p className="font-mono text-[11px] text-mist">
+                              +{lvl.xp} XP · {lvl.coins} Coins
+                            </p>
+                          </div>
+                        </div>
+                        {unlocked && (
+                          <Link
+                            to={`/missions/${lvl.id}`}
+                            className="btn-solar py-1 px-3 text-xs shrink-0"
+                          >
+                            {done ? "Replay" : "Play"}
+                          </Link>
+                        )}
+                      </div>
+                    );
+                  })
+                )}
+              </div>
 
-          <Link to={`/islands/${planet.id}`} className="btn-solar w-full py-2.5">
-            <span>View Planet</span>
-            <ArrowRight size={15} aria-hidden="true" />
-          </Link>
-        </aside>
-      )}
+              <Link to={`/islands/${planet.id}`} className="btn-solar w-full py-2.5">
+                <span>View Planet</span>
+                <ArrowRight size={15} aria-hidden="true" />
+              </Link>
+            </motion.aside>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 }

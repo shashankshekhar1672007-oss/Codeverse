@@ -1,4 +1,5 @@
 import { ArrowDown, ArrowRight, Code2, Compass, Crown, Orbit, Radio, Rocket, Terminal, Users } from "lucide-react";
+import { motion } from "motion/react";
 import { Link } from "react-router-dom";
 import { ExpeditionAtlas } from "../components/ExpeditionAtlas.jsx";
 import { Planet3D } from "../components/Planet3D.jsx";
@@ -126,7 +127,12 @@ export default function Landing() {
         </div>
 
         {/* Clean Full-Width Centered Hero Typography & CTAs */}
-        <div className="relative z-20 w-full max-w-6xl mx-auto text-center space-y-6">
+        <motion.div
+          initial={{ opacity: 0, y: 18 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.45, ease: "easeOut" }}
+          className="relative z-20 w-full max-w-6xl mx-auto text-center space-y-6"
+        >
           <p className="font-mono text-xs sm:text-sm tracking-[0.42em] uppercase text-solar-light">
             Explore · Code · Ascend
           </p>
@@ -156,7 +162,7 @@ export default function Landing() {
               <ArrowDown size={15} aria-hidden="true" />
             </a>
           </div>
-        </div>
+        </motion.div>
       </section>
 
       {/* Section 01: Interactive Planetary Atlas */}
