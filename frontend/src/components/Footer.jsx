@@ -58,8 +58,8 @@ export function Footer({ compact = false }) {
               An interactive space-exploration game for mastering data structures and algorithms
               across ten planetary worlds.
             </p>
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-hull/60 border border-starlight/10 font-mono text-[11px] text-mist">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald shadow-[0_0_8px_rgb(var(--c-emerald))]" />
+            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded bg-hull/60 border border-starlight/10 font-mono text-[11px] text-mist">
+              <span className="w-1.5 h-1.5 rounded-sm bg-emerald" />
               <span>10 Star Sectors · 87 Missions · 60 Puzzles</span>
             </div>
           </div>

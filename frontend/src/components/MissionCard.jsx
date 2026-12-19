@@ -25,21 +25,21 @@ export default function MissionCard({ mission, status = "locked" }) {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div className="flex items-start sm:items-center gap-3.5 min-w-0">
           {isCompleted ? (
-            <span className="w-9 h-9 rounded-full bg-emerald/15 border border-emerald/50 text-emerald flex items-center justify-center shrink-0">
+            <span className="w-9 h-9 rounded-lg bg-emerald/10 border border-emerald/40 text-emerald flex items-center justify-center shrink-0">
               <CheckCircle2 size={18} aria-hidden="true" />
             </span>
           ) : isUnlocked ? (
             <span
-              className={`w-9 h-9 rounded-full flex items-center justify-center shrink-0 border ${
+              className={`w-9 h-9 rounded-lg flex items-center justify-center shrink-0 border ${
                 mission.isBoss
-                  ? "bg-crimson/15 border-crimson/60 text-crimson shadow-[0_0_12px_rgba(239,68,68,0.28)]"
-                  : "bg-solar/15 border-solar/60 text-solar-light shadow-[0_0_12px_rgba(245,158,11,0.25)]"
+                  ? "bg-crimson/15 border-crimson/45 text-crimson"
+                  : "bg-solar/15 border-solar/45 text-solar-light"
               }`}
             >
               {mission.isBoss ? <Crown size={17} aria-hidden="true" /> : <Rocket size={17} aria-hidden="true" />}
             </span>
           ) : (
-            <span className="w-9 h-9 rounded-full bg-void/80 border border-starlight/15 text-mist flex items-center justify-center shrink-0">
+            <span className="w-9 h-9 rounded-lg bg-void/80 border border-starlight/15 text-mist flex items-center justify-center shrink-0">
               <Lock size={15} aria-hidden="true" />
             </span>
           )}

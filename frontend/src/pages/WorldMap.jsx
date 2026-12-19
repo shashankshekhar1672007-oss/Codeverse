@@ -164,7 +164,7 @@ export default function WorldMap() {
               <p className="font-heading font-semibold text-lg sm:text-xl text-starlight mt-0.5 truncate">
                 {planet.topic}
               </p>
-              <div className="mt-2 h-1 rounded-full bg-starlight/10 overflow-hidden">
+              <div className="mt-2 h-1 rounded-sm bg-starlight/10 overflow-hidden">
                 <div className="h-full bg-solar" style={{ width: `${Math.max(12, pct)}%` }} />
               </div>
               <p className="font-mono text-[10px] text-mist mt-1">{planet.subtitle}</p>
@@ -175,7 +175,7 @@ export default function WorldMap() {
               <p className="font-mono font-semibold text-lg sm:text-xl text-starlight mt-0.5">
                 {progress.completedCount} / {progress.totalLevels}
               </p>
-              <div className="mt-2 h-1 rounded-full bg-starlight/10 overflow-hidden">
+              <div className="mt-2 h-1 rounded-sm bg-starlight/10 overflow-hidden">
                 <div className="h-full bg-emerald" style={{ width: `${pct}%` }} />
               </div>
               <p className="font-mono text-[10px] text-mist mt-1">{pct}% completed</p>
@@ -186,7 +186,7 @@ export default function WorldMap() {
               <p className="font-mono font-semibold text-lg sm:text-xl text-solar-light mt-0.5">
                 +{planet.completionReward.xp} XP
               </p>
-              <div className="mt-2 h-1 rounded-full bg-starlight/10 overflow-hidden">
+              <div className="mt-2 h-1 rounded-sm bg-starlight/10 overflow-hidden">
                 <div
                   className={`h-full ${progress.isCompleted ? "bg-emerald w-full" : "bg-solar-light w-4/5"}`}
                 />
@@ -208,7 +208,7 @@ export default function WorldMap() {
               >
                 {progress.isCompleted ? "Cleared" : "Active"}
               </p>
-              <div className="mt-2 h-1 rounded-full bg-starlight/10 overflow-hidden">
+              <div className="mt-2 h-1 rounded-sm bg-starlight/10 overflow-hidden">
                 <div
                   className={`h-full ${progress.isCompleted ? "bg-emerald w-full" : "bg-ion w-1/2"}`}
                 />
@@ -229,9 +229,9 @@ export default function WorldMap() {
                   type="button"
                   onClick={() => setActiveIndex(idx)}
                   title={`${p.name} (${p.topic})`}
-                  className={`px-2.5 py-1 rounded-full font-mono text-[10px] uppercase tracking-wider border transition-all ${
+                  className={`px-2.5 py-1 rounded font-mono text-[10px] uppercase tracking-wider border transition-colors ${
                     isSelected
-                      ? "bg-solar/20 border-solar text-solar-light"
+                      ? "bg-hull-light border-solar/70 text-solar-light"
                       : pProg.isCompleted
                       ? "bg-emerald/10 border-emerald/35 text-emerald hover:border-emerald"
                       : "bg-hull/50 border-starlight/10 text-mist hover:text-starlight hover:border-starlight/30"

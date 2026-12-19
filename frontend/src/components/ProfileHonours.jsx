@@ -46,7 +46,7 @@ export function ProfileHonours({ achievements }) {
           </span>
           <span className="text-solar-light">{summary.percent}%</span>
         </div>
-        <div className="h-1.5 rounded-full bg-void/80 overflow-hidden">
+        <div className="h-1.5 rounded-sm bg-void/80 overflow-hidden">
           <div className="h-full bg-gradient-to-r from-ion to-solar" style={{ width: `${summary.percent}%` }} />
         </div>
       </div>

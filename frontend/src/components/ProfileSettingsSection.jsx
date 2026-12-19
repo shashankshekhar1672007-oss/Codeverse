@@ -121,10 +121,10 @@ export function ProfileSettingsSection({ player }) {
                 </h2>
               </div>
               <span
-                className={`px-2.5 py-1 rounded-full border font-mono text-[11px] uppercase tracking-wider ${
+                className={`px-2.5 py-1 rounded border font-mono text-[11px] uppercase tracking-wider ${
                   effectiveMuted
                     ? "bg-void/70 border-starlight/15 text-mist"
-                    : "bg-emerald/15 border-emerald/40 text-emerald"
+                    : "bg-emerald/10 border-emerald/35 text-emerald"
                 }`}
               >
                 {effectiveMuted ? "Muted" : `Audio ${volumePct}%`}
@@ -204,7 +204,7 @@ export function ProfileSettingsSection({ player }) {
                   Account
                 </h2>
               </div>
-              <span className="px-2.5 py-1 rounded-full bg-ion/15 border border-ion/35 font-mono text-[10px] uppercase tracking-wider text-ion">
+              <span className="px-2.5 py-1 rounded bg-ion/10 border border-starlight/15 font-mono text-[10px] uppercase tracking-wider text-ion">
                 {isDemo ? "Demo Explorer" : "Verified"}
               </span>
             </div>

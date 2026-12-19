@@ -77,7 +77,7 @@ export function PlanetSectorsGrid({ expeditions = [] }) {
                     {completed} / {total}
                   </span>
                 </div>
-                <div className="h-1.5 rounded-full bg-void/80 overflow-hidden">
+                <div className="h-1.5 rounded-sm bg-void/80 overflow-hidden">
                   <div
                     className={`h-full transition-all duration-300 ${
                       isCleared ? "bg-emerald" : "bg-solar"

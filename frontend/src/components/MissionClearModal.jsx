@@ -141,7 +141,7 @@ export function MissionClearModal({ open, onClose, mission, planet, rewards }) {
             )}
           </div>
         ) : (
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald/15 border border-emerald/40 font-mono text-xs text-emerald">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded bg-emerald/10 border border-emerald/35 font-mono text-xs text-emerald">
             <CheckCircle2 size={14} aria-hidden="true" />
             <span>Replay Complete</span>
           </div>
@@ -207,7 +207,7 @@ export function MissionClearModal({ open, onClose, mission, planet, rewards }) {
                 return (
                   <span
                     key={badge.key}
-                    className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-void/80 border border-solar/40 font-heading text-xs text-starlight"
+                    className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-void/80 border border-starlight/15 font-heading text-xs text-starlight"
                   >
                     <Award size={13} className="text-solar-light" aria-hidden="true" />
                     {badge.name}

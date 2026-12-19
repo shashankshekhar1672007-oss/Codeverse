@@ -114,7 +114,7 @@ export default function AvatarCustomizer() {
         </div>
 
         <div className="relative z-10 flex flex-wrap items-center gap-3">
-          <span className="px-3 py-1.5 rounded-full bg-void/75 border border-starlight/10 font-mono text-xs text-mist">
+          <span className="px-3 py-1.5 rounded bg-void/75 border border-starlight/15 font-mono text-xs text-mist">
             Unlocked: <strong className="text-ion">{unlockedCount}</strong> / {AVATARS.length}
           </span>
           {user && (
@@ -146,12 +146,12 @@ export default function AvatarCustomizer() {
                 </h2>
               </div>
               <span
-                className={`inline-flex items-center gap-1 font-mono text-[11px] px-2.5 py-0.5 rounded-full border ${
+                className={`inline-flex items-center gap-1 font-mono text-[11px] px-2.5 py-0.5 rounded border ${
                   isEquipped
-                    ? "bg-emerald/15 border-emerald/40 text-emerald"
+                    ? "bg-emerald/10 border-emerald/35 text-emerald"
                     : isPreviewUnlocked
-                    ? "bg-ion/15 border-ion/40 text-ion"
-                    : "bg-solar/15 border-solar/40 text-solar-light"
+                    ? "bg-ion/10 border-ion/35 text-ion"
+                    : "bg-solar/10 border-solar/35 text-solar-light"
                 }`}
               >
                 {!isPreviewUnlocked && <Lock size={11} aria-hidden="true" />}
@@ -259,7 +259,7 @@ export default function AvatarCustomizer() {
                     <span
                       className={`block p-3 rounded-lg border transition-all bg-void/65 ${
                         selected
-                          ? "border-solar shadow-solar"
+                          ? "border-solar bg-hull-light/60"
                           : unlocked
                           ? "border-starlight/15 hover:border-starlight/35"
                           : "border-starlight/10 opacity-85 hover:opacity-100 hover:border-starlight/30"

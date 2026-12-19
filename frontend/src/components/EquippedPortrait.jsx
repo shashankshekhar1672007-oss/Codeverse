@@ -54,9 +54,9 @@ export function EquippedPortrait({ avatar, equipment = {}, showcase = false }) {
           role="img"
           aria-label={earnedBadge.name}
           title={`Earned Badge: ${earnedBadge.name}`}
-          className="absolute top-3 left-3 z-30 inline-flex items-center gap-1.5 pl-1.5 pr-2.5 py-1 rounded-full bg-void/85 backdrop-blur-sm border border-solar/60 text-solar-light shadow-solar"
+          className="absolute top-3 left-3 z-30 inline-flex items-center gap-1.5 pl-1.5 pr-2.5 py-1 rounded bg-void/90 border border-starlight/20 text-solar-light"
         >
-          <span className="w-6 h-6 rounded-full bg-solar/15 flex items-center justify-center">
+          <span className="w-5 h-5 rounded bg-solar/15 flex items-center justify-center">
             <Award size={13} aria-hidden="true" />
           </span>
           <span className="font-mono text-[10px] tracking-wide text-starlight max-w-[125px] truncate">
@@ -81,7 +81,7 @@ export function EquippedPortrait({ avatar, equipment = {}, showcase = false }) {
           role="img"
           aria-label={companion.name}
           title={`Space Drone: ${companion.name}`}
-          className={`absolute bottom-3 right-3 z-30 rounded-xl overflow-hidden border border-ion/60 bg-void/90 backdrop-blur-sm shadow-ion flex items-center justify-center ${
+          className={`absolute bottom-3 right-3 z-30 rounded-lg overflow-hidden border border-starlight/25 bg-void/90 flex items-center justify-center ${
             showcase ? "w-20 h-20 sm:w-24 sm:h-24" : "w-20 h-20"
           }`}
         >

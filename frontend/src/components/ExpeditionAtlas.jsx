@@ -63,7 +63,7 @@ export function ExpeditionAtlas() {
             <Orbit size={14} aria-hidden="true" />
             {activePlanet.sectorCode} · {activePlanet.subtitle}
           </span>
-          <span className="font-mono text-xs px-3 py-1 rounded-full bg-void/70 border border-starlight/15 text-solar-light">
+          <span className="font-mono text-xs px-3 py-1 rounded bg-void/70 border border-starlight/15 text-solar-light">
             {activePlanet.topic}
           </span>
         </div>

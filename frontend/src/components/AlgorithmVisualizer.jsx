@@ -171,7 +171,7 @@ export function AlgorithmVisualizer({ topic = "Arrays" }) {
               key={`${idx}-${val}`}
               className={`px-3 py-2 rounded-md border font-mono text-xs font-semibold transition-all duration-300 ${
                 active
-                  ? "bg-solar/20 border-solar text-solar-light scale-105 shadow-[0_0_16px_-4px_rgba(245,158,11,0.5)]"
+                  ? "bg-solar/20 border-solar text-solar-light"
                   : "bg-hull/60 border-starlight/15 text-starlight/80"
               }`}
             >

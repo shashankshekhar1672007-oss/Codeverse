@@ -277,16 +277,16 @@ export default function Mission() {
 
         <div className="flex flex-wrap items-center gap-3 font-mono text-xs">
           {mission.isBoss && (
-            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-crimson/20 border border-crimson/45 text-crimson font-semibold uppercase tracking-wider text-[10px]">
+            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded bg-crimson/15 border border-crimson/40 text-crimson font-semibold uppercase tracking-wider text-[10px]">
               <Flame size={11} aria-hidden="true" /> Boss Level
             </span>
           )}
           {bossTimedActive && (
             <span
-              className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full border text-[11px] ${
+              className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded border text-[11px] ${
                 bossSecondsLeft <= 120
-                  ? "bg-crimson/15 border-crimson/50 text-crimson animate-pulse"
-                  : "bg-void/70 border-solar/35 text-solar-light"
+                  ? "bg-crimson/15 border-crimson/45 text-crimson"
+                  : "bg-void/70 border-starlight/15 text-solar-light"
               }`}
               title="Boss timed challenge"
             >
@@ -302,10 +302,10 @@ export default function Mission() {
             <StarRating stars={mission.stars || 0} size={13} />
           )}
           <span
-            className={`px-2.5 py-0.5 rounded-full border ${
+            className={`px-2.5 py-0.5 rounded border ${
               mission.completed
-                ? "bg-emerald/15 border-emerald/40 text-emerald"
-                : "bg-solar/15 border-solar/40 text-solar-light"
+                ? "bg-emerald/10 border-emerald/35 text-emerald"
+                : "bg-hull/70 border-starlight/15 text-solar-light"
             }`}
           >
             {mission.completed ? "Cleared" : "Open"}

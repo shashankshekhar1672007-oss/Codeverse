@@ -70,7 +70,7 @@ export function ProfileShowcase({ player, avatar, equipment, title }) {
               {xp} / {xpToNext} XP
             </strong>
           </div>
-          <div className="h-2 rounded-full bg-void/80 overflow-hidden border border-starlight/10">
+          <div className="h-2 rounded-sm bg-void/80 overflow-hidden border border-starlight/10">
             <div
               className="h-full bg-gradient-to-r from-ion via-solar to-solar-light"
               style={{ width: `${pct}%` }}

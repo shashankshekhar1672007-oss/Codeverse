@@ -4,17 +4,17 @@ import { AlertCircle, CheckCircle2, Sparkles, X } from "lucide-react";
 
 const TONES = {
   emerald: {
-    border: "border-emerald/55 shadow-[0_0_24px_-4px_rgba(16,185,129,0.45)]",
+    border: "border-emerald/45 shadow-lift",
     iconColor: "text-emerald",
     Icon: CheckCircle2,
   },
   crimson: {
-    border: "border-crimson/55 shadow-[0_0_24px_-4px_rgba(239,68,68,0.45)]",
+    border: "border-crimson/45 shadow-lift",
     iconColor: "text-crimson",
     Icon: AlertCircle,
   },
   solar: {
-    border: "border-solar/55 shadow-solar",
+    border: "border-solar/45 shadow-lift",
     iconColor: "text-solar-light",
     Icon: Sparkles,
   },

@@ -65,7 +65,7 @@ export default function Navbar() {
                       <motion.span
                         layoutId="navbar-active-pill"
                         transition={{ type: "spring", stiffness: 380, damping: 30 }}
-                        className="absolute inset-0 rounded-md bg-solar/15 border border-solar/45 shadow-[0_0_16px_-4px_rgba(245,158,11,0.4)] -z-10"
+                        className="absolute inset-0 rounded-md bg-hull/80 border border-starlight/15 border-b-2 border-b-solar -z-10"
                         aria-hidden="true"
                       />
                     )}

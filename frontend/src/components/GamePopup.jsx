@@ -4,19 +4,16 @@ import { X } from "lucide-react";
 
 const ACCENT_MAP = {
   solar: {
-    border: "border-solar/55 shadow-solar",
-    bar: "from-transparent via-solar-light to-transparent",
-    glow: "bg-solar/20",
+    border: "border-solar/45 shadow-lift",
+    bar: "from-transparent via-solar-light/70 to-transparent",
   },
   emerald: {
-    border: "border-emerald/55 shadow-[0_0_36px_-6px_rgba(16,185,129,0.48)]",
-    bar: "from-transparent via-emerald to-transparent",
-    glow: "bg-emerald/20",
+    border: "border-emerald/45 shadow-lift",
+    bar: "from-transparent via-emerald/70 to-transparent",
   },
   ion: {
-    border: "border-ion/55 shadow-ion",
-    bar: "from-transparent via-ion to-transparent",
-    glow: "bg-ion/20",
+    border: "border-ion/45 shadow-lift",
+    bar: "from-transparent via-ion/70 to-transparent",
   },
 };
 
@@ -63,8 +60,7 @@ export function GamePopup({
             onClick={(event) => event.stopPropagation()}
             className={`hud-panel relative w-full ${maxWidth} overflow-hidden p-6 sm:p-7 ${tone.border}`}
           >
-            <div className={`pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r ${tone.bar}`} />
-            <div className={`pointer-events-none absolute -top-20 left-1/2 -translate-x-1/2 w-56 h-56 rounded-full blur-3xl ${tone.glow}`} />
+            <div className={`pointer-events-none absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r ${tone.bar}`} />
 
             {onClose && (
               <button

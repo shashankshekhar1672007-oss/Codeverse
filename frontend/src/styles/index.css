@@ -90,18 +90,17 @@
     line-height: 0.94;
   }
 
-  /* Primary Solar Thruster Button */
+  /* Primary Solar CTA Button */
   .btn-solar {
     @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-md font-heading font-semibold text-sm tracking-wide text-void cursor-pointer no-underline;
-    background: linear-gradient(135deg, rgb(var(--c-amber)), rgb(var(--c-solar)));
-    border: 1px solid rgb(var(--c-amber) / 0.8);
-    box-shadow: 0 4px 18px -4px rgb(var(--c-solar) / 0.55);
-    transition: transform var(--dur) var(--ease), box-shadow var(--dur) var(--ease), filter var(--dur) var(--ease);
+    background: linear-gradient(180deg, rgb(var(--c-amber)), rgb(var(--c-solar)));
+    border: 1px solid rgb(var(--c-amber) / 0.75);
+    box-shadow: 0 1px 0 rgb(255 255 255 / 0.22) inset, 0 6px 16px -6px rgb(0 0 0 / 0.7);
+    transition: transform var(--dur) var(--ease), filter var(--dur) var(--ease), border-color var(--dur) var(--ease);
   }
   .btn-solar:hover:not(:disabled) {
     transform: translateY(-1px);
-    filter: brightness(1.08);
-    box-shadow: 0 8px 24px -4px rgb(var(--c-solar) / 0.7);
+    filter: brightness(1.06);
   }
   .btn-solar:active:not(:disabled) {
     transform: translateY(0);
@@ -139,22 +138,21 @@
   .hud-field:focus {
     outline: none;
     border-color: rgb(var(--c-solar));
-    box-shadow: 0 0 0 3px rgb(var(--c-solar) / 0.18);
+    box-shadow: 0 0 0 1px rgb(var(--c-solar) / 0.35);
   }
 
-  /* Orbital Pill / Glass CTA like Perihelio video */
+  /* Architectural Planetary Stage CTA */
   .btn-orbit-pill {
-    @apply inline-flex items-center justify-center gap-2.5 px-7 py-3 rounded-full font-heading font-medium text-sm text-starlight cursor-pointer no-underline;
-    background: rgb(var(--c-void) / 0.55);
-    border: 1px solid rgb(var(--c-starlight) / 0.35);
-    backdrop-filter: blur(12px);
-    box-shadow: 0 8px 30px rgb(0 0 0 / 0.5);
-    transition: all var(--dur) var(--ease);
+    @apply inline-flex items-center justify-center gap-2.5 px-6 py-2.5 rounded-md font-heading font-medium text-sm text-starlight cursor-pointer no-underline;
+    background: rgb(var(--c-void) / 0.72);
+    border: 1px solid rgb(var(--c-starlight) / 0.28);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 8px 24px rgb(0 0 0 / 0.55);
+    transition: background var(--dur) var(--ease), border-color var(--dur) var(--ease), transform var(--dur) var(--ease);
   }
   .btn-orbit-pill:hover {
-    background: rgb(var(--c-solar) / 0.2);
-    border-color: rgb(var(--c-amber));
-    box-shadow: 0 0 28px rgb(var(--c-solar) / 0.45);
+    background: rgb(var(--c-hull) / 0.9);
+    border-color: rgb(var(--c-solar-light, var(--c-amber)) / 0.75);
     transform: translateY(-1px);
   }
 

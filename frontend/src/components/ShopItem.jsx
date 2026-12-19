@@ -17,7 +17,7 @@ export function ShopItem({ item: rawItem, category, owned, equipped = false, sel
       aria-pressed={selected}
       aria-label={`Preview ${item.name}`}
       className={`hud-panel h-full min-w-0 space-y-2.5 p-3.5 text-left transition-colors ${
-        selected ? "border-solar shadow-solar" : equipped ? "border-emerald/45" : "hover:border-starlight/30"
+        selected ? "border-solar bg-hull-light/60" : equipped ? "border-emerald/45" : "hover:border-starlight/30"
       }`}
     >
       <ShopArtwork item={item} portrait={portrait} locked={locked} />

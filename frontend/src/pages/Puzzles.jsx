@@ -63,7 +63,7 @@ function QuestStatus({ status }) {
       : "bg-void/70 border-starlight/15 text-mist";
 
   return (
-    <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full border font-mono text-[10px] uppercase tracking-wider shrink-0 ${tone}`}>
+    <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded border font-mono text-[10px] uppercase tracking-wider shrink-0 ${tone}`}>
       <Seal size={11} aria-hidden="true" />
       {catalogueLabels[status]}
     </span>
@@ -512,7 +512,7 @@ function PuzzleRoom({ id }) {
               {row.achievements.map((raw) => {
                 const badge = presentAchievement(raw);
                 return (
-                  <span key={badge.key} className="px-3 py-1 rounded-full bg-solar/15 border border-solar/45 font-mono text-xs text-solar-light">
+                  <span key={badge.key} className="px-3 py-1 rounded bg-solar/10 border border-solar/35 font-mono text-xs text-solar-light">
                     Badge Unlocked: {badge.name}
                   </span>
                 );

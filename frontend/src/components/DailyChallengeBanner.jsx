@@ -47,10 +47,10 @@ export function DailyChallengeBanner({ compact = false }) {
     return (
       <Link
         to={mission.unlocked ? `/missions/${mission.id}` : `/islands/${mission.planetId}`}
-        className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-full border font-mono text-xs no-underline transition-all ${
+        className={`inline-flex items-center gap-2 px-3 py-1.5 rounded border font-mono text-xs no-underline transition-colors ${
           claimedToday
-            ? "bg-emerald/15 border-emerald/40 text-emerald"
-            : "bg-solar/15 border-solar/45 text-solar-light hover:bg-solar/25"
+            ? "bg-emerald/10 border-emerald/35 text-emerald"
+            : "bg-hull/75 border-starlight/15 text-solar-light hover:border-solar/50"
         }`}
         title={`Daily Challenge: ${cleanGameCopy(mission.title)}`}
       >
@@ -72,10 +72,10 @@ export function DailyChallengeBanner({ compact = false }) {
       <div className="space-y-1.5 min-w-0 flex-1">
         <div className="flex flex-wrap items-center gap-2.5">
           <span
-            className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full border font-mono text-[10px] uppercase tracking-wider ${
+            className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded border font-mono text-[10px] uppercase tracking-wider ${
               claimedToday
-                ? "bg-emerald/15 border-emerald/40 text-emerald"
-                : "bg-solar/15 border-solar/45 text-solar-light"
+                ? "bg-emerald/10 border-emerald/35 text-emerald"
+                : "bg-solar/10 border-solar/35 text-solar-light"
             }`}
           >
             <Flame size={12} aria-hidden="true" />

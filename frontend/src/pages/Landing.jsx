@@ -196,8 +196,8 @@ export default function Landing() {
                 Code, Solve & Level Up
               </h2>
             </div>
-            <div className="inline-flex items-center gap-2.5 px-3.5 py-2 rounded-full bg-void/70 border border-starlight/10 font-mono text-xs text-mist">
-              <span className="w-2 h-2 rounded-full bg-emerald shadow-[0_0_8px_rgb(var(--c-emerald))]" />
+            <div className="inline-flex items-center gap-2.5 px-3.5 py-2 rounded bg-void/70 border border-starlight/10 font-mono text-xs text-mist">
+              <span className="w-1.5 h-1.5 rounded-sm bg-emerald" />
               <span>LANGUAGES: C · C++17 · PYTHON 3 · JAVA</span>
             </div>
           </header>
