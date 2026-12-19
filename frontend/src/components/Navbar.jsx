@@ -24,7 +24,7 @@ export default function Navbar() {
     const next = !muted;
     setMuted(next);
     setSoundMuted(next);
-    if (!next) soundFx.click();
+    if (!next) soundFx.coin();
   }
 
   useLayoutEffect(() => {
@@ -87,6 +87,7 @@ export default function Navbar() {
             <span className="hidden sm:block h-4 w-px bg-starlight/10 mx-1" aria-hidden="true" />
             <button
               type="button"
+              data-mute-toggle="true"
               onClick={toggleAudio}
               aria-label={muted ? "Unmute sound effects" : "Mute sound effects"}
               title={muted ? "Unmute sound" : "Mute sound"}

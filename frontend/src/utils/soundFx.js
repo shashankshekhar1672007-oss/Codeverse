@@ -1,36 +1,12 @@
 const MUTE_KEY = "codeverse_sound_muted";
 
 let audioCtx = null;
+let engineCleanup = null;
+let lastClickAt = 0;
 
-function getContext() {
+function getAudioConstructor() {
   if (typeof window === "undefined") return null;
-  if (localStorage.getItem(MUTE_KEY) === "1") return null;
-  const Ctx = window.AudioContext || window.webkitAudioContext;
-  if (!Ctx) return null;
-  if (!audioCtx) audioCtx = new Ctx();
-  if (audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
-  return audioCtx;
-}
-
-function tone(freq, duration = 0.09, type = "sine", volume = 0.045, delay = 0) {
-  const ctx = getContext();
-  if (!ctx) return;
-  try {
-    const start = ctx.currentTime + delay;
-    const osc = ctx.createOscillator();
-    const gain = ctx.createGain();
-    osc.type = type;
-    osc.frequency.setValueAtTime(freq, start);
-    gain.gain.setValueAtTime(0.0001, start);
-    gain.gain.exponentialRampToValueAtTime(volume, start + 0.012);
-    gain.gain.exponentialRampToValueAtTime(0.0001, start + duration);
-    osc.connect(gain);
-    gain.connect(ctx.destination);
-    osc.start(start);
-    osc.stop(start + duration + 0.02);
-  } catch {
-    // Audio playback can be blocked before first user gesture
-  }
+  return window.AudioContext || window.webkitAudioContext || null;
 }
 
 export function isSoundMuted() {
@@ -43,26 +19,131 @@ export function setSoundMuted(muted) {
   }
 }
 
+function getOrCreateContext() {
+  const Ctx = getAudioConstructor();
+  if (!Ctx) return null;
+  if (!audioCtx || audioCtx.state === "closed") {
+    audioCtx = new Ctx();
+  }
+  return audioCtx;
+}
+
+export async function unlockAudio() {
+  if (isSoundMuted()) return null;
+  const ctx = getOrCreateContext();
+  if (!ctx) return null;
+  if (ctx.state === "suspended") {
+    try {
+      await ctx.resume();
+    } catch {
+      return null;
+    }
+  }
+  return ctx.state === "running" ? ctx : null;
+}
+
+async function playSequence(notes) {
+  if (isSoundMuted()) return;
+  const ctx = await unlockAudio();
+  if (!ctx) return;
+
+  try {
+    const base = ctx.currentTime + 0.005;
+    for (const note of notes) {
+      const {
+        freq,
+        endFreq = null,
+        duration = 0.12,
+        type = "sine",
+        volume = 0.16,
+        delay = 0,
+      } = note;
+
+      const start = base + delay;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, start);
+      if (endFreq && endFreq > 0) {
+        osc.frequency.exponentialRampToValueAtTime(endFreq, start + duration);
+      }
+
+      gain.gain.setValueAtTime(0.001, start);
+      gain.gain.linearRampToValueAtTime(volume, start + 0.012);
+      gain.gain.exponentialRampToValueAtTime(0.0001, start + duration);
+
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(start);
+      osc.stop(start + duration + 0.025);
+    }
+  } catch {
+    // Ignore transient browser audio restrictions
+  }
+}
+
+export function initSoundEngine() {
+  if (typeof window === "undefined") return () => {};
+  if (engineCleanup) return engineCleanup;
+
+  const warmUp = () => {
+    unlockAudio();
+  };
+
+  const onInteractiveClick = (event) => {
+    if (isSoundMuted()) return;
+    const target = event.target?.closest?.("button, a, summary, [role='button']");
+    if (!target) return;
+    if (target.dataset?.muteToggle === "true" || target.disabled) return;
+    const now = performance.now();
+    if (now - lastClickAt < 45) return;
+    lastClickAt = now;
+    soundFx.click();
+  };
+
+  window.addEventListener("pointerdown", warmUp, { passive: true, capture: true });
+  window.addEventListener("keydown", warmUp, { passive: true, capture: true });
+  window.addEventListener("click", onInteractiveClick, { passive: true, capture: true });
+
+  engineCleanup = () => {
+    window.removeEventListener("pointerdown", warmUp, { capture: true });
+    window.removeEventListener("keydown", warmUp, { capture: true });
+    window.removeEventListener("click", onInteractiveClick, { capture: true });
+    engineCleanup = null;
+  };
+  return engineCleanup;
+}
+
 export const soundFx = {
   click() {
-    tone(620, 0.05, "triangle", 0.028);
+    playSequence([{ freq: 680, endFreq: 480, duration: 0.055, type: "triangle", volume: 0.1 }]);
   },
   pass() {
-    tone(523.25, 0.1, "sine", 0.045, 0);
-    tone(659.25, 0.14, "sine", 0.045, 0.07);
+    playSequence([
+      { freq: 523.25, duration: 0.12, type: "triangle", volume: 0.16, delay: 0 },
+      { freq: 659.25, duration: 0.14, type: "triangle", volume: 0.16, delay: 0.075 },
+      { freq: 783.99, duration: 0.2, type: "sine", volume: 0.18, delay: 0.15 },
+    ]);
   },
   error() {
-    tone(220, 0.12, "sawtooth", 0.03, 0);
-    tone(175, 0.15, "sawtooth", 0.025, 0.09);
+    playSequence([
+      { freq: 240, endFreq: 190, duration: 0.14, type: "sawtooth", volume: 0.11, delay: 0 },
+      { freq: 185, endFreq: 135, duration: 0.18, type: "triangle", volume: 0.13, delay: 0.1 },
+    ]);
   },
   coin() {
-    tone(880, 0.08, "sine", 0.04, 0);
-    tone(1174.66, 0.14, "sine", 0.045, 0.06);
+    playSequence([
+      { freq: 987.77, duration: 0.09, type: "sine", volume: 0.15, delay: 0 },
+      { freq: 1318.51, duration: 0.18, type: "sine", volume: 0.18, delay: 0.065 },
+    ]);
   },
   fanfare() {
-    tone(523.25, 0.12, "triangle", 0.05, 0);
-    tone(659.25, 0.12, "triangle", 0.05, 0.08);
-    tone(783.99, 0.12, "triangle", 0.05, 0.16);
-    tone(1046.5, 0.28, "triangle", 0.055, 0.24);
+    playSequence([
+      { freq: 523.25, duration: 0.14, type: "triangle", volume: 0.17, delay: 0 },
+      { freq: 659.25, duration: 0.14, type: "triangle", volume: 0.17, delay: 0.09 },
+      { freq: 783.99, duration: 0.15, type: "triangle", volume: 0.18, delay: 0.18 },
+      { freq: 1046.5, duration: 0.34, type: "sine", volume: 0.2, delay: 0.27 },
+    ]);
   },
 };

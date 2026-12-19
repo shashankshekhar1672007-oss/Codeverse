@@ -1,9 +1,10 @@
-import { lazy, Suspense } from "react";
+import { lazy, Suspense, useEffect } from "react";
 import { Navigate, Routes, Route } from "react-router-dom";
 import MainLayout from "./layouts/MainLayout.jsx";
 import PublicLayout from "./layouts/PublicLayout.jsx";
 import ProtectedRoute from "./components/ProtectedRoute.jsx";
 import Landing from "./pages/Landing.jsx";
+import { initSoundEngine } from "./utils/soundFx.js";
 
 const Login = lazy(() => import("./pages/Login.jsx"));
 const Register = lazy(() => import("./pages/Register.jsx"));
@@ -29,6 +30,8 @@ function RouteFallback() {
 }
 
 export default function App() {
+  useEffect(() => initSoundEngine(), []);
+
   return (
     <Suspense fallback={<RouteFallback />}>
       <Routes>
