@@ -53,8 +53,8 @@ export function getPlanetTextures(planet, highRes = false) {
   const key = `${planet.id}:${planet.visual.style}:${highRes ? "hi" : "std"}`;
   if (surfaceCache.has(key)) return surfaceCache.get(key);
 
-  const width = highRes ? 1024 : 512;
-  const height = highRes ? 512 : 256;
+  const width = highRes ? 768 : 384;
+  const height = highRes ? 384 : 192;
   const colorCanvas = document.createElement("canvas");
   colorCanvas.width = width;
   colorCanvas.height = height;

@@ -22,6 +22,8 @@ export function ShopArtwork({ item: rawItem, portrait, locked = false }) {
             <img
               src={portrait}
               alt=""
+              loading="lazy"
+              decoding="async"
               className="h-full w-full rounded-lg object-cover object-top"
               onError={() => markFailed(portrait)}
             />
@@ -35,6 +37,8 @@ export function ShopArtwork({ item: rawItem, portrait, locked = false }) {
             <img
               src={asset}
               alt=""
+              loading="lazy"
+              decoding="async"
               onError={() => markFailed(asset)}
               className={`${
                 item.slot === "background"
@@ -47,6 +51,8 @@ export function ShopArtwork({ item: rawItem, portrait, locked = false }) {
             <img
               src={portrait}
               alt=""
+              loading="lazy"
+              decoding="async"
               className="absolute bottom-2 right-2 h-[66%] aspect-square rounded-lg object-cover object-top border border-starlight/25 shadow-lg"
               onError={() => markFailed(portrait)}
             />

@@ -10,7 +10,7 @@ export default defineConfig({
           "vendor-react": ["react", "react-dom", "react-router-dom"],
           "vendor-motion": ["motion"],
           "vendor-three": ["three"],
-          "vendor-monaco": ["monaco-editor", "@monaco-editor/react"],
+          "vendor-monaco": ["@monaco-editor/react", "monaco-editor/editor/editor.api"],
         },
       },
     },

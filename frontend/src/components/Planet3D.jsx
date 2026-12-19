@@ -47,7 +47,7 @@ export function Planet3D({
     const height = container.clientHeight || size;
     const fov = 36;
 
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
     renderer.setSize(width, height);
     container.innerHTML = "";
     container.appendChild(renderer.domElement);
@@ -190,7 +190,13 @@ export function Planet3D({
 
     let rafId = 0;
     let t = 0;
-    function animate() {
+    let inView = true;
+
+    function shouldAnimate() {
+      return !reducedMotion && inView && !document.hidden;
+    }
+
+    function renderFrame() {
       t += 0.016;
       if (!reducedMotion && !dragging) {
         sphere.rotation.y += (planet.visual.axialSpeed || 0.0022) + dragVel;
@@ -206,12 +212,42 @@ export function Planet3D({
         m.mesh.position.set(Math.cos(a) * m.radius, Math.sin(a * 0.8) * 0.22, Math.sin(a) * m.radius);
       }
       renderer.render(scene, camera);
-      if (!reducedMotion) rafId = requestAnimationFrame(animate);
     }
-    animate();
+
+    function animate() {
+      if (!shouldAnimate()) {
+        rafId = 0;
+        return;
+      }
+      renderFrame();
+      rafId = requestAnimationFrame(animate);
+    }
+
+    function syncLoop() {
+      if (shouldAnimate()) {
+        if (!rafId) rafId = requestAnimationFrame(animate);
+      } else if (rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+    }
+
+    const io = typeof IntersectionObserver !== "undefined"
+      ? new IntersectionObserver(([entry]) => {
+          inView = Boolean(entry?.isIntersecting);
+          syncLoop();
+        }, { threshold: 0.01 })
+      : null;
+    io?.observe(container);
+    document.addEventListener("visibilitychange", syncLoop);
+
+    renderFrame();
+    syncLoop();
 
     return () => {
       cancelAnimationFrame(rafId);
+      io?.disconnect();
+      document.removeEventListener("visibilitychange", syncLoop);
       ro.disconnect();
       if (interactive) {
         dom.removeEventListener("pointerdown", onPointerDown);

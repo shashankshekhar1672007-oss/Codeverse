@@ -35,7 +35,7 @@ export function GalaxyAtlas3D({ planets, activeIndex, onSelectIndex }) {
     const width = host.clientWidth || 1200;
     const height = host.clientHeight || 640;
 
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
     renderer.setSize(width, height);
     host.innerHTML = "";
     host.appendChild(renderer.domElement);
@@ -188,7 +188,7 @@ export function GalaxyAtlas3D({ planets, activeIndex, onSelectIndex }) {
         pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
         pointer.y = -(((e.clientY - rect.top) / rect.height) * 2 - 1);
         raycaster.setFromCamera(pointer, camera);
-        const hits = raycaster.intersectObjects(entries.map((entry) => entry.sphere));
+        const hits = raycaster.intersectObjects(hitSpheres);
         if (hits.length > 0) {
           const hitIdx = hits[0].object.userData.planetIndex;
           if (typeof hitIdx === "number" && hitIdx !== activeRef.current) {
@@ -214,9 +214,15 @@ export function GalaxyAtlas3D({ planets, activeIndex, onSelectIndex }) {
     });
     ro.observe(host);
 
+    const hitSpheres = entries.map((entry) => entry.sphere);
     const count = entries.length;
     let rafId = 0;
     let clock = 0;
+    let inView = true;
+
+    function shouldAnimate() {
+      return !reducedMotion && inView && !document.hidden;
+    }
 
     function circularDelta(idx, center) {
       let d = idx - center;
@@ -225,7 +231,7 @@ export function GalaxyAtlas3D({ planets, activeIndex, onSelectIndex }) {
       return d;
     }
 
-    function animate() {
+    function renderFrame() {
       clock += 0.016;
       const center = activeRef.current;
       const isNarrow = (host.clientWidth || 1200) < 760;
@@ -261,7 +267,7 @@ export function GalaxyAtlas3D({ planets, activeIndex, onSelectIndex }) {
         entry.root.scale.setScalar(entry.currentScale);
         entry.root.visible = entry.currentScale > 0.08;
 
-        if (!reducedMotion) {
+        if (!reducedMotion && entry.root.visible) {
           entry.sphere.rotation.y += (entry.planet.visual.axialSpeed || 0.0022) + (delta === 0 ? spinVel : 0);
           for (const m of entry.moons) {
             const a = clock * m.speed + m.phase;
@@ -287,12 +293,42 @@ export function GalaxyAtlas3D({ planets, activeIndex, onSelectIndex }) {
       }
 
       renderer.render(scene, camera);
-      if (!reducedMotion) rafId = requestAnimationFrame(animate);
     }
-    animate();
+
+    function animate() {
+      if (!shouldAnimate()) {
+        rafId = 0;
+        return;
+      }
+      renderFrame();
+      rafId = requestAnimationFrame(animate);
+    }
+
+    function syncLoop() {
+      if (shouldAnimate()) {
+        if (!rafId) rafId = requestAnimationFrame(animate);
+      } else if (rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+    }
+
+    const io = typeof IntersectionObserver !== "undefined"
+      ? new IntersectionObserver(([entry]) => {
+          inView = Boolean(entry?.isIntersecting);
+          syncLoop();
+        }, { threshold: 0.01 })
+      : null;
+    io?.observe(host);
+    document.addEventListener("visibilitychange", syncLoop);
+
+    renderFrame();
+    syncLoop();
 
     return () => {
       cancelAnimationFrame(rafId);
+      io?.disconnect();
+      document.removeEventListener("visibilitychange", syncLoop);
       ro.disconnect();
       dom.removeEventListener("pointerdown", onPointerDown);
       window.removeEventListener("pointermove", onPointerMove);

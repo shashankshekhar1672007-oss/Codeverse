@@ -17,6 +17,8 @@ export function AvatarArtwork({ avatar, layered = false }) {
           alt={avatar.name}
           width={260}
           height={260}
+          loading="lazy"
+          decoding="async"
           draggable={false}
           className="h-full w-full object-cover object-top"
           onError={() => setFailedSrc(activeSrc)}

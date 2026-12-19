@@ -60,8 +60,8 @@
 @layer components {
   /* Translucent AAA Sci-Fi HUD Panel */
   .hud-panel {
-    @apply relative rounded-lg backdrop-blur-md;
-    background: linear-gradient(180deg, rgb(var(--c-hull) / 0.82), rgb(var(--c-cosmos) / 0.88));
+    @apply relative rounded-lg;
+    background: linear-gradient(180deg, rgb(var(--c-hull) / 0.90), rgb(var(--c-cosmos) / 0.94));
     border: 1px solid rgb(var(--c-starlight) / 0.11);
     box-shadow: var(--shadow-hud);
   }

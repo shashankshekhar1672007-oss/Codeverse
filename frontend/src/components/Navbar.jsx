@@ -37,7 +37,7 @@ export default function Navbar() {
   return (
     <header
       ref={headerRef}
-      className="sticky top-0 z-40 bg-void/80 backdrop-blur-xl border-b border-starlight/10"
+      className="sticky top-0 z-40 bg-void/85 backdrop-blur-sm border-b border-starlight/10"
     >
       <nav className="max-w-[92rem] mx-auto px-4 sm:px-6 py-2.5 flex items-center justify-between gap-4" aria-label="Main">
         <Link to="/" className="no-underline shrink-0">

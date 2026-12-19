@@ -34,6 +34,7 @@ export function EquippedPortrait({ avatar, equipment = {}, showcase = false }) {
           <img
             src={backgroundArt}
             alt={background.name}
+            decoding="async"
             onError={() => fail(backgroundArt)}
             className="absolute inset-0 -z-20 h-full w-full object-cover opacity-95"
           />
@@ -89,6 +90,7 @@ export function EquippedPortrait({ avatar, equipment = {}, showcase = false }) {
             <img
               src={companionArt}
               alt={companion.name}
+              decoding="async"
               onError={() => fail(companionArt)}
               className="w-full h-full object-cover"
             />

@@ -17,11 +17,11 @@ export default function PublicLayout() {
 
   return (
     <div className="min-h-screen flex flex-col relative">
-      <SpaceBackground density={160} />
+      <SpaceBackground />
       {isAuthenticated ? (
         <Navbar />
       ) : (
-        <header className="fixed top-0 inset-x-0 z-40 bg-void/60 backdrop-blur-md border-b border-starlight/10">
+        <header className="fixed top-0 inset-x-0 z-40 bg-void/75 backdrop-blur-sm border-b border-starlight/10">
           <nav className="max-w-[92rem] mx-auto px-4 sm:px-8 h-16 flex items-center justify-between gap-4" aria-label="Main">
             <Link to="/" className="no-underline">
               <CodeverseBrand subtitle />

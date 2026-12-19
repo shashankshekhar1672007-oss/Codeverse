@@ -22,13 +22,13 @@ async function getCachedCatalog() {
 }
 
 async function resolveMission(id) {
-  if (mongoose.isObjectIdOrHexString(id)) return Mission.findById(id);
+  if (mongoose.isObjectIdOrHexString(id)) return Mission.findById(id).lean();
   const match = /^array-archipelago-(\d+)$/.exec(id);
   if (match) {
-    const island = await Island.findOne({ slug: "array-archipelago" });
-    return island ? Mission.findOne({ island: island._id, level: Number(match[1]) }) : null;
+    const island = await Island.findOne({ slug: "array-archipelago" }).select("_id").lean();
+    return island ? Mission.findOne({ island: island._id, level: Number(match[1]) }).lean() : null;
   }
-  if (/^array-\d{2}$/.test(id)) return Mission.findOne({ slug: id });
+  if (/^array-\d{2}$/.test(id)) return Mission.findOne({ slug: id }).lean();
   return null;
 }
 
