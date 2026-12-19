@@ -6,7 +6,7 @@ An interactive space-exploration coding game for mastering **Data Structures & A
 
 ## Key Features
 
-- **Interactive Star Map (`Three.js`)**: Rotating starfield, 10 procedural planets with orbital rings, atmospheric glows, an orbiting Explorer Beacon tracking your active world, Random Level warp, keyboard/arrow navigation, and live sector progress tracking.
+- **Interactive Star Map (`Three.js`)**: Rotating starfield, 10 procedural planets with orbital rings, atmospheric glows, an orbiting Explorer Beacon tracking your active world, keyboard/arrow navigation, and live sector progress tracking.
 - **87 Algorithmic Missions across 10 DSA Topics**: Built-in **Monaco Editor** code workspace with adjustable font size (`12px`–`16px`), expandable editor pane, per-language draft persistence (`C++17`, `Python 3`, `Java`, `C`), **Submission History** snapshot restore, sample execution, custom `stdin` testing, hidden server-side evaluation, hints, interactive **Algorithm Visualizer** (`Play / Pause / Step / Reset`), and editorials.
 - **1–3 Star Ratings & Timed Boss Levels**: Every cleared mission awards 1–3 performance stars based on execution speed and memory (`Progress` tracking), and each planet's final level is a timed **Boss Level** with a 15-minute challenge countdown and optional Practice Mode toggle.
 - **Daily Coding Challenge & Streak Multipliers**: Deterministic UTC daily mission rotation on **Profile** and **Star Map** with live countdown timer, consecutive-day streak tracking, and `1x / 1.5x / 2x` Star Credit / XP bonus rewards.

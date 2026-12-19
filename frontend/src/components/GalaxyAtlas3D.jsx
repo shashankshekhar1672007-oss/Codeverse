@@ -229,7 +229,7 @@ export function GalaxyAtlas3D({ planets, activeIndex, onSelectIndex }) {
       clock += 0.016;
       const center = activeRef.current;
       const isNarrow = (host.clientWidth || 1200) < 760;
-      const flankX = isNarrow ? 3.2 : 5.3;
+      const flankX = isNarrow ? 3.55 : 5.65;
 
       const targetCamX = reducedMotion ? 0 : pointerX * 0.25;
       const targetCamY = reducedMotion ? 0.15 : 0.15 + pointerY * 0.16;
@@ -244,7 +244,7 @@ export function GalaxyAtlas3D({ planets, activeIndex, onSelectIndex }) {
 
         let targetX = delta * flankX;
         let targetZ = delta === 0 ? 0.35 : -3.8;
-        let targetScale = delta === 0 ? (isNarrow ? 0.85 : 1.0) : 0.56;
+        let targetScale = delta === 0 ? (isNarrow ? 0.98 : 1.18) : 0.68;
 
         if (!visible) {
           targetX = delta > 0 ? flankX * 2.2 : -flankX * 2.2;
@@ -257,7 +257,7 @@ export function GalaxyAtlas3D({ planets, activeIndex, onSelectIndex }) {
         entry.currentZ += (targetZ - entry.currentZ) * lerpFactor;
         entry.currentScale += (targetScale - entry.currentScale) * lerpFactor;
 
-        entry.root.position.set(entry.currentX, delta === 0 ? -0.06 : 0.05, entry.currentZ);
+        entry.root.position.set(entry.currentX, delta === 0 ? 0.06 : 0.05, entry.currentZ);
         entry.root.scale.setScalar(entry.currentScale);
         entry.root.visible = entry.currentScale > 0.08;
 
@@ -275,10 +275,10 @@ export function GalaxyAtlas3D({ planets, activeIndex, onSelectIndex }) {
       const activeEntry = entries[center];
       if (activeEntry && !reducedMotion) {
         const orbitAngle = clock * 0.7;
-        const orbitR = activeEntry.planet.visual.hasRings ? 2.55 : 2.15;
+        const orbitR = activeEntry.planet.visual.hasRings ? 3.05 : 2.55;
         const tx = activeEntry.root.position.x + Math.cos(orbitAngle) * orbitR;
-        const ty = activeEntry.root.position.y + 0.52 + Math.sin(clock * 1.4) * 0.16;
-        const tz = activeEntry.root.position.z + Math.sin(orbitAngle) * 1.35 + 0.45;
+        const ty = activeEntry.root.position.y + 0.62 + Math.sin(clock * 1.4) * 0.18;
+        const tz = activeEntry.root.position.z + Math.sin(orbitAngle) * 1.65 + 0.55;
         shipBeacon.position.x += (tx - shipBeacon.position.x) * 0.08;
         shipBeacon.position.y += (ty - shipBeacon.position.y) * 0.08;
         shipBeacon.position.z += (tz - shipBeacon.position.z) * 0.08;

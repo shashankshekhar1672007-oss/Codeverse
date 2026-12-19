@@ -1,18 +1,17 @@
 import { useEffect, useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 import { AnimatePresence, motion } from "motion/react";
-import { ArrowLeft, ArrowRight, CheckCircle2, Layers, Lock, Orbit, Rocket, Shuffle, X } from "lucide-react";
+import { ArrowLeft, ArrowRight, CheckCircle2, Layers, Lock, Orbit, Rocket, X } from "lucide-react";
 import { GalaxyAtlas3D } from "../components/GalaxyAtlas3D.jsx";
 import { PLANETS } from "../data/planets.js";
 import { getActivePlanet } from "../game/explorerPosition.js";
 import { getIslandProgress, useProgression } from "../game/progression.js";
-import { getIsland, getIslands } from "../services/gameService.js";
+import { getIsland } from "../services/gameService.js";
 import CoinDisplay from "../components/CoinDisplay.jsx";
 import { DailyChallengeBanner } from "../components/DailyChallengeBanner.jsx";
 import { cleanGameCopy } from "../data/cosmicMissions.js";
 
 export default function WorldMap() {
-  const navigate = useNavigate();
   const overall = useProgression();
   const initialPlanet = getActivePlanet(PLANETS, getIslandProgress);
   const [activeIndex, setActiveIndex] = useState(() =>
@@ -20,26 +19,6 @@ export default function WorldMap() {
   );
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [sectorData, setSectorData] = useState(null);
-  const [warping, setWarping] = useState(false);
-
-  async function warpRandomLevel() {
-    if (warping) return;
-    setWarping(true);
-    try {
-      const islands = await getIslands();
-      const allLevels = islands.flatMap((isl) => isl.levels || []);
-      const uncompletedUnlocked = allLevels.filter((lvl) => lvl.status === "unlocked");
-      const pool = uncompletedUnlocked.length ? uncompletedUnlocked : allLevels.filter((lvl) => lvl.status !== "locked");
-      if (pool.length) {
-        const chosen = pool[Math.floor(Math.random() * pool.length)];
-        navigate(`/missions/${chosen.id}`);
-      }
-    } catch {
-      // ignore fallback
-    } finally {
-      setWarping(false);
-    }
-  }
 
   const count = PLANETS.length;
   const prevIndex = (activeIndex - 1 + count) % count;
@@ -92,16 +71,6 @@ export default function WorldMap() {
           <DailyChallengeBanner compact />
           <button
             type="button"
-            onClick={warpRandomLevel}
-            disabled={warping}
-            className="btn-airlock py-1.5 px-3 text-xs"
-            title="Jump to a random open level"
-          >
-            <Shuffle size={14} aria-hidden="true" />
-            <span>{warping ? "Warping..." : "Random Level"}</span>
-          </button>
-          <button
-            type="button"
             onClick={() => setDrawerOpen((v) => !v)}
             className="btn-airlock py-1.5 px-3 text-xs"
             aria-expanded={drawerOpen}
@@ -113,8 +82,8 @@ export default function WorldMap() {
       </div>
 
       {/* Center 3D Planetary Stage */}
-      <div className="relative flex-1 min-h-[430px] sm:min-h-[520px] flex items-center justify-center">
-        <div className="pointer-events-none absolute inset-x-0 top-6 sm:top-8 flex flex-col items-center justify-center z-0 overflow-hidden px-4">
+      <div className="relative flex-1 min-h-[420px] sm:min-h-[505px] flex items-center justify-center">
+        <div className="pointer-events-none absolute inset-x-0 top-5 sm:top-7 flex flex-col items-center justify-center z-0 overflow-hidden px-4">
           <AnimatePresence mode="wait">
             <motion.div
               key={planet.id}
@@ -134,7 +103,7 @@ export default function WorldMap() {
           </AnimatePresence>
         </div>
 
-        <div className="relative z-10 w-full h-[430px] sm:h-[520px]">
+        <div className="relative z-10 w-full h-[420px] sm:h-[505px]">
           <GalaxyAtlas3D
             planets={PLANETS}
             activeIndex={activeIndex}
@@ -178,7 +147,7 @@ export default function WorldMap() {
           </span>
         </button>
 
-        <div className="absolute bottom-8 sm:bottom-10 left-1/2 -translate-x-1/2 z-20 flex items-center gap-3">
+        <div className="absolute bottom-5 sm:bottom-6 left-1/2 -translate-x-1/2 z-20 flex items-center gap-3">
           <Link to={`/islands/${planet.id}`} className="btn-orbit-pill">
             <span>Explore {planet.name}</span>
             <ArrowRight size={16} aria-hidden="true" />
