@@ -14,7 +14,10 @@ import { StructureWorkshop } from "../components/puzzles/StructureWorkshop.jsx";
 import { CodeRestoration } from "../components/puzzles/CodeRestoration.jsx";
 import { PuzzleInsignia } from "../components/puzzles/PuzzleInsignia.jsx";
 import { EquippedBackdropLayer } from "../components/EquippedBackdropLayer.jsx";
+import { GamePopup } from "../components/GamePopup.jsx";
 import CoinDisplay from "../components/CoinDisplay.jsx";
+import { cleanGameCopy } from "../data/cosmicMissions.js";
+import { presentAchievement } from "../data/cosmicAchievements.js";
 
 const modes = {
   detective: ["Logic Board", "Clue Comparison", DetectiveBoard],
@@ -288,7 +291,7 @@ function PuzzleLobby() {
                             >
                               <span className="min-w-0">
                                 <strong className="block font-heading text-xs text-starlight truncate">
-                                  {row.title}
+                                  {cleanGameCopy(row.title)}
                                 </strong>
                                 <small className="font-mono text-[10px] text-mist capitalize">{row.difficulty}</small>
                               </span>
@@ -325,10 +328,10 @@ function PuzzleLobby() {
                     {selected ? getPlanetDisplay(selected.islandId, selected.islandName).name : "Codeverse Puzzles"}
                   </p>
                   <h2 className="display-title text-3xl sm:text-4xl font-bold text-starlight">
-                    {selected?.title ?? "No Puzzle Selected"}
+                    {cleanGameCopy(selected?.title) ?? "No Puzzle Selected"}
                   </h2>
                   <p className="text-sm text-mist leading-relaxed">
-                    {selected?.synopsis ?? "Pick a puzzle from the left list or adjust your filters to preview it."}
+                    {cleanGameCopy(selected?.synopsis) ?? "Pick a puzzle from the left list or adjust your filters to preview it."}
                   </p>
                   {selected && (
                     <div className="flex flex-wrap items-center gap-3 pt-1">
@@ -388,7 +391,7 @@ function PuzzleLobby() {
                     Solve coding missions to unlock playable puzzles.
                   </span>
                   <Link className="btn-airlock ml-auto text-xs" to="/map">
-                    <span>Go to 3D Star Map</span>
+                    <span>Open Star Map</span>
                     <ArrowRight size={14} aria-hidden="true" />
                   </Link>
                 </div>
@@ -419,7 +422,7 @@ function PuzzleLobby() {
                       >
                         <PlanetOrb planetId={row.islandId} size={34} />
                         <span className="min-w-0 flex-1">
-                          <strong className="block font-heading text-sm text-starlight truncate">{row.title}</strong>
+                          <strong className="block font-heading text-sm text-starlight truncate">{cleanGameCopy(row.title)}</strong>
                           <small className="font-mono text-[10px] text-mist capitalize">
                             {row.difficulty} · {modes[row.mechanic]?.[0]}
                           </small>
@@ -458,6 +461,7 @@ function PuzzleRoom({ id }) {
   const { setUser, token } = useAuth();
   const [profileError, setProfileError] = useState(false);
   const [confirm, setConfirm] = useState(null);
+  const [solvedPopupOpen, setSolvedPopupOpen] = useState(false);
   const { row, draft, error, busy, saving, edit, act, reload } = usePuzzleSession(id, async () => {
     try {
       const player = await getMe();
@@ -468,6 +472,12 @@ function PuzzleRoom({ id }) {
     }
   });
 
+  useEffect(() => {
+    if (row?.status === "completed" && row?.awarded > 0) {
+      setSolvedPopupOpen(true);
+    }
+  }, [row?.status, row?.awarded]);
+
   const puzzle = row?.puzzle;
   const planet = getPlanetDisplay(puzzle?.island);
   const [mode, chamber, Arena] = puzzle ? modes[puzzle.mechanic] : [];
@@ -476,7 +486,50 @@ function PuzzleRoom({ id }) {
 
   return (
     <div className="space-y-5">
-      <header className="hud-panel hud-reticles p-5 sm:p-6 flex flex-wrap items-center justify-between gap-4">
+      <GamePopup
+        open={solvedPopupOpen && solved}
+        onClose={() => setSolvedPopupOpen(false)}
+        accent="emerald"
+        ariaLabel="Puzzle solved"
+      >
+        <div className="text-center space-y-4">
+          <div className="w-16 h-16 mx-auto rounded-2xl bg-emerald/15 border border-emerald/60 text-emerald flex items-center justify-center shadow-[0_0_24px_-4px_rgba(16,185,129,0.5)]">
+            <Sparkles size={28} aria-hidden="true" />
+          </div>
+          <div className="space-y-1">
+            <p className="telemetry-kicker text-emerald justify-center">Challenge Complete</p>
+            <h2 className="display-title text-3xl sm:text-4xl font-bold text-starlight">Puzzle Solved!</h2>
+            {puzzle && <p className="text-xs text-mist">{cleanGameCopy(puzzle.title)}</p>}
+          </div>
+          <div className="p-3.5 rounded-xl bg-void/75 border border-solar/40 inline-flex items-center gap-2">
+            <CoinDisplay coins={row?.awarded || row?.coinsAwarded || 0} size={18} className="text-lg" />
+            <span className="font-mono text-xs text-solar-light">Coins Earned</span>
+          </div>
+          {row?.achievements?.length > 0 && (
+            <div className="flex flex-wrap justify-center gap-2">
+              {row.achievements.map((raw) => {
+                const badge = presentAchievement(raw);
+                return (
+                  <span key={badge.key} className="px-3 py-1 rounded-full bg-solar/15 border border-solar/45 font-mono text-xs text-solar-light">
+                    Badge Unlocked: {badge.name}
+                  </span>
+                );
+              })}
+            </div>
+          )}
+          <div className="flex flex-wrap justify-center gap-3 pt-1">
+            <Link to="/puzzles" onClick={() => setSolvedPopupOpen(false)} className="btn-solar px-5 py-2 text-xs">
+              <span>Back to Puzzles</span>
+              <ArrowRight size={14} aria-hidden="true" />
+            </Link>
+            <button type="button" onClick={() => setSolvedPopupOpen(false)} className="btn-airlock px-4 py-2 text-xs">
+              View Explanation
+            </button>
+          </div>
+        </div>
+      </GamePopup>
+
+      <header className="hud-panel p-5 sm:p-6 flex flex-wrap items-center justify-between gap-4">
         <div className="flex items-center gap-4 min-w-0">
           {puzzle && <PuzzleInsignia mechanic={puzzle.mechanic} />}
           <div className="min-w-0">
@@ -487,7 +540,7 @@ function PuzzleRoom({ id }) {
               {puzzle ? `${planet.name} · ${mode}` : "Logic Puzzle"}
             </p>
             <h1 className="display-title text-2xl sm:text-4xl font-bold text-starlight truncate">
-              {puzzle?.title ?? "Loading Puzzle..."}
+              {puzzle ? cleanGameCopy(puzzle.title) : "Loading Puzzle..."}
             </h1>
           </div>
         </div>
@@ -523,14 +576,14 @@ function PuzzleRoom({ id }) {
               <BookOpen size={17} className="text-ion" aria-hidden="true" />
               <h2 className="font-heading font-semibold text-base text-starlight">Puzzle Brief</h2>
             </div>
-            <p className="text-mist leading-relaxed">{puzzle.story}</p>
+            <p className="text-mist leading-relaxed">{cleanGameCopy(puzzle.story)}</p>
             <div>
               <h3 className="font-mono text-[10px] uppercase tracking-widest text-solar-light mb-1">Goal</h3>
-              <p className="text-starlight/90 text-xs leading-relaxed">{puzzle.objective}</p>
+              <p className="text-starlight/90 text-xs leading-relaxed">{cleanGameCopy(puzzle.objective)}</p>
             </div>
             <div>
               <h3 className="font-mono text-[10px] uppercase tracking-widest text-ion mb-1">How to Play</h3>
-              <p className="text-mist text-xs leading-relaxed">{puzzle.instructions}</p>
+              <p className="text-mist text-xs leading-relaxed">{cleanGameCopy(puzzle.instructions)}</p>
             </div>
             <div>
               <h3 className="font-mono text-[10px] uppercase tracking-widest text-mist mb-1">Hints</h3>
@@ -563,16 +616,19 @@ function PuzzleRoom({ id }) {
                 </div>
                 <h3 className="display-title text-3xl font-bold text-starlight">Puzzle Solved</h3>
                 <p className="font-mono text-sm text-emerald" role="status">
-                  {row.awarded ? `+${row.awarded} coins earned` : `${row.coinsAwarded} coins previously earned`}
+                  {row.awarded ? `+${row.awarded} coins earned` : `Cleared · ${row.coinsAwarded} coins earned`}
                 </p>
-                {row.achievements?.map((a) => (
-                  <p key={a.key} className="font-mono text-xs text-solar-light">
-                    Badge unlocked: {a.name}
-                  </p>
-                ))}
+                {row.achievements?.map((raw) => {
+                  const badge = presentAchievement(raw);
+                  return (
+                    <p key={badge.key} className="font-mono text-xs text-solar-light">
+                      Badge unlocked: {badge.name}
+                    </p>
+                  );
+                })}
                 <div className="text-left p-4 rounded-lg bg-void/70 border border-starlight/10 space-y-1">
                   <h4 className="font-mono text-[10px] uppercase tracking-widest text-ion">Explanation</h4>
-                  <p className="text-sm text-mist leading-relaxed">{row.explanation}</p>
+                  <p className="text-sm text-mist leading-relaxed">{cleanGameCopy(row.explanation)}</p>
                 </div>
                 {profileError && (
                   <p className="font-mono text-xs text-mist">Reward saved. Refresh to update your coin balance.</p>

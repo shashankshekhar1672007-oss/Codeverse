@@ -1,14 +1,16 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useParams } from "react-router-dom";
+import { motion } from "motion/react";
 import { ArrowLeft, ArrowRight, BookOpen, CheckCircle2, Play, Radio, RotateCcw, Send, Sparkles } from "lucide-react";
 import CodeEditorWrapper from "../components/CodeEditorWrapper.jsx";
 import LanguageSelector from "../components/LanguageSelector.jsx";
 import OutputConsole from "../components/OutputConsole.jsx";
 import TestCaseResults from "../components/TestCaseResults.jsx";
 import AchievementBadge from "../components/AchievementBadge.jsx";
-import CluePanel from "../components/CluePanel.jsx";
 import CoinDisplay from "../components/CoinDisplay.jsx";
+import { MissionClearModal } from "../components/MissionClearModal.jsx";
 import { getPlanetDisplay } from "../data/planets.js";
+import { presentMission } from "../data/cosmicMissions.js";
 import { DIFFICULTY_LABELS } from "../game/constants.js";
 import { getMission, getEditorial, runCode, submitCode } from "../services/gameService.js";
 import { getMe } from "../services/authService.js";
@@ -32,6 +34,7 @@ export default function Mission() {
   const [result, setResult] = useState(null);
   const [useCustom, setUseCustom] = useState(false);
   const [input, setInput] = useState("");
+  const [clearModalOpen, setClearModalOpen] = useState(false);
   const generation = useRef(0);
 
   useEffect(() => {
@@ -44,10 +47,12 @@ export default function Mission() {
     setBusy("");
     setUseCustom(false);
     setInput("");
+    setClearModalOpen(false);
 
     getMission(missionId)
-      .then((data) => {
+      .then((raw) => {
         if (current !== generation.current) return;
+        const data = presentMission(raw);
         setMission(data);
         const starter = data.starterCode || {};
         const restored = { ...starter };
@@ -99,6 +104,7 @@ export default function Mission() {
       if (current !== generation.current) return;
       setResult({ ...response, mode });
       if (mode === "Submit" && response.passed) {
+        setClearModalOpen(true);
         setMission((previous) => ({ ...previous, completed: true }));
         await refreshProgress();
         const updated = await getMe();
@@ -127,9 +133,9 @@ export default function Mission() {
     return (
       <div className="max-w-xl mx-auto px-4 py-12">
         <section className="hud-panel p-6 space-y-4">
-          <h1 className="display-title text-3xl text-starlight">Orbital Mission Terminal</h1>
+          <h1 className="display-title text-3xl text-starlight">Mission Lab</h1>
           <p role={error ? "alert" : "status"} className={error ? "text-crimson text-sm" : "text-sm text-mist"}>
-            {error || "Loading mission briefing and test cases..."}
+            {error || "Loading mission and test cases..."}
           </p>
           <Link to="/map" className="btn-airlock text-xs">
             Return to Star Map
@@ -143,13 +149,21 @@ export default function Mission() {
   const availableLangs = Object.keys(mission.starterCode || {}).filter((k) => Boolean(mission.starterCode[k]));
   const output = (result?.results || [])
     .filter((r) => !r.hidden)
-    .map((r, i) => `Sample ${i + 1}\n${r.compileOutput || r.stderr || r.stdout || "(empty output)"}`)
+    .map((r, i) => `Example ${i + 1}\n${r.compileOutput || r.stderr || r.stdout || "(empty output)"}`)
     .join("\n\n");
   const difficulty = DIFFICULTY_LABELS[mission.difficulty] || mission.difficulty;
 
   return (
     <div className="max-w-[96rem] mx-auto px-4 sm:px-6 py-5 space-y-4">
-      {/* Top Flight Deck Breadcrumb & Status */}
+      <MissionClearModal
+        open={clearModalOpen}
+        onClose={() => setClearModalOpen(false)}
+        mission={mission}
+        planet={planet}
+        rewards={result?.rewards}
+      />
+
+      {/* Top Breadcrumb & Status */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <Link to={`/islands/${mission.islandId}`} className="btn-airlock py-1.5 px-3 text-xs">
           <ArrowLeft size={14} aria-hidden="true" />
@@ -158,7 +172,7 @@ export default function Mission() {
 
         <div className="flex flex-wrap items-center gap-3 font-mono text-xs">
           <span className="text-mist">
-            Orbit {mission.level}
+            Level {mission.level}
             {mission.totalLevels ? ` / ${mission.totalLevels}` : ""} · {difficulty}
           </span>
           <span
@@ -168,7 +182,7 @@ export default function Mission() {
                 : "bg-solar/15 border-solar/40 text-solar-light"
             }`}
           >
-            {mission.completed ? "Verified" : "Active Anomaly"}
+            {mission.completed ? "Cleared" : "Open"}
           </span>
         </div>
       </div>
@@ -194,15 +208,15 @@ export default function Mission() {
         </p>
       )}
 
-      {/* Split-Pane Flight IDE */}
+      {/* Split-Pane Coding Workspace */}
       <div className="grid lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.15fr)] gap-5 items-start">
-        {/* Left: Briefing / Hints / Editorial */}
+        {/* Left: Problem / Hints / Solution */}
         <section className="hud-panel p-5 min-w-0">
           <nav aria-label="Mission sections" className="flex gap-2 flex-wrap border-b border-starlight/10 pb-3 mb-4">
             {[
-              ["statement", "Briefing"],
+              ["statement", "Problem"],
               ["hints", "Hints"],
-              ["editorial", "Editorial"],
+              ["editorial", "Solution"],
             ].map(([id, label]) => (
               <button
                 key={id}
@@ -220,15 +234,15 @@ export default function Mission() {
             {tab === "statement" && (
               <>
                 <section className="space-y-1.5">
-                  <h2 className="font-heading font-semibold text-base text-starlight">Mission Objective</h2>
+                  <h2 className="font-heading font-semibold text-base text-starlight">Challenge</h2>
                   <p className="text-mist leading-relaxed whitespace-pre-line">{mission.description}</p>
                 </section>
                 <section className="space-y-1.5">
-                  <h2 className="font-heading font-semibold text-base text-starlight">Input Telemetry</h2>
+                  <h2 className="font-heading font-semibold text-base text-starlight">Input</h2>
                   <p className="text-mist leading-relaxed">{mission.inputFormat}</p>
                 </section>
                 <section className="space-y-1.5">
-                  <h2 className="font-heading font-semibold text-base text-starlight">Output Specification</h2>
+                  <h2 className="font-heading font-semibold text-base text-starlight">Output</h2>
                   <p className="text-mist leading-relaxed">{mission.outputFormat}</p>
                 </section>
                 <section className="space-y-1.5">
@@ -240,7 +254,7 @@ export default function Mission() {
                 {mission.sampleTestCases.map((sample, i) => (
                   <section key={i} className="p-3.5 rounded-md bg-void/65 border border-starlight/10 space-y-2">
                     <h3 className="font-mono text-xs uppercase tracking-wider text-solar-light">
-                      Sample Transmission {i + 1}
+                      Example {i + 1}
                     </h3>
                     <div className="grid sm:grid-cols-2 gap-2.5">
                       <div>
@@ -250,7 +264,7 @@ export default function Mission() {
                         </pre>
                       </div>
                       <div>
-                        <span className="font-mono text-[10px] uppercase text-mist block mb-1">Expected Output</span>
+                        <span className="font-mono text-[10px] uppercase text-mist block mb-1">Expected</span>
                         <pre className="p-2.5 rounded bg-cosmos border border-starlight/10 font-mono text-xs text-emerald whitespace-pre-wrap">
                           {sample.expectedOutput}
                         </pre>
@@ -258,7 +272,7 @@ export default function Mission() {
                     </div>
                     {sample.explanation && (
                       <p className="text-xs text-mist">
-                        <strong className="text-starlight">Analysis: </strong>
+                        <strong className="text-starlight">Explanation: </strong>
                         {sample.explanation}
                       </p>
                     )}
@@ -273,7 +287,7 @@ export default function Mission() {
                   mission.hints.map((hint, i) => (
                     <details key={i} className="p-3.5 rounded-md bg-void/65 border border-starlight/10">
                       <summary className="cursor-pointer font-heading text-sm text-solar-light">
-                        Signal Hint {i + 1}
+                        Hint {i + 1}
                       </summary>
                       <p className="mt-2 text-sm text-mist leading-relaxed">{hint}</p>
                     </details>
@@ -287,7 +301,7 @@ export default function Mission() {
             {tab === "editorial" &&
               (editorial ? (
                 <div className="space-y-4">
-                  <h2 className="font-heading font-semibold text-lg text-starlight">Algorithmic Breakdown</h2>
+                  <h2 className="font-heading font-semibold text-lg text-starlight">Solution Breakdown</h2>
                   <p className="text-mist leading-relaxed">{editorial.explanation}</p>
                   <div className="grid sm:grid-cols-2 gap-3 font-mono text-xs">
                     <div className="p-3 rounded bg-void/70 border border-starlight/10">
@@ -295,7 +309,7 @@ export default function Mission() {
                       <strong className="text-ion">{editorial.timeComplexity}</strong>
                     </div>
                     <div className="p-3 rounded bg-void/70 border border-starlight/10">
-                      <span className="text-mist block text-[10px] uppercase">Auxiliary Space</span>
+                      <span className="text-mist block text-[10px] uppercase">Space Complexity</span>
                       <strong className="text-solar-light">{editorial.spaceComplexity}</strong>
                     </div>
                   </div>
@@ -303,11 +317,11 @@ export default function Mission() {
               ) : (
                 <div className="p-4 rounded-md bg-void/60 border border-starlight/10 space-y-3">
                   <p className="text-mist text-sm">
-                    The flight editorial explains the optimal algorithm and asymptotic complexity. Reveal when ready.
+                    View the step-by-step approach and complexity breakdown when you are ready.
                   </p>
                   <button type="button" onClick={revealEditorial} className="btn-solar text-xs">
                     <BookOpen size={15} aria-hidden="true" />
-                    <span>Decrypt Editorial</span>
+                    <span>Reveal Solution</span>
                   </button>
                 </div>
               ))}
@@ -315,7 +329,7 @@ export default function Mission() {
         </section>
 
         {/* Right: Code Editor + Execution Console */}
-        <section className="min-w-0 space-y-4" aria-label="Orbital Coding Lab">
+        <section className="min-w-0 space-y-4" aria-label="Code Lab">
           <div className="hud-panel p-3 flex flex-wrap items-center justify-between gap-3">
             <LanguageSelector
               value={language}
@@ -329,7 +343,7 @@ export default function Mission() {
               onClick={resetCode}
             >
               <RotateCcw size={13} aria-hidden="true" />
-              <span>Reset Template</span>
+              <span>Reset</span>
             </button>
           </div>
 
@@ -348,10 +362,10 @@ export default function Mission() {
                   onChange={(e) => setUseCustom(e.target.checked)}
                   className="accent-solar"
                 />
-                <span>Provide Custom Stdin for Run</span>
+                <span>Custom Input</span>
               </label>
               <span className="font-mono text-[11px] text-mist">
-                Run checks samples · Submit checks hidden tests
+                Run tests examples · Submit unlocks next level
               </span>
             </div>
 
@@ -374,7 +388,7 @@ export default function Mission() {
                 onClick={() => execute("Run")}
               >
                 <Play size={15} aria-hidden="true" />
-                <span>{busy === "Run" ? "Running..." : "Run Code"}</span>
+                <span>{busy === "Run" ? "Running..." : "Run"}</span>
               </button>
               <button
                 type="button"
@@ -383,7 +397,7 @@ export default function Mission() {
                 onClick={() => execute("Submit")}
               >
                 <Send size={15} aria-hidden="true" />
-                <span>{busy === "Submit" ? "Submitting..." : "Submit Solution"}</span>
+                <span>{busy === "Submit" ? "Submitting..." : "Submit"}</span>
               </button>
             </div>
           </div>
@@ -392,7 +406,7 @@ export default function Mission() {
           <section className="hud-panel p-4 space-y-3" aria-label="Execution results" aria-live="polite">
             <div className="flex items-center justify-between">
               <h2 className="font-heading font-semibold text-base text-starlight">
-                Output & Test Results
+                Results
               </h2>
               {result && (
                 <span
@@ -400,8 +414,8 @@ export default function Mission() {
                     result.passed ? "text-emerald" : "text-solar-light"
                   }`}
                 >
-                  {result.mode}: {result.verdict}
-                  {result.mode === "Run" && result.verdict === "Accepted" ? " (samples only)" : ""}
+                  {result.mode}: {result.verdict === "Accepted" ? "Passed" : result.verdict}
+                  {result.mode === "Run" && result.verdict === "Accepted" ? " (examples)" : ""}
                 </span>
               )}
             </div>
@@ -411,54 +425,66 @@ export default function Mission() {
             <OutputConsole output={output} isRunning={Boolean(busy)} />
 
             {result?.rewards?.achievements?.length > 0 && (
-              <div className="p-3.5 rounded-md bg-solar/10 border border-solar/40 space-y-2" role="status">
-                <h3 className="telemetry-kicker text-solar-light">Commendation Unlocked!</h3>
+              <motion.div
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                className="p-3.5 rounded-md bg-solar/10 border border-solar/40 space-y-2"
+                role="status"
+              >
+                <h3 className="telemetry-kicker text-solar-light">Badge Unlocked!</h3>
                 <div className="grid gap-3 sm:grid-cols-2">
                   {result.rewards.achievements.map((item) => (
                     <AchievementBadge key={item.key} achievement={item} compact />
                   ))}
                 </div>
-              </div>
+              </motion.div>
             )}
 
             {result?.rewards?.puzzleMilestone && (
-              <div className="p-4 rounded-md bg-ion/10 border border-ion/35 flex flex-wrap items-center justify-between gap-3">
+              <motion.div
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                className="p-4 rounded-md bg-ion/10 border border-ion/35 flex flex-wrap items-center justify-between gap-3"
+              >
                 <div>
                   <h3 className="font-heading font-semibold text-sm text-starlight flex items-center gap-1.5">
                     <Radio size={15} className="text-ion" aria-hidden="true" />
                     New Puzzle Unlocked!
                   </h3>
                   <p className="text-xs text-mist">
-                    You unlocked a bonus logic puzzle for solving 2 coding missions.
+                    You unlocked a bonus puzzle for solving 2 coding missions.
                   </p>
                 </div>
                 <Link to="/puzzles" className="btn-airlock py-1.5 px-3 text-xs">
                   Open Puzzles
                 </Link>
-              </div>
+              </motion.div>
             )}
 
             {result?.rewards && (
-              <div className="p-4 rounded-md bg-emerald/10 border border-emerald/40 space-y-3">
+              <motion.div
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                className="p-4 rounded-md bg-emerald/10 border border-emerald/40 space-y-3"
+              >
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <span className="inline-flex items-center gap-2 font-heading font-semibold text-emerald">
-                    <CheckCircle2 size={17} aria-hidden="true" /> Mission Passed!
+                    <CheckCircle2 size={17} aria-hidden="true" /> Level Cleared!
                   </span>
                   <span className="font-mono text-xs text-starlight">
                     {result.rewards.firstCompletion
                       ? `+${result.rewards.xp} XP · +${result.rewards.coins} Coins`
-                      : "Already completed (no duplicate reward)"}
+                      : "Replay Complete"}
                   </span>
                 </div>
                 {result.rewards.sectorBonus && (
                   <div className="p-3 rounded-md bg-solar/15 border border-solar/45 flex flex-wrap items-center justify-between gap-2">
                     <div>
                       <p className="font-mono text-[10px] uppercase tracking-widest text-solar-light">
-                        Sector Bonus Unlocked!
+                        Planet Cleared!
                       </p>
                       <p className="text-xs text-starlight mt-0.5">
-                        Cleared all levels on {planet.name}
-                        {result.rewards.sectorBonus.artifact ? ` · Unlocked ${result.rewards.sectorBonus.artifact}` : ""}
+                        All levels cleared on {planet.name}
                       </p>
                     </div>
                     <span className="font-mono text-xs font-semibold text-solar-light">
@@ -466,14 +492,22 @@ export default function Mission() {
                     </span>
                   </div>
                 )}
-                <CluePanel clue={result.clue} />
-                {mission.nextMissionId && (
-                  <Link className="btn-solar text-xs py-2 px-4" to={`/missions/${mission.nextMissionId}`}>
-                    <span>Next Level ({mission.level + 1})</span>
-                    <ArrowRight size={14} aria-hidden="true" />
-                  </Link>
-                )}
-              </div>
+                <div className="flex flex-wrap items-center gap-3">
+                  {mission.nextMissionId && (
+                    <Link className="btn-solar text-xs py-2 px-4" to={`/missions/${mission.nextMissionId}`}>
+                      <span>Next Level ({mission.level + 1})</span>
+                      <ArrowRight size={14} aria-hidden="true" />
+                    </Link>
+                  )}
+                  <button
+                    type="button"
+                    className="btn-airlock text-xs py-2 px-3.5"
+                    onClick={() => setClearModalOpen(true)}
+                  >
+                    View Summary
+                  </button>
+                </div>
+              </motion.div>
             )}
           </section>
         </section>

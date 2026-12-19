@@ -1,10 +1,11 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { Check, Lock, ShoppingBag, Users } from "lucide-react";
+import { Check, Lock, ShoppingBag, Sparkles, Users } from "lucide-react";
 import { AvatarArtwork } from "../components/AvatarArtwork.jsx";
 import CoinDisplay from "../components/CoinDisplay.jsx";
 import { EquippedBackdropLayer } from "../components/EquippedBackdropLayer.jsx";
 import { EquippedPortrait } from "../components/EquippedPortrait.jsx";
+import { GamePopup } from "../components/GamePopup.jsx";
 import { AVATARS, isAvatarUnlocked, resolveAvatar } from "../data/avatars.js";
 import { COSMETIC_SLOT_LABELS, presentCosmetic } from "../data/equipmentArtwork.js";
 import { getLatestEarnedBadge } from "../data/cosmicAchievements.js";
@@ -19,6 +20,7 @@ export default function AvatarCustomizer() {
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
+  const [unlockedExplorer, setUnlockedExplorer] = useState(null);
 
   const equipped = resolveAvatar(user?.avatar);
   const preview = AVATARS.find((avatar) => avatar.id === selectedId) ?? equipped;
@@ -56,7 +58,8 @@ export default function AvatarCustomizer() {
       const updated = await unlockExplorer(preview.id);
       if (localStorage.getItem("codeverse_token") !== token) return;
       setUser(updated);
-      setNotice(`${preview.name} unlocked and assigned as your active Space Explorer.`);
+      setUnlockedExplorer(preview);
+      setNotice(`${preview.name} unlocked and set as active explorer.`);
     } catch (failure) {
       setError(failure.message || "Could not unlock this explorer.");
     } finally {
@@ -66,6 +69,34 @@ export default function AvatarCustomizer() {
 
   return (
     <section className="space-y-6">
+      <GamePopup
+        open={Boolean(unlockedExplorer)}
+        onClose={() => setUnlockedExplorer(null)}
+        accent="solar"
+        ariaLabel="Explorer unlocked"
+      >
+        {unlockedExplorer && (
+          <div className="text-center space-y-4">
+            <p className="telemetry-kicker text-solar-light justify-center">
+              <Sparkles size={14} aria-hidden="true" /> Explorer Unlocked
+            </p>
+            <div>
+              <h2 className="display-title text-3xl font-bold text-starlight">{unlockedExplorer.name}</h2>
+              <p className="font-mono text-xs mt-0.5" style={{ color: unlockedExplorer.tierColor }}>
+                {unlockedExplorer.callsign} · {unlockedExplorer.tier} · {unlockedExplorer.role}
+              </p>
+            </div>
+            <div className="w-44 mx-auto">
+              <AvatarArtwork avatar={unlockedExplorer} />
+            </div>
+            <p className="text-xs text-mist">Set as your active space explorer.</p>
+            <button type="button" className="btn-solar px-6 py-2 text-xs" onClick={() => setUnlockedExplorer(null)}>
+              Continue
+            </button>
+          </div>
+        )}
+      </GamePopup>
+
       <header className="hud-panel relative overflow-hidden p-5 sm:p-6 flex flex-wrap items-end justify-between gap-4">
         <EquippedBackdropLayer imageClassName="opacity-35" />
         <div className="relative z-10">

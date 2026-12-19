@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState } from "react";
-import { Check, Cpu, Frame, Lock, Orbit, ShoppingBag } from "lucide-react";
+import { Check, Cpu, Frame, Lock, Orbit, ShoppingBag, Sparkles } from "lucide-react";
 import { Link, useSearchParams } from "react-router-dom";
 import CoinDisplay from "../components/CoinDisplay.jsx";
 import { EquippedBackdropLayer } from "../components/EquippedBackdropLayer.jsx";
+import { GamePopup } from "../components/GamePopup.jsx";
 import { ShopArtwork } from "../components/ShopArtwork.jsx";
 import { ShopItem } from "../components/ShopItem.jsx";
 import { resolveAvatar } from "../data/avatars.js";
@@ -31,6 +32,7 @@ export default function Shop() {
   const [notice, setNotice] = useState("");
   const [buying, setBuying] = useState(false);
   const [equipping, setEquipping] = useState(false);
+  const [unlockedItem, setUnlockedItem] = useState(null);
   const purchaseLock = useRef(false);
   const preview = useRef(null);
   const updateProfile = useRef(setUser);
@@ -107,7 +109,8 @@ export default function Shop() {
       setCatalogue((prev) =>
         prev ? prev.map((entry) => (entry.id === selected.id ? { ...entry, owned: true } : entry)) : prev
       );
-      setNotice(`${selected.name} acquired and stored in your hangar.`);
+      setUnlockedItem(selected);
+      setNotice(`${selected.name} unlocked and added to your Gear Locker.`);
     } catch (error) {
       setPurchaseError(error.message || "Transaction could not be completed.");
       if (["ITEM_ALREADY_OWNED", "INSUFFICIENT_COINS", "BALANCE_CHANGED"].includes(error.code)) {
@@ -128,6 +131,57 @@ export default function Shop() {
 
   return (
     <section className="space-y-6">
+      <GamePopup
+        open={Boolean(unlockedItem)}
+        onClose={() => setUnlockedItem(null)}
+        accent="solar"
+        ariaLabel="Item unlocked"
+      >
+        {unlockedItem && (
+          <div className="text-center space-y-4">
+            <p className="telemetry-kicker text-solar-light justify-center">
+              <Sparkles size={14} aria-hidden="true" /> Item Unlocked
+            </p>
+            <h2 className="display-title text-3xl font-bold text-starlight">{unlockedItem.name}</h2>
+            <div className="max-w-[260px] mx-auto">
+              <ShopArtwork item={unlockedItem} portrait={portrait} />
+            </div>
+            <p className="text-xs text-mist">Added to your Gear Locker.</p>
+            <div className="flex flex-wrap justify-center gap-3 pt-1">
+              <button
+                type="button"
+                className="btn-solar py-2 px-5 text-xs"
+                disabled={equipping}
+                onClick={async () => {
+                  const target = unlockedItem;
+                  setUnlockedItem(null);
+                  if (target && user?.avatar?.equipped?.[target.slot] !== target.id) {
+                    setEquipping(true);
+                    try {
+                      const updated = await equipAvatarItem(target.slot, target.id);
+                      if (localStorage.getItem("codeverse_token") === token) {
+                        updateProfile.current(updated);
+                        setNotice(`${target.name} equipped on your explorer.`);
+                      }
+                    } catch (err) {
+                      setPurchaseError(err.message || "Could not equip item.");
+                    } finally {
+                      setEquipping(false);
+                    }
+                  }
+                }}
+              >
+                <Check size={14} aria-hidden="true" />
+                <span>Equip Now</span>
+              </button>
+              <button type="button" className="btn-airlock py-2 px-4 text-xs" onClick={() => setUnlockedItem(null)}>
+                Done
+              </button>
+            </div>
+          </div>
+        )}
+      </GamePopup>
+
       <header className="hud-panel relative overflow-hidden p-5 sm:p-6 flex flex-wrap items-center justify-between gap-4">
         <EquippedBackdropLayer imageClassName="opacity-35" />
         <div className="relative z-10">

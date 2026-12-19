@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { ArrowUpRight, Award, BookOpen, Feather, Radio, ShoppingBag } from "lucide-react";
+import { cleanGameCopy } from "../data/cosmicMissions.js";
 import { journalDate } from "../utils/journalDate.js";
 
 const actions = {
@@ -40,7 +41,7 @@ export function ProfileActivity({ activity }) {
                       to={event.href}
                       className="font-heading font-medium text-sm sm:text-base text-starlight hover:text-solar-light inline-flex items-center gap-1 no-underline truncate"
                     >
-                      <span>{event.name}</span>
+                      <span>{cleanGameCopy(event.name)}</span>
                       <ArrowUpRight size={13} className="shrink-0 text-mist" aria-hidden="true" />
                     </Link>
                   </div>

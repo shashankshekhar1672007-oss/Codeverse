@@ -8,6 +8,7 @@ import { getActivePlanet } from "../game/explorerPosition.js";
 import { getIslandProgress, useProgression } from "../game/progression.js";
 import { getIsland } from "../services/gameService.js";
 import CoinDisplay from "../components/CoinDisplay.jsx";
+import { cleanGameCopy } from "../data/cosmicMissions.js";
 
 export default function WorldMap() {
   const overall = useProgression();
@@ -292,7 +293,7 @@ export default function WorldMap() {
                       )}
                       <div className="min-w-0">
                         <p className="font-heading text-sm font-medium text-starlight truncate">
-                          Level {lvl.level}: {lvl.title}
+                          Level {lvl.level}: {cleanGameCopy(lvl.title)}
                         </p>
                         <p className="font-mono text-[11px] text-mist">
                           +{lvl.xp} XP · {lvl.coins} Coins
@@ -304,7 +305,7 @@ export default function WorldMap() {
                         to={`/missions/${lvl.id}`}
                         className="btn-solar py-1 px-3 text-xs shrink-0"
                       >
-                        {done ? "Review" : "Solve"}
+                        {done ? "Replay" : "Play"}
                       </Link>
                     )}
                   </div>
@@ -314,7 +315,7 @@ export default function WorldMap() {
           </div>
 
           <Link to={`/islands/${planet.id}`} className="btn-solar w-full py-2.5">
-            <span>Open Planet Page</span>
+            <span>View Planet</span>
             <ArrowRight size={15} aria-hidden="true" />
           </Link>
         </aside>

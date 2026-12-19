@@ -1,0 +1,184 @@
+import { motion } from "motion/react";
+import { ArrowRight, Award, CheckCircle2, Radio, Sparkles, Trophy } from "lucide-react";
+import { Link } from "react-router-dom";
+import CoinDisplay from "./CoinDisplay.jsx";
+import { GamePopup } from "./GamePopup.jsx";
+import { presentAchievement } from "../data/cosmicAchievements.js";
+
+export function MissionClearModal({ open, onClose, mission, planet, rewards }) {
+  if (!rewards) return null;
+
+  return (
+    <GamePopup
+      open={open}
+      onClose={onClose}
+      accent="emerald"
+      maxWidth="max-w-lg"
+      ariaLabel="Level cleared"
+    >
+      <div className="text-center space-y-5">
+        {/* Animated Halo Trophy */}
+        <div className="relative mx-auto w-20 h-20 flex items-center justify-center">
+          <motion.span
+            initial={{ scale: 0.6, opacity: 0.7 }}
+            animate={{ scale: [1, 1.35, 1], opacity: [0.55, 0, 0.55] }}
+            transition={{ duration: 2.2, repeat: Infinity, ease: "easeInOut" }}
+            className="absolute inset-0 rounded-full border border-emerald/60"
+            aria-hidden="true"
+          />
+          <motion.div
+            initial={{ scale: 0, rotate: -18 }}
+            animate={{ scale: 1, rotate: 0 }}
+            transition={{ type: "spring", stiffness: 320, damping: 18 }}
+            className="relative w-16 h-16 rounded-2xl bg-emerald/15 border border-emerald/60 text-emerald flex items-center justify-center shadow-[0_0_28px_-4px_rgba(16,185,129,0.65)]"
+          >
+            <Trophy size={30} aria-hidden="true" />
+          </motion.div>
+        </div>
+
+        <div className="space-y-1.5">
+          <p className="telemetry-kicker text-emerald justify-center">
+            <CheckCircle2 size={14} aria-hidden="true" /> All Tests Passed
+          </p>
+          <h2 className="display-title text-4xl sm:text-5xl font-bold text-starlight">
+            Level Cleared!
+          </h2>
+          <p className="text-sm text-mist">
+            {planet.name} · Level {mission.level}
+          </p>
+        </div>
+
+        {/* Reward Summary */}
+        {rewards.firstCompletion ? (
+          <div className="grid grid-cols-2 gap-3">
+            <motion.div
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.08 }}
+              className="p-3.5 rounded-xl bg-void/75 border border-ion/35 space-y-1"
+            >
+              <span className="font-mono text-[10px] uppercase tracking-widest text-mist block">Experience</span>
+              <span className="inline-flex items-center gap-1.5 font-mono text-xl font-bold text-ion">
+                <Sparkles size={17} aria-hidden="true" /> +{rewards.xp} XP
+              </span>
+            </motion.div>
+            <motion.div
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.14 }}
+              className="p-3.5 rounded-xl bg-void/75 border border-solar/40 space-y-1"
+            >
+              <span className="font-mono text-[10px] uppercase tracking-widest text-mist block">Star Credits</span>
+              <div className="flex justify-center">
+                <CoinDisplay coins={rewards.coins} size={19} className="text-xl" />
+              </div>
+            </motion.div>
+          </div>
+        ) : (
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald/15 border border-emerald/40 font-mono text-xs text-emerald">
+            <CheckCircle2 size={14} aria-hidden="true" />
+            <span>Replay Complete</span>
+          </div>
+        )}
+
+        {/* Sector Bonus Banner */}
+        {rewards.sectorBonus && (
+          <motion.div
+            initial={{ opacity: 0, scale: 0.95 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ delay: 0.2 }}
+            className="p-3.5 rounded-xl bg-solar/15 border border-solar/50 text-left flex items-center justify-between gap-3"
+          >
+            <div>
+              <p className="font-mono text-[10px] uppercase tracking-widest text-solar-light">
+                Planet Cleared · Bonus!
+              </p>
+              <p className="font-heading font-semibold text-sm text-starlight">
+                {planet.name} Completed
+              </p>
+            </div>
+            <div className="font-mono text-xs text-right text-solar-light">
+              <div>+{rewards.sectorBonus.xp} XP</div>
+              <div>+{rewards.sectorBonus.coins} Coins</div>
+            </div>
+          </motion.div>
+        )}
+
+        {/* Badges Unlocked */}
+        {rewards.achievements?.length > 0 && (
+          <motion.div
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.24 }}
+            className="p-3.5 rounded-xl bg-solar/10 border border-solar/35 text-left space-y-1.5"
+          >
+            <p className="font-mono text-[10px] uppercase tracking-widest text-solar-light">
+              Badge Unlocked
+            </p>
+            <div className="flex flex-wrap gap-2">
+              {rewards.achievements.map((raw) => {
+                const badge = presentAchievement(raw);
+                return (
+                  <span
+                    key={badge.key}
+                    className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-void/80 border border-solar/40 font-heading text-xs text-starlight"
+                  >
+                    <Award size={13} className="text-solar-light" aria-hidden="true" />
+                    {badge.name}
+                  </span>
+                );
+              })}
+            </div>
+          </motion.div>
+        )}
+
+        {/* Puzzle Milestone Banner */}
+        {rewards.puzzleMilestone && (
+          <motion.div
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.28 }}
+            className="p-3.5 rounded-xl bg-ion/10 border border-ion/35 flex items-center justify-between gap-3 text-left"
+          >
+            <div>
+              <p className="font-heading font-semibold text-sm text-starlight flex items-center gap-1.5">
+                <Radio size={14} className="text-ion" aria-hidden="true" />
+                New Puzzle Unlocked!
+              </p>
+              <p className="text-xs text-mist">Play it now in Puzzles for bonus coins.</p>
+            </div>
+            <Link to="/puzzles" onClick={onClose} className="btn-airlock py-1.5 px-3 text-xs shrink-0">
+              Play
+            </Link>
+          </motion.div>
+        )}
+
+        {/* Footer Actions */}
+        <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
+          {mission.nextMissionId ? (
+            <Link
+              to={`/missions/${mission.nextMissionId}`}
+              onClick={onClose}
+              className="btn-solar px-6 py-2.5 text-sm"
+            >
+              <span>Next Level ({mission.level + 1})</span>
+              <ArrowRight size={16} aria-hidden="true" />
+            </Link>
+          ) : (
+            <Link
+              to={`/islands/${mission.islandId}`}
+              onClick={onClose}
+              className="btn-solar px-6 py-2.5 text-sm"
+            >
+              <span>Back to {planet.name}</span>
+              <ArrowRight size={16} aria-hidden="true" />
+            </Link>
+          )}
+          <button type="button" onClick={onClose} className="btn-airlock px-4 py-2.5 text-xs">
+            Close
+          </button>
+        </div>
+      </div>
+    </GamePopup>
+  );
+}

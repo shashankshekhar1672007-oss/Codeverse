@@ -2,10 +2,12 @@ import { Link } from "react-router-dom";
 import { ArrowRight, CheckCircle2, Lock, Rocket } from "lucide-react";
 import DifficultyIndicator from "./DifficultyIndicator.jsx";
 import CoinDisplay from "./CoinDisplay.jsx";
+import { cleanGameCopy } from "../data/cosmicMissions.js";
 
 export default function MissionCard({ mission, status = "locked" }) {
   const isCompleted = status === "completed";
   const isUnlocked = status === "unlocked";
+  const title = cleanGameCopy(mission.title);
 
   return (
     <div
@@ -35,16 +37,16 @@ export default function MissionCard({ mission, status = "locked" }) {
 
           <div className="min-w-0">
             <h3 className="font-heading font-semibold text-base sm:text-lg text-starlight leading-snug">
-              Orbit {String(mission.level).padStart(2, "0")}: {mission.title}
+              Level {mission.level}: {title}
             </h3>
             <div className="flex flex-wrap items-center gap-3 mt-1">
               <DifficultyIndicator difficulty={mission.difficulty} />
               <span className="font-mono text-[11px] text-mist">
                 {isCompleted
-                  ? "Verified & Archived"
+                  ? "Cleared"
                   : isUnlocked
-                  ? "Ready for Launch"
-                  : `Requires Orbit ${mission.level - 1}`}
+                  ? "Open"
+                  : `Clear Level ${mission.level - 1} first`}
               </span>
             </div>
           </div>
@@ -58,11 +60,11 @@ export default function MissionCard({ mission, status = "locked" }) {
 
           {isCompleted ? (
             <Link to={`/missions/${mission.id}`} className="btn-airlock py-1.5 px-3 text-xs">
-              Review Log
+              Replay
             </Link>
           ) : isUnlocked ? (
             <Link to={`/missions/${mission.id}`} className="btn-solar py-1.5 px-4 text-xs">
-              <span>Launch</span>
+              <span>Play</span>
               <ArrowRight size={13} aria-hidden="true" />
             </Link>
           ) : (

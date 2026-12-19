@@ -16,7 +16,7 @@ export default function CodeEditorWrapper({ language = "python", value, onChange
         language={monacoLang}
         value={value}
         onChange={(v) => onChange?.(v ?? "")}
-        loading={<p className="p-4 font-mono text-xs text-mist">Initializing orbital code compiler...</p>}
+        loading={<p className="p-4 font-mono text-xs text-mist">Loading editor...</p>}
         options={{
           readOnly,
           editContext: false,
